@@ -25,12 +25,15 @@ import { COOKIES_DOC } from "./documents/cookies.js";
 import { DATA_RETENTION_DOC } from "./documents/data-retention.js";
 import { DO_NOT_SELL_DOC } from "./documents/do-not-sell.js";
 import { DPA_DOC } from "./documents/dpa.js";
+import { EMPLOYER_KIT_DOC } from "./documents/employer-compliance-kit.js";
 import { FEE_SCHEDULE_DOC } from "./documents/fee-schedule.js";
 import { FEE_TERMS_DOC } from "./documents/fee-terms.js";
 import { GOV_REQUESTS_DOC } from "./documents/government-requests.js";
 import { IMPRINT_DOC } from "./documents/imprint.js";
+import { INSTRUCTIONS_FOR_USE_DOC } from "./documents/instructions-for-use.js";
 import { MODEL_CARD_DOC } from "./documents/model-card.js";
 import { MODERN_SLAVERY_DOC } from "./documents/modern-slavery.js";
+import { PEOPLE_WE_FIND_DOC } from "./documents/people-we-find.js";
 import { PRIVACY_DOC } from "./documents/privacy.js";
 import { REFUNDS_DOC } from "./documents/refunds.js";
 import { RESPONSIBLE_AI_DOC } from "./documents/responsible-ai.js";
@@ -53,10 +56,13 @@ export const ALL_LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   SUBPROCESSORS_DOC,
   DATA_RETENTION_DOC,
   DO_NOT_SELL_DOC,
+  PEOPLE_WE_FIND_DOC,
   CANDIDATE_PRIVACY_DOC,
   ARENA_TERMS_DOC,
   CANDIDATE_RIGHTS_DOC,
   RESPONSIBLE_AI_DOC,
+  INSTRUCTIONS_FOR_USE_DOC,
+  EMPLOYER_KIT_DOC,
   MODEL_CARD_DOC,
   BIAS_AUDIT_DOC,
   SECURITY_DOC,

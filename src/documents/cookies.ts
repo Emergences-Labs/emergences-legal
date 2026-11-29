@@ -17,8 +17,8 @@ import type { LegalDocument } from "../model.js";
 // the banner (see src/lib/consent/cookie-consent.ts) — required whenever the
 // factual basis of a category changes (2026-07-04: analytics went from "none
 // in use" to consent-gated PostHog product analytics + optional replay).
-export const COOKIES_VERSION = "2026-07-04";
-export const COOKIES_EFFECTIVE_DATE = "July 4, 2026";
+export const COOKIES_VERSION = "2026-11-29";
+export const COOKIES_EFFECTIVE_DATE = "November 29, 2026";
 
 export const COOKIES_DOC: LegalDocument = {
   slug: "cookies",
@@ -80,9 +80,9 @@ export const COOKIES_DOC: LegalDocument = {
           kind: "sub",
           heading: "Security & reliability monitoring",
           text:
-            "We use error and performance monitoring (configured to scrub " +
-            "personal data, and which may capture a diagnostic session replay when " +
-            "an error occurs) to keep the platform secure and working. We run this " +
+            "We use error and performance monitoring (Sentry, configured to scrub " +
+            "personal data; it records no session replay) to keep the platform " +
+            "secure and working. We run this " +
             "on the basis of our legitimate interest in a safe, reliable service; " +
             "if you have concerns you can contact us to object.",
         },
@@ -90,12 +90,15 @@ export const COOKIES_DOC: LegalDocument = {
           kind: "sub",
           heading: "Functional",
           text:
-            "Remember preferences such as your theme. These improve your " +
-            "experience but are not essential, and you can decline them.",
+            "We currently set none. The cookies and storage that remember a " +
+            "choice you made (your language, your theme, and the organization " +
+            "and workspace you last opened) are strictly necessary to honour that " +
+            "choice. If we add optional functional cookies, they will load only " +
+            "where you allow them.",
         },
         {
           kind: "sub",
-          heading: "Analytics & advertising",
+          heading: "Analytics",
           text:
             "With your consent, we use a product-analytics service (PostHog) to " +
             "understand how the platform is used: page views, feature usage, and " +
@@ -113,35 +116,24 @@ export const COOKIES_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "The table below lists representative cookies by the party that sets " +
-            "them and their category. Exact names and lifetimes can change as our " +
-            "providers update their software.",
+            "The cookies we set ourselves are listed by name. Our providers' " +
+            "cookies are listed by provider, because their names and lifetimes " +
+            "change as the providers update their software.",
         },
         {
           kind: "table",
-          columns: ["Set by", "Purpose", "Category"],
+          columns: ["Name or provider", "Purpose", "Lifetime", "Category"],
           rows: [
-            [
-              "Authentication provider",
-              "Keep you signed in; protect the session",
-              "Strictly necessary",
-            ],
-            [
-              "Platform",
-              "Session security, CSRF protection, load balancing",
-              "Strictly necessary",
-            ],
-            ["Platform", "Remember theme and interface preferences", "Functional"],
-            [
-              "Error-monitoring provider",
-              "Detect and diagnose client-side errors (PII scrubbed)",
-              "Security & reliability",
-            ],
-            [
-              "Analytics provider (PostHog)",
-              "Understand product usage: page views, feature usage, optional session replay (text masked)",
-              "Analytics (only with your consent)",
-            ],
+            ["Clerk (authentication provider)", "Keep you signed in; protect the session", "Set by Clerk", "Strictly necessary"],
+            ["neowork.locale", "Remember the language you chose", "1 year", "Strictly necessary"],
+            ["neowork.currentOrganizationId", "Remember the organization you last opened", "1 year", "Strictly necessary"],
+            ["neowork.currentWorkspaceId", "Remember the workspace you last opened", "1 year", "Strictly necessary"],
+            ["nw-gmail-…", "Protect the sign-in step when you connect Gmail", "Minutes, removed when the step ends", "Strictly necessary"],
+            ["event_review_access", "Let an event reviewer open the review they were invited to", "Until the invitation expires", "Strictly necessary"],
+            ["neowork.cookie-consent (local storage)", "Remember your cookie choice", "Until you change it", "Strictly necessary"],
+            ["Theme (local storage)", "Remember light or dark mode", "Until you change it", "Strictly necessary"],
+            ["Sentry", "Detect and diagnose errors (personal data scrubbed)", "Set by Sentry", "Security & reliability"],
+            ["PostHog", "Understand product usage: page views, feature usage, optional session replay with text masked", "Set by PostHog", "Analytics (only with your consent)"],
           ],
         },
       ],

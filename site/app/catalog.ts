@@ -3,50 +3,66 @@ import { ALL_LEGAL_DOCUMENTS, type LegalDocument } from "@emergences/legal";
 // The site's own routing and grouping. The package deliberately does not ship a
 // registry, because a registry maps documents to ONE application's URL space —
 // see the note in the package's index.ts.
+//
+// Grouped by WHO IS READING (2026-11-29), not by document type: an employer
+// looking for the DPA and a candidate looking to delete a recording used to land
+// on the same five type headings. Each document sits in the one group whose
+// reader it is written for; privacy notices that bind everyone have their own.
 
 export const CATEGORY_ORDER = [
-  "agreements",
+  "employers",
+  "candidates",
   "privacy",
-  "ai",
   "trust",
-  "company",
 ] as const;
 export type Category = (typeof CATEGORY_ORDER)[number];
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  agreements: "Agreements",
-  privacy: "Privacy & data",
-  ai: "AI & candidates",
-  trust: "Security & trust",
-  company: "Company",
+  employers: "For employers",
+  candidates: "For candidates",
+  privacy: "Privacy and data",
+  trust: "Security and company",
+};
+
+/** One line under each heading: who the group is for. */
+export const CATEGORY_LEADS: Record<Category, string> = {
+  employers:
+    "What you agree to, what you pay, and what you owe the people you assess.",
+  candidates:
+    "What is recorded while you work, how it is judged, and what you can ask for.",
+  privacy: "For everyone who visits or uses our products.",
+  trust: "For security reviews, procurement and regulators.",
 };
 
 const CATEGORY_BY_SLUG: Record<string, Category> = {
-  terms: "agreements",
-  "fee-terms": "agreements",
-  "fee-schedule": "agreements",
-  refunds: "agreements",
-  "acceptable-use": "agreements",
-  "arena-terms": "agreements",
-  "website-terms": "agreements",
+  terms: "employers",
+  "fee-schedule": "employers",
+  refunds: "employers",
+  "fee-terms": "employers",
+  "acceptable-use": "employers",
+  dpa: "employers",
+  subprocessors: "employers",
+  "instructions-for-use": "employers",
+  "employer-compliance-kit": "employers",
+  "candidate-rights": "candidates",
+  "candidate-privacy": "candidates",
+  "arena-terms": "candidates",
+  "model-card": "candidates",
+  "bias-audit": "candidates",
+  "responsible-ai": "candidates",
+  "people-we-find": "candidates",
   privacy: "privacy",
-  cookies: "privacy",
-  dpa: "privacy",
-  subprocessors: "privacy",
   "data-retention": "privacy",
+  cookies: "privacy",
   "do-not-sell": "privacy",
   "website-privacy": "privacy",
-  "candidate-privacy": "ai",
-  "candidate-rights": "ai",
-  "responsible-ai": "ai",
-  "model-card": "ai",
-  "bias-audit": "ai",
   security: "trust",
-  accessibility: "trust",
   "vulnerability-disclosure": "trust",
+  accessibility: "trust",
   "government-requests": "trust",
-  "modern-slavery": "company",
-  imprint: "company",
+  "website-terms": "trust",
+  "modern-slavery": "trust",
+  imprint: "trust",
 };
 
 // A document with no category would silently vanish from the index, which is
@@ -61,8 +77,21 @@ if (UNCATEGORIZED.length > 0) {
   );
 }
 
+/** A group's documents, in the order written above (the order a reader needs). */
 export function documentsIn(category: Category): LegalDocument[] {
+  const order = Object.keys(CATEGORY_BY_SLUG);
   return ALL_LEGAL_DOCUMENTS.filter(
     (doc) => CATEGORY_BY_SLUG[doc.slug] === category,
-  );
+  ).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+}
+
+/** The documents most recently revised, newest first. The version is the
+ *  publication date, so this is a fact of the documents, not of the build. */
+export function recentlyRevised(count: number): LegalDocument[] {
+  return [...ALL_LEGAL_DOCUMENTS]
+    .sort(
+      (a, b) =>
+        b.version.localeCompare(a.version) || a.title.localeCompare(b.title),
+    )
+    .slice(0, count);
 }

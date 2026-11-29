@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_RIGHTS_VERSION = "2026-11-19";
-export const CANDIDATE_RIGHTS_EFFECTIVE_DATE = "November 19, 2026";
+export const CANDIDATE_RIGHTS_VERSION = "2026-11-29";
+export const CANDIDATE_RIGHTS_EFFECTIVE_DATE = "November 29, 2026";
 
 export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
   slug: "candidate-rights",
@@ -39,8 +39,10 @@ export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
           kind: "p",
           text:
             "You will be told, before you begin, that your work is evaluated with " +
-            "AI, and in plain language what is being assessed. No hidden scoring, " +
-            "no secret criteria.",
+            "AI, what is recorded while you work, and in plain language what is " +
+            "being assessed. The exact rubric is not shown in advance, and a live " +
+            "call may hold back facts the task asks you to draw out; how both are " +
+            "used is explained in the Candidate Privacy Notice.",
         },
       ],
     },
@@ -65,7 +67,8 @@ export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
           kind: "p",
           text:
             "You can ask for an explanation of how an evaluation about you was " +
-            "reached, and you can ask a human to review it. Our evaluations are " +
+            "reached, and you can ask a person to review it, tell them why you " +
+            "think it is wrong, and have them correct it if it is. Our evaluations are " +
             "built on specific, cited evidence from your work — not overall " +
             "impressions — so an explanation can point to what was actually " +
             "observed.",
@@ -80,8 +83,8 @@ export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
           kind: "p",
           text:
             "We design assessments to judge your work, not who you are. The system " +
-            "does not try to infer protected characteristics, and treats an " +
-            "unobserved behavior as “not enough evidence” rather than a failure. " +
+            "does not try to infer protected characteristics, and marks a part " +
+            "of the task it could not judge as not assessed rather than failed. " +
             "When our results are audited for bias, we publish a summary.",
         },
       ],
@@ -95,8 +98,10 @@ export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
           text:
             "If you have a disability or another reason you cannot take the " +
             "assessment as presented, you can request a reasonable accommodation " +
-            "or an alternative way to be evaluated. Ask the employer that invited " +
-            "you, and we will support that request.",
+            "or an alternative way to be evaluated. Ask before you start, through " +
+            "the link in your invitation: the employer that invited you decides, " +
+            "and we help put it in place, for example with more time or another " +
+            "format.",
         },
       ],
     },

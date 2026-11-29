@@ -17,8 +17,8 @@
 import { DOMAINS, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const PRIVACY_VERSION = "2026-11-19";
-export const PRIVACY_EFFECTIVE_DATE = "November 19, 2026";
+export const PRIVACY_VERSION = "2026-11-29";
+export const PRIVACY_EFFECTIVE_DATE = "November 29, 2026";
 
 export const PRIVACY_DOC: LegalDocument = {
   slug: "privacy",
@@ -88,9 +88,17 @@ export const PRIVACY_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "Where we determine our own purposes for Candidate data — for " +
-            "example, securing the Platform against abuse — we act as a controller " +
-            "for that limited purpose.",
+            "Where we determine our own purposes for Candidate data, we act as a " +
+            "controller for those purposes only: securing the Platform against " +
+            "abuse; keeping the skills a Candidate's assessments showed in one " +
+            "talent profile for that Candidate across employers, from which " +
+            "another employer learns who the Candidate is only if the Candidate " +
+            "accepts its invitation; keeping the list of people who " +
+            "asked not to be contacted, which applies across all Customers; " +
+            "running the public Work Library and its results; measuring and " +
+            "improving the Platform with de-identified, aggregated data; and " +
+            "keeping audit records after a Customer's account is deleted. The " +
+            "Candidate Privacy Notice explains each and how to object.",
         },
       ],
     },
@@ -192,8 +200,14 @@ export const PRIVACY_DOC: LegalDocument = {
             "profile through a third-party data provider rather than asking for " +
             "them. When a Customer User asks the AI agent to research a company " +
             "or a person, the agent may read public web pages and public " +
-            "professional profiles through search and data providers. We do not " +
-            "enrich Candidate profiles from third-party data providers.",
+            "professional profiles through search and data providers. When a " +
+            "Customer uses Find candidates, we search public professional profiles " +
+            "and code repositories for people who match the role, and may look up " +
+            "a work email address for a person the Customer chooses to contact, " +
+            "through business-contact data providers. The first message to that " +
+            "person says where we found them and which provider supplied the " +
+            "address, and they can ask not to be contacted again by any Customer. " +
+            "Our Notice to People We Find has the details.",
         },
       ],
     },
@@ -417,7 +431,9 @@ export const PRIVACY_DOC: LegalDocument = {
           text:
             "The Platform is intended for use by adults in a professional hiring " +
             "context and is not directed to children. We do not knowingly collect " +
-            "personal data from anyone under 16. An employer that assesses " +
+            "personal data from anyone under 16. The provider that runs live calls " +
+            "ends a call if the camera shows only people who appear to be under " +
+            "18. An employer that assesses " +
             "early-career Candidates who may be minors is responsible for any " +
             "additional consent the law requires.",
         },

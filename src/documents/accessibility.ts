@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const ACCESSIBILITY_VERSION = "2026-07-03";
-export const ACCESSIBILITY_EFFECTIVE_DATE = "July 3, 2026";
+export const ACCESSIBILITY_VERSION = "2026-11-29";
+export const ACCESSIBILITY_EFFECTIVE_DATE = "November 29, 2026";
 
 export const ACCESSIBILITY_DOC: LegalDocument = {
   slug: "accessibility",
@@ -51,10 +51,11 @@ export const ACCESSIBILITY_DOC: LegalDocument = {
           kind: "callout",
           label: "Honest status",
           text:
-            "We are partially conformant and actively improving. Some areas may " +
-            "not yet fully meet every criterion; we are auditing the platform, " +
-            "prioritizing the candidate assessment flow, and will publish a " +
-            "conformance report (VPAT) as that work completes.",
+            "Our last evaluation, against WCAG 2.1 Level AA, found the web " +
+            "platform partially conformant; the criteria added in WCAG 2.2 have " +
+            "not been evaluated yet. The desktop app in which candidates do timed " +
+            "work has not been evaluated. Our accessibility conformance report " +
+            "(VPAT) is available on request.",
         },
       ],
     },
@@ -67,9 +68,12 @@ export const ACCESSIBILITY_DOC: LegalDocument = {
           text:
             "If you are a candidate and need an adjustment to take an assessment — " +
             "such as extra time, an alternative format, or an alternative to an " +
-            "AI-based assessment — you can request a reasonable accommodation. The " +
-            "fastest route is to ask the employer that invited you; we will support " +
-            "that request. Requesting an accommodation will not be held against you.",
+            "AI-based assessment — you can request a reasonable accommodation, " +
+            "before you start, through the link in your invitation. The employer " +
+            "that invited you decides, and we help put it in place. Because the " +
+            "desktop app has not been evaluated for accessibility, ask if you use " +
+            "assistive technology. Requesting an accommodation will not be held " +
+            "against you.",
         },
       ],
     },

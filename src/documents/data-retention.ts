@@ -13,8 +13,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DATA_RETENTION_VERSION = "2026-11-20";
-export const DATA_RETENTION_EFFECTIVE_DATE = "November 20, 2026";
+export const DATA_RETENTION_VERSION = "2026-11-29";
+export const DATA_RETENTION_EFFECTIVE_DATE = "November 29, 2026";
 
 export const DATA_RETENTION_DOC: LegalDocument = {
   slug: "data-retention",
@@ -27,8 +27,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
   omitGoverningLaw: true,
   summary: [
     {
-      label: "Kept until deleted",
-      text: "Account, candidate and assessment data stays until the customer deletes it, the organization is deleted, or a verified deletion request is completed.",
+      label: "Recordings: 180 days",
+      text: "Session recordings and call transcripts are deleted 180 days after the outcome. Other account and assessment data stays until it is deleted or a verified deletion request is completed.",
     },
     {
       label: "Some data clears itself",
@@ -42,8 +42,9 @@ export const DATA_RETENTION_DOC: LegalDocument = {
   preamble:
     `We keep personal data until it is deleted, and delete or de-identify it ` +
     `when a customer deletes it, when an organization is deleted, or when we ` +
-    `complete a verified deletion request. A few short-lived categories are ` +
-    `deleted automatically, as the schedule below shows. For candidate data, ` +
+    `complete a verified deletion request. Some categories, including ` +
+    `assessment recordings, are deleted automatically after a fixed period, ` +
+    `as the schedule below shows. For candidate data, ` +
     `the employer that ran the assessment (the controller) can delete it or ` +
     `ask us to delete it at any time. Records the law requires us to keep are ` +
     `kept for as long as the law requires.`,
@@ -63,13 +64,18 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             ],
             [
               "Assessment session recordings and captured activity (screen recording, on-screen text, typing, copy and paste, app activity)",
-              "Until deleted",
-              "Deleted when the employer asks us to, or on a candidate's verified request made through the employer or to us — unless the law requires us to keep them (for example, California's four-year rule for hiring records) or they are under a legal hold.",
+              "180 days after the outcome",
+              "Deleted 180 days after the last of the employer's decision, the score, the submission or the candidate's withdrawal; test recordings after 30 days. The employer can choose a shorter period in Settings, or agree a longer one with us in writing. Deleted earlier when the employer asks us to, or on a candidate's verified request, unless the law requires us to keep them or they are under a legal hold.",
             ],
             [
               "Live call records, where an assessment includes a call (the transcript, and what the evaluation quoted from it)",
-              "Until deleted",
-              "Deleted with the candidate's other assessment data: when the employer asks us to, or on a candidate's verified request. The provider that runs the call keeps its own recording and transcript under its own terms; when we delete ours, we ask the provider to delete its copy.",
+              "180 days after the outcome",
+              "Follows the recording period above. The provider that runs the call keeps its own recording and transcript under its own terms; when we delete ours, we ask the provider to delete its copy.",
+            ],
+            [
+              "A candidate's talent profile (the skills assessments showed, with their evidence)",
+              "12 months after the last assessment, unless the candidate claims it",
+              "Kept by NeoWork for the candidate, across employers. Deleted on the candidate's request.",
             ],
             [
               "AI evaluation outputs (scores, reports)",
@@ -98,8 +104,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             ],
             [
               "Security & audit logs",
-              "Life of the organization, then 12 months",
-              "Kept while the organization exists, and deleted 12 months after the organization is deleted.",
+              "Life of the organization; after it is deleted, 12 months from each event",
+              "Kept while the organization exists. After the organization is deleted, each entry is deleted once it is 12 months old.",
             ],
             [
               "Support & email communications",
@@ -126,9 +132,11 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "Before the employer can review a recording, it is screened " +
             "automatically and passages that show personal content are removed. " +
             "We keep recordings and captured session activity so the employer can " +
-            "review how the work was done during its hiring process, until the " +
-            "employer asks us to delete them or a candidate's verified deletion " +
-            "request is completed, unless the law requires us to keep them.",
+            "review how the work was done during its hiring process, for 180 " +
+            "days after the outcome or a shorter period the employer chooses, " +
+            "and delete them earlier when the employer asks us to or a " +
+            "candidate's verified deletion request is completed, unless the law " +
+            "requires us to keep them.",
         },
         {
           kind: "p",
@@ -142,14 +150,18 @@ export const DATA_RETENTION_DOC: LegalDocument = {
         },
         {
           kind: "callout",
-          label: "No biometric identifiers",
+          label: "Biometric information",
           text:
-            "NeoWork does not extract or analyze biometric identifiers (such as " +
-            "facial geometry or voiceprints) from candidates. If that ever " +
-            "changes, such data would be governed by a published " +
-            "retention-and-destruction schedule and destroyed at the earlier of " +
-            "purpose completion or three years from the last interaction, with " +
-            "consent.",
+            "NeoWork does not extract facial geometry or voiceprints from " +
+            "candidates. The provider that runs live calls checks the camera " +
+            "image for people who appear to be under 18 and ends the call if it " +
+            "sees only such people; what it keeps from that check is governed by " +
+            "its own terms. Identity verification, where an employer uses it, is " +
+            "done by Stripe Identity, which keeps the documents and images under " +
+            "its own notice. If NeoWork ever extracts biometric identifiers, they " +
+            "will be governed by a published retention-and-destruction schedule, " +
+            "collected only with written consent, and destroyed at the earlier " +
+            "of purpose completion or three years from the last interaction.",
         },
       ],
     },
@@ -180,7 +192,7 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "and can ask us to delete the assessment recordings and session data " +
             "held for their organization. Candidates can " +
             "request deletion via the employer or us. On a verified request we " +
-            "delete or de-identify the personal data within the period the law requires, except " +
+            "delete or de-identify the personal data within 30 days, except " +
             "where we must retain limited data for legal, tax, security, or " +
             "records-keeping reasons — in which case we isolate it and stop " +
             "actively using it.",

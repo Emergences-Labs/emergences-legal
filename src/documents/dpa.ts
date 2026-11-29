@@ -13,8 +13,8 @@
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DPA_VERSION = "2026-11-27";
-export const DPA_EFFECTIVE_DATE = "November 27, 2026";
+export const DPA_VERSION = "2026-11-29";
+export const DPA_EFFECTIVE_DATE = "December 29, 2026";
 
 export const DPA_DOC: LegalDocument = {
   slug: "dpa",
@@ -39,6 +39,13 @@ export const DPA_DOC: LegalDocument = {
       text: "This DPA applies to your use of the platform; a counter-signed copy is available on request for your records.",
     },
   ],
+  notice: {
+    label: "Effective date",
+    text:
+      "This version was published on November 29, 2026 and takes effect on " +
+      "December 29, 2026; until then the version of November 27, 2026 " +
+      "applies, and we send it on request.",
+  },
   preamble:
     `This Data Processing Addendum (“DPA”) forms part of the Agreement between ` +
     `${LEGAL_ENTITY} (“${PRODUCT_NAME}”, “Processor”) and the customer (“Customer”, ` +
@@ -66,15 +73,18 @@ export const DPA_DOC: LegalDocument = {
           heading: "Processing details",
           text:
             "Without limiting the Agreement, the processing covers Personal Data " +
-            "of job candidates and applicants that reaches NeoWork from either " +
-            "source: (a) synced or imported from an applicant tracking system the " +
+            "of the people listed below. Candidate data reaches NeoWork from the " +
+            "candidate's own assessment session, or from either of these " +
+            "sources: (a) synced or imported from an applicant tracking system the " +
             "Customer connects; or (b) uploaded or entered directly in the " +
             "platform by the Customer's users, including a candidate's résumé or " +
             "CV and profile links. The subject-matter and purpose are the " +
             "Customer's recruitment and assessment of those candidates using the " +
-            "services; the nature of the processing is collection, storage, " +
-            "analysis, and display within the services; the duration is the term " +
-            "of the Agreement plus any deletion period it sets.",
+            "services, including AI evaluation of their work; the nature of the " +
+            "processing is collection, recording, storage, analysis by AI models, " +
+            "and display within the services; the duration is the term of the " +
+            "Agreement plus the deletion periods in the Data Retention & Deletion " +
+            "policy.",
         },
         {
           kind: "table",
@@ -85,7 +95,39 @@ export const DPA_DOC: LegalDocument = {
               "contact details; employment history; education; skills and qualifications; and any other information contained in a résumé, CV, or profile",
               "The Customer's connected applicant tracking system, or upload or entry by the Customer's users",
             ],
+            [
+              "Candidates who take an assessment",
+              "the work they submit; the session record (screen video, keys pressed, clipboard text, on-screen text, apps and windows used, use of AI tools); a live call's transcript; the AI evaluation and its evidence; requests they make, which may include health information for an accommodation",
+              "The candidate, through the assessment apps",
+            ],
+            [
+              "People found through Find candidates",
+              "name, headline, current employer, public profile address, the AI-written note of fit, and a work email address where looked up",
+              "Public profiles and code repositories, and business-contact data providers",
+            ],
+            [
+              "The Customer's own employees, where it assesses them",
+              "the same categories as candidates who take an assessment",
+              "The employee, through the assessment apps",
+            ],
           ],
+        },
+        {
+          kind: "sub",
+          heading: "What NeoWork does for its own purposes",
+          text:
+            "The Customer authorizes NeoWork to use candidate Personal Data as an " +
+            "independent controller, under its Privacy Policy and Candidate " +
+            "Privacy Notice, for these purposes only: keeping the skills a " +
+            "candidate's assessments showed in a talent profile for that " +
+            "candidate, from which another customer learns who the candidate is " +
+            "only if the candidate accepts its invitation; keeping a list of " +
+            "people who asked not to be contacted, which applies to every " +
+            "customer; securing the services against abuse; keeping audit records " +
+            "after the Customer's account is deleted; and measuring and improving " +
+            "the services with de-identified, aggregated data. NeoWork does not " +
+            "use Personal Data to train or fine-tune AI models, and does not sell " +
+            "or share it for cross-context advertising.",
         },
       ],
     },
@@ -116,8 +158,8 @@ export const DPA_DOC: LegalDocument = {
             "The Customer authorizes NeoWork to engage the sub-processors listed " +
             "on the Sub-processors page, each under a written contract imposing " +
             "data-protection obligations no less protective than this DPA. NeoWork " +
-            "will give notice of intended changes (via the Sub-processors page and, " +
-            "for subscribers, by notice) so the Customer may object on reasonable " +
+            "will give notice of intended changes (via the Sub-processors page and " +
+            "by email to the Customer's owners and admins) so the Customer may object on reasonable " +
             "data-protection grounds; NeoWork remains liable for its " +
             "sub-processors' performance.",
         },

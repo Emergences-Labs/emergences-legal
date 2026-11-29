@@ -13,8 +13,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SECURITY_VERSION = "2026-11-19";
-export const SECURITY_EFFECTIVE_DATE = "November 19, 2026";
+export const SECURITY_VERSION = "2026-11-29";
+export const SECURITY_EFFECTIVE_DATE = "November 29, 2026";
 
 export const SECURITY_DOC: LegalDocument = {
   slug: "security",
@@ -70,7 +70,7 @@ export const SECURITY_DOC: LegalDocument = {
             "Row-level security in the database plus application-layer organization scoping isolate each tenant's data.",
             "Least-privilege access controls gate administrative and sensitive actions.",
             "Enterprise SSO and directory (SCIM) provisioning are supported for customer identity.",
-            "Human-in-the-loop gating on outbound actions taken by the AI agent.",
+            "The AI agent asks a person before it writes to a connected outside tool or removes saved memory.",
           ],
         },
       ],
@@ -110,13 +110,12 @@ export const SECURITY_DOC: LegalDocument = {
       blocks: [
         {
           kind: "callout",
-          label: "SOC 2 — in progress",
+          label: "SOC 2",
           text:
-            "We are implementing and validating technical controls mapped to the " +
-            "SOC 2 Trust Services Criteria and preparing for an independent " +
-            "SOC 2 (Type II) examination. We do not yet claim a " +
-            "completed attestation. Contact us for our current status and, once " +
-            "available, our report or bridge letter under NDA.",
+            "Our controls are mapped to the SOC 2 Trust Services Criteria. We have " +
+            "not engaged an auditor, do not hold a SOC 2 report, and have not had " +
+            "an independent penetration test. Our answers to a standard security " +
+            "questionnaire are available under NDA.",
         },
       ],
     },

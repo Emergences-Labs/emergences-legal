@@ -9,7 +9,7 @@ export function PrintButton(): ReactElement {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-2.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] print:hidden"
+      className="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-2.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] print:hidden"
     >
       Save as PDF
     </button>
