@@ -1,16 +1,17 @@
 // =============================================================
 // Refund & Cancellation Policy. DRAFTING BASELINE, a plain-language guide to
-// Section 5 of the Terms of Service (plans, credits, cancellation) as of the
-// Pro / Max / Ultra plans (2026-11-13). The placement-fee revoke and guarantee
-// remain in the Fee Terms for the organizations that accepted them.
-// Counsel/ops to confirm annual-prepay handling.
+// Section 5 of the Terms of Service (plans, credits, cancellation) for the
+// Pro, Max and Education plans. The placement-fee revoke and guarantee remain
+// in the Fee Terms for the organizations that accepted them. Annual-prepay
+// handling settled 2026-11-29: no refund, monthly credits keep arriving
+// through the paid year.
 // =============================================================
 
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const REFUNDS_VERSION = "2026-11-13";
-export const REFUNDS_EFFECTIVE_DATE = "November 13, 2026";
+export const REFUNDS_VERSION = "2026-11-29";
+export const REFUNDS_EFFECTIVE_DATE = "November 29, 2026";
 
 export const REFUNDS_DOC: LegalDocument = {
   slug: "refunds",
@@ -52,7 +53,11 @@ export const REFUNDS_DOC: LegalDocument = {
             "Plan fees and credit purchases are paid in advance and are not " +
             "contingent on your actual usage. Annual plans are paid upfront. We " +
             "do not refund a paid period in whole or in part, except where the " +
-            "law requires.",
+            "law requires. If you cancel an annual plan, it keeps granting its " +
+            "monthly credits until the end of the year you paid for. A plan paid " +
+            "by invoice is active, and grants its credits, only once the invoice " +
+            "is paid. An Enterprise or Education agreement follows the refund " +
+            "terms of its order form or quote.",
         },
       ],
     },

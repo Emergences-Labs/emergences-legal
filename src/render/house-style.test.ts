@@ -53,6 +53,22 @@ const BANNED: { pattern: RegExp; label: string; because: string }[] = [
       "signal for decoration.",
   },
   {
+    pattern: /text-\[(?:[0-9]|1[01])(?:\.\d+)?px\]/,
+    label: "a type size below 12px",
+    because:
+      "The house floor is 12px (neowork-hiring CLAUDE.md, \"UI readability\"). " +
+      "Every label this renderer drew below it (the version, the effective " +
+      "date, Contents, the summary heading) carries something a reader needs.",
+  },
+  {
+    pattern: /·/,
+    label: "a middle dot joining facts",
+    because:
+      "The house bans decorative separators: one statement per line, or a " +
+      "comma inside a sentence. The colophon and the summary heading both " +
+      "used to chain facts with it.",
+  },
+  {
     pattern: /font-variant:\s*small-caps/,
     label: "font-variant: small-caps",
     because:

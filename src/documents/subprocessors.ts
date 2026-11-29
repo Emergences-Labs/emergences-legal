@@ -12,8 +12,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SUBPROCESSORS_VERSION = "2026-11-20";
-export const SUBPROCESSORS_EFFECTIVE_DATE = "November 20, 2026";
+export const SUBPROCESSORS_VERSION = "2026-11-29";
+export const SUBPROCESSORS_EFFECTIVE_DATE = "November 29, 2026";
 
 export const SUBPROCESSORS_DOC: LegalDocument = {
   slug: "subprocessors",
@@ -27,8 +27,10 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
   omitGoverningLaw: true,
   preamble:
     `To provide the ${PRODUCT_NAME} platform we use the sub-processors below. ` +
-    `Each is bound by a data-processing agreement and may process personal data ` +
-    `only on our documented instructions and with appropriate safeguards. This ` +
+    `Each may process personal data only on our documented instructions and ` +
+    `with appropriate safeguards, under a data-processing agreement or the ` +
+    `provider's published data-processing terms; the list of signed agreements ` +
+    `is available on request. This ` +
     `list is part of, and should be read with, our Data Processing Addendum.`,
   sections: [
     {
@@ -72,24 +74,24 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
           columns: ["Sub-processor", "Purpose", "Data processed"],
           rows: [
             [
+              "Anthropic",
+              "Runs the Claude models the platform and the AI workforce agent use, called directly; also file storage and agent sessions used to generate assessments",
+              "Prompts, conversation content, tool inputs and results, uploaded content; job and company material and assessment files",
+            ],
+            [
               "OpenRouter, Inc.",
-              "AI model gateway — every AI model request from the platform and the AI workforce agent is sent through it",
+              "AI model gateway for every other model request, restricted to providers that keep no data and never train on it",
               "Prompts, conversation content, tool inputs and results, and uploaded content",
             ],
             [
               "Google (Vertex AI)",
-              "Runs the Claude models we use, reached through OpenRouter with zero data retention",
+              "Runs Claude models when they are reached through OpenRouter, and Google Gemini models (for example, to analyze video); for candidate assessments see section 3",
               "The same prompt content as OpenRouter",
             ],
             [
-              "Additional model providers",
-              "Other AI models reached through OpenRouter (for example, OpenAI to draft scoring rubrics and Google Gemini to analyze video); for candidate assessments see section 3",
+              "Microsoft (Azure OpenAI)",
+              "Runs OpenAI models reached through OpenRouter (for example, to draft scoring rubrics and to index uploaded sources)",
               "The same prompt content as OpenRouter",
-            ],
-            [
-              "Anthropic",
-              "File storage and agent sessions used to generate assessments",
-              "Job and company material, assessment files, and instructions for each step",
             ],
             [
               "Code-execution sandboxes",
@@ -103,8 +105,13 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
             ],
             [
               "Apify",
-              "Reading public LinkedIn profiles: a hiring manager's own profile when they provide it at onboarding, and people a customer asks the agent to research",
+              "Reading public LinkedIn profiles: a hiring manager's own profile when they provide it at onboarding, people a customer asks the agent to research, and people Find candidates matches to a role",
               "A person's LinkedIn profile address or name, and the profile details returned",
+            ],
+            [
+              "Treg",
+              "Looking up the work email address of a person a customer found and chose to contact, through the business-contact data providers it works with (such as Hunter, Prospeo and LeadMagic)",
+              "The person's LinkedIn profile address, and the work email address returned",
             ],
             [
               "Crustdata",
@@ -112,6 +119,17 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
               "Company names, person names or profile addresses, and the data returned",
             ],
           ],
+        },
+        {
+          kind: "p",
+          text:
+            "None of these providers may train models on the content we send. " +
+            "Anthropic keeps API content for up to 30 days. OpenRouter's model " +
+            "providers do not store prompts or responses after a request " +
+            "completes, except that Google may keep a prompt its safety systems " +
+            "flag for up to 90 days to investigate abuse; Google does not use " +
+            "those prompts for training. Assessment-generation sessions and files " +
+            "at Anthropic are kept until the customer's organization is deleted.",
         },
       ],
     },
@@ -202,7 +220,7 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
               "Error traces and request context, with credentials and request bodies removed; may include user and organization identifiers",
             ],
             [
-              "Langfuse",
+              "LangSmith (LangChain, Inc.)",
               "Tracing of AI workforce-agent runs, to understand and debug what the agent did",
               "Which steps and tools ran, timings, token usage and cost, and user, organization and session identifiers; depending on configuration, also tool inputs and results and the model's replies, which can include organization and candidate content. Email addresses, names, salary and similar fields are removed before sending",
             ],

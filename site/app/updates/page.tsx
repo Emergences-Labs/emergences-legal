@@ -22,7 +22,7 @@ export default function UpdatesPage(): ReactElement {
   return (
     <article>
       <header className="pb-1">
-        <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+        <p className="m-0 font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
           {LEGAL_ENTITY}
         </p>
         <h1 className="mt-2.5 font-serif text-[30px] font-normal leading-[1.14] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[34px]">
@@ -42,7 +42,7 @@ export default function UpdatesPage(): ReactElement {
               {["Document", "Applies to", "Version", "Effective"].map((h) => (
                 <th
                   key={h}
-                  className="py-2 pr-4 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--text-muted)]"
+                  className="py-2 pr-4 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--text-muted)]"
                 >
                   {h}
                 </th>

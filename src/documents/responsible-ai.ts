@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const RESPONSIBLE_AI_VERSION = "2026-11-19";
-export const RESPONSIBLE_AI_EFFECTIVE_DATE = "November 19, 2026";
+export const RESPONSIBLE_AI_VERSION = "2026-11-29";
+export const RESPONSIBLE_AI_EFFECTIVE_DATE = "November 29, 2026";
 
 export const RESPONSIBLE_AI_DOC: LegalDocument = {
   slug: "responsible-ai",
@@ -53,10 +53,15 @@ export const RESPONSIBLE_AI_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "Every consequential use keeps a human in the loop: the employer " +
-            "reviews the evaluation and decides. On our side, evaluation logic is " +
-            "built and changed under review, and outputs flag low-evidence " +
-            "observations for human attention rather than guessing.",
+            "The employer reviews the evaluation and makes every hiring " +
+            "decision; the system gives no hire or no-hire recommendation. Two " +
+            "automatic steps happen before a person sees the result, and we name " +
+            "them so employers can account for them: a red-flag rubric verdict " +
+            "invalidates a submission, and the provider that runs the live call " +
+            "ends the call if the camera shows only people who appear to be under " +
+            "18. A candidate can ask for a person to review either. On our side, " +
+            "evaluation logic is built and changed under review, and low-evidence " +
+            "observations are flagged for a person rather than guessed.",
         },
       ],
     },
@@ -68,8 +73,8 @@ export const RESPONSIBLE_AI_DOC: LegalDocument = {
           kind: "list",
           items: [
             "Assessments are scored against observable evidence from the work, using explicit criteria — not overall impression.",
-            "An unobserved behavior is treated as “insufficient evidence”, never as a failure, so quiet or unconventional working styles are not penalized.",
-            "The system does not use, request, or infer protected characteristics, and does not use proxies (such as location) for them.",
+            "Each rubric verdict and each skill level must cite observed evidence. A rubric item the evidence cannot settle is marked not assessed rather than failed. The Competency average does count an unobserved skill as zero, which is why employers are told to read which skills were observed.",
+            "The assessment does not use, request, or infer protected characteristics, or stand-ins for them, as inputs to a score, and it never infers a candidate's emotions.",
             "We are building disparate-impact testing into the assessment, support employers' own bias audits, and will publish a summary once our tool is independently audited.",
           ],
         },

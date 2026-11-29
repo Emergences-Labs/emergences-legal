@@ -1,21 +1,19 @@
 // =============================================================
 // Assessment Model Card — documentation of the candidate-evaluation system.
 //
-// DRAFTING BASELINE. Written to the model-card / system-card convention and
-// grounded in the canonical competency model (docs/reference/competency-model.md:
-// AI Quotient vs Competency, 3 competencies × 14 constructs, 0–5 scores with
-// null for insufficient evidence, two-stage scoring, six signal sources,
-// three-valued logic). This is the artifact enterprise diligence and EU AI Act
-// technical documentation expect. Reconcile specifics (model providers,
-// validation data, measured performance) with engineering before publication —
-// several values are intentionally left as clearly-marked placeholders.
+// Written to the model-card / system-card convention and grounded in the
+// product's current measurement model: the AI Quotient (the result, against the
+// assessment's rubrics) and Competency (the process, against the 8-area BARS
+// framework of 100 human skills, levels 1 to 4). The measured figures come from
+// the neowork-hiring technical manual (2026-11-19), which carries the query
+// behind each; re-measure them when this card is next revised.
 // =============================================================
 
 import { PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const MODEL_CARD_VERSION = "2026-11-20";
-export const MODEL_CARD_EFFECTIVE_DATE = "November 20, 2026";
+export const MODEL_CARD_VERSION = "2026-11-29";
+export const MODEL_CARD_EFFECTIVE_DATE = "November 29, 2026";
 
 export const MODEL_CARD_DOC: LegalDocument = {
   slug: "model-card",
@@ -116,7 +114,7 @@ export const MODEL_CARD_DOC: LegalDocument = {
           rows: [
             [
               "AI Quotient",
-              "Result level — what the candidate shipped with AI, graded against the same task done by AI alone. Reported by domain.",
+              "Result level: how much of what the assessment's scoring standard asks for the delivered work achieved. An AI agent also attempts the task and is scored on the same rubric, as a comparison; that comparison is not part of the score.",
               "0–100",
             ],
             [
@@ -125,18 +123,20 @@ export const MODEL_CARD_DOC: LegalDocument = {
               "0–100",
             ],
             [
-              "Construct scores",
-              "14 constructs across 3 competencies, each supported by cited evidence from the work.",
-              "0–5 (or “insufficient evidence”)",
+              "Competency skills",
+              "Up to 100 human skills in eight areas, each levelled against written behaviour anchors and tied to cited evidence from the session.",
+              "Level 1 to 4, or no level",
             ],
           ],
         },
         {
           kind: "p",
           text:
-            "Every construct score is tied to specific evidence. Where the evidence " +
-            "is insufficient, the system records “insufficient evidence” rather " +
-            "than a low score.",
+            "Every verdict and every level is tied to specific evidence. A rubric " +
+            "item the evidence cannot settle is marked not assessed rather than " +
+            "failed. In the Competency average, a skill the session gave no " +
+            "chance to observe has no level and counts as zero, so a shorter or " +
+            "narrower session lowers that headline.",
         },
       ],
     },
@@ -150,8 +150,9 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "Two-stage scoring: first identify observable evidence, then combine that evidence to infer a level — no “overall impression” judgments.",
             "Explicit criteria: every rubric reduces to a defined observable variable with inclusion/exclusion thresholds.",
             "Three-valued logic: each criterion is confirmed-true, confirmed-false, or undeterminable — the last is distinct from a failure.",
-            "Unobserved is never penalized: a behavior that was not observed is flagged for human review, not scored as absent.",
-            "Multi-source corroboration: no single signal is decisive; the submitted deliverable wins on conflicts about the result.",
+            "Not enough evidence is not a failure for a rubric item; in the Competency average an unobserved skill counts as zero (see Outputs).",
+            "Corroboration: a level needs evidence from the session, and on conflicts about the result the submitted work wins.",
+            "One exception to corroboration: a rubric item the scoring standard marks as a red flag (for example, passing off AI-written work as one's own where the task forbids it) sets the AI Quotient to zero and invalidates the submission, without a person confirming it first. The candidate can ask for a person to review it.",
           ],
         },
       ],
@@ -163,10 +164,14 @@ export const MODEL_CARD_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "The employer reviews the report and makes the decision. Evaluation " +
+            "The employer reviews the report and makes the decision; the system " +
+            "gives no hire or no-hire recommendation and no cut score. Evaluation " +
             "logic is authored and changed under review. Low-evidence and " +
-            "conflicting signals are surfaced for a human rather than resolved " +
-            "silently.",
+            "conflicting signals are surfaced for a person rather than resolved " +
+            "silently. Two steps are automatic and named so employers can account " +
+            "for them: a red-flag verdict invalidates a submission, and the call " +
+            "provider ends a live call if the camera shows only people who appear " +
+            "to be under 18. Employers' duties are in the Instructions for Use.",
         },
       ],
     },
@@ -181,6 +186,8 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "Assessment of work done with AI depends on the quality and completeness of the captured session signals.",
             "Like any AI system, the underlying models can make mistakes; this is why evidence is cited and human review is required.",
             "The system is not a measure of a person's worth, intelligence, or fixed ability.",
+            "The live call, where an assessment has one, is in English only, and the candidate has one attempt.",
+            "The letter grades (A to F) are bands of the same score; treating a letter as a pass mark sets a cut score, and a single run near it can fall either side.",
           ],
         },
       ],
@@ -192,12 +199,31 @@ export const MODEL_CARD_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "The design choices above — evidence-based scoring, not penalizing " +
-            "the unobserved, excluding protected characteristics and their proxies " +
-            "— are fairness controls. We assess the system for disparate impact and " +
-            "publish a summary when it is independently audited. [Measured " +
-            "performance and demographic-parity results to be added from the " +
-            "current validation and audit.]",
+            "Evidence-based scoring and excluding protected characteristics as " +
+            "inputs are fairness controls. Measured scorer consistency, from work " +
+            "the system had already scored twice (not a random sample, so read as " +
+            "indicative):",
+        },
+        {
+          kind: "table",
+          columns: ["Measure", "Result", "Based on"],
+          rows: [
+            ["Same verdict on a rubric item", "About 9 times in 10 (Cohen's kappa 0.82)", "2,188 items scored twice on identical work"],
+            ["Agreement of AI Quotient totals", "Intraclass correlation 0.85", "97 submissions scored twice"],
+            ["Typical scorer error of one AI Quotient total", "About 10 to 12 points on 100", "The same 97 submissions"],
+            ["Competency: same level when both scorings found evidence", "92% of skills, never more than one level apart", "25 submissions scored twice"],
+            ["Competency: whether a skill was observed at all", "The two scorings disagreed on about half", "The same 25 submissions"],
+          ],
+        },
+        {
+          kind: "p",
+          text:
+            "No reliability claim is made for the Competency headline yet, and " +
+            "no study linking scores to later job performance has been completed. " +
+            "Results by demographic group have not been measured: most " +
+            "assessments have too few candidates for a meaningful comparison, and " +
+            "no independent bias audit has been completed. The Bias Audit page " +
+            "will carry the results when one is.",
         },
       ],
     },

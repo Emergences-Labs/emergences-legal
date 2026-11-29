@@ -53,11 +53,11 @@
 //   with each consent instead.
 // =============================================================
 
-import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
+import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-11-20";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "November 20, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-11-29";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "November 29, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -168,7 +168,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "team: they can run and test what you submit, judge which text you " +
             "wrote yourself, score your work, rate your skills on a scale of " +
             "levels, and flag a submission that breaks a rule of the task, which " +
-            "invalidates it. An AI also checks the recording for private content " +
+            "invalidates it. That flag takes effect without a person confirming " +
+            "it first; you can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
             "and decides which parts the hiring team sees, and the hiring team " +
             "can ask an AI questions about your session.",
         },
@@ -191,7 +192,22 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             `to delete its copy. The screen recording described above continues ` +
             `during the call, so it can show the call page, including your own ` +
             `picture if your camera is on. You can complete the written work ` +
-            `without joining the call; the call is then not evaluated.`,
+            `without joining the call; the call is then not evaluated. The ` +
+            `provider checks the camera image for people who appear to be under ` +
+            `18 and ends the call if it sees only such people. If that happens ` +
+            `to you by mistake, or the call does not suit you, ask the hiring ` +
+            `team for another way to be assessed.`,
+        },
+        {
+          kind: "sub",
+          heading: "If your work sample is a single call",
+          text:
+            `Some work samples are one live call in your browser and nothing ` +
+            `else, with no desktop app. Then nothing on your computer is ` +
+            `recorded apart from the call itself, the call is the whole of what ` +
+            `is evaluated, and you have one attempt: leaving the call ends it. ` +
+            `The call is in English. If your connection fails or you need an ` +
+            `adjustment, ask the hiring team through the link on the call page.`,
         },
       ],
     },
@@ -294,6 +310,20 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "and to comply with law. It is not sold, and we never use it to train " +
             "or fine-tune AI models.",
         },
+        {
+          kind: "sub",
+          heading: "Your talent profile",
+          text:
+            `${PRODUCT_NAME} also keeps, for itself, the skills your assessments ` +
+            `showed (each with the evidence behind it) in one talent profile for ` +
+            `you, across the employers that assess you. It is ours to keep, not ` +
+            `the Employer's, and we keep it because it lets you carry what you ` +
+            `showed to later opportunities without being assessed from scratch. ` +
+            `Another employer learns who you are from it only if you accept its ` +
+            `invitation. If you never claim the profile, it is deleted 12 months ` +
+            `after your last assessment. You can object to it, and ask us to ` +
+            `delete it, at any time at ${LEGAL_CONTACTS.privacy}.`,
+        },
       ],
     },
     {
@@ -314,10 +344,12 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
           kind: "sub",
           heading: "How to exercise them",
           text:
-            `Because the Employer controls your data, the fastest route is to ` +
-            `contact them. You can also contact ${PRODUCT_NAME} at ` +
-            `${LEGAL_CONTACTS.privacy}; we will help the Employer respond and, ` +
-            `where we must act, respond within the time the law requires. ` +
+            `For an accommodation, another way to be assessed, a human review ` +
+            `or an explanation, ask the hiring team, through the link in your ` +
+            `invitation: they make those decisions. For a copy of your data, a ` +
+            `correction or deletion, use the same link or write to ` +
+            `${LEGAL_CONTACTS.privacy}: the ${PRODUCT_NAME} privacy team answers ` +
+            `within 30 days and tells the Employer where it needs to act. ` +
             `Exercising a right will not be held against you.`,
         },
       ],
@@ -329,14 +361,17 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "We keep your assessment data, including the recording and the " +
-            "activity captured during an assessment session and the transcript " +
-            "of a live call, until the Employer " +
-            "deletes it or asks us to, or until we complete a verified request " +
-            "from you to delete it — unless the law requires us to keep it or it " +
-            "is needed for a legal claim. You can ask the Employer, or us, to " +
-            "delete it at any time. Our Data Retention & Deletion Policy has the " +
-            "details.",
+            "We delete the recording of your session, and the transcript of a " +
+            "live call, 180 days after the last of these: the Employer's " +
+            "decision about you, your score, your submission, or your " +
+            "withdrawal. The Employer can choose a shorter time. Your other assessment data is " +
+            "kept until the Employer deletes it or asks us to, unless the " +
+            "Employer has chosen a fixed period, which is never less than four " +
+            "years because hiring records must be kept that long in some places. " +
+            "We keep data longer only where the law requires it or it is needed " +
+            "for a legal claim. You can ask us to delete your data at any time; " +
+            "we answer within 30 days. Our Data Retention & Deletion Policy has " +
+            "the details.",
         },
       ],
     },
@@ -365,7 +400,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            `Questions about your data on ${PRODUCT_NAME}: ` +
+            `${PRODUCT_NAME} is operated by ${LEGAL_ENTITY}, ` +
+            `${LEGAL_MAILING_ADDRESS}. Questions about your data on ${PRODUCT_NAME}: ` +
             `${LEGAL_CONTACTS.privacy}. If you are in the EEA or UK, you may also ` +
             `contact your local data-protection authority. For decisions about a ` +
             `specific role, contact the Employer that invited you.`,

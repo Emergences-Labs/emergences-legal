@@ -32,8 +32,8 @@
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const TERMS_VERSION = "2026-11-19";
-export const TERMS_EFFECTIVE_DATE = "November 19, 2026";
+export const TERMS_VERSION = "2026-11-29";
+export const TERMS_EFFECTIVE_DATE = "December 29, 2026";
 
 export const TERMS_DOC: LegalDocument = {
   slug: "terms",
@@ -56,7 +56,7 @@ export const TERMS_DOC: LegalDocument = {
     },
     {
       label: "As-is, with limits",
-      text: "The Platform is provided “as is”, our liability is capped, and disputes are resolved as described below. Please read the full terms.",
+      text: "The Platform is provided “as is”, our liability is capped, and disputes go to individual arbitration in San Francisco. Please read the full terms.",
     },
   ],
   preamble:
@@ -74,7 +74,9 @@ export const TERMS_DOC: LegalDocument = {
       "By clicking to accept, signing an order form, or accessing or using the " +
       "Platform, you agree to these Terms on behalf of your organization and " +
       "represent that you are authorized to bind it. If you do not agree, do not " +
-      "use the Platform.",
+      "use the Platform. This version was published on November 29, 2026 and " +
+      "takes effect on December 29, 2026; until then the version of November " +
+      "19, 2026 applies, and we send it on request.",
   },
   sections: [
     {
@@ -120,8 +122,16 @@ export const TERMS_DOC: LegalDocument = {
           heading: "Access",
           text:
             "Subject to the Agreement, we grant the Customer a non-exclusive, " +
-            "non-transferable right to access and use the Platform for its internal " +
-            "hiring and evaluation during the term.",
+            "non-transferable right to access and use the Platform for its own " +
+            "hiring, assessment, role design and workforce planning during the term.",
+        },
+        {
+          kind: "sub",
+          heading: "Business use only",
+          text:
+            "The Platform is offered to businesses and other organizations, not " +
+            "to consumers. The person who accepts these Terms confirms that they " +
+            "do so for an organization and have authority to bind it.",
         },
         {
           kind: "sub",
@@ -214,7 +224,9 @@ export const TERMS_DOC: LegalDocument = {
             "the Customer pays except taxes on our net income. Seats are not " +
             "limited on any plan. Enterprise is not sold self-serve: it is a " +
             "yearly agreement that we quote and invoice, governed by the order " +
-            "form the Customer signs.",
+            "form the Customer signs. A school may use the Education plan described " +
+            "in the Fee Schedule once we approve its application, for teaching " +
+            "only and not for its own hiring.",
         },
         {
           kind: "sub",
@@ -223,17 +235,21 @@ export const TERMS_DOC: LegalDocument = {
             "A plan renews automatically at the end of each billing period, for a " +
             "period of the same length, until the Customer cancels it. By " +
             "subscribing, the Customer authorizes us and our payment processor to " +
-            "charge the payment method entered at checkout for each renewal. We " +
-            "will give reasonable advance notice of a price change, which applies " +
-            "from the next renewal after the notice.",
+            "charge the payment method entered at checkout for each renewal. A " +
+            "Customer that pays by invoice (where the Fee Schedule offers it) " +
+            "receives an invoice for each period instead, and that period's " +
+            "credits are granted once the invoice is paid. We will give at least " +
+            "30 days' notice of a price change, which applies from the next " +
+            "renewal after the notice.",
         },
         {
           kind: "sub",
           heading: "Usage credits",
           text:
             "Platform usage is metered in usage credits drawn from one balance per " +
-            "organization, and the credits an action uses reflect its underlying " +
-            "compute. Each plan grants the monthly credits stated in the Fee " +
+            "organization, and the credits an action uses reflect what it costs us " +
+            "to run. We give at least 30 days' notice before a change that makes " +
+            "the same work use more credits. Each plan grants the monthly credits stated in the Fee " +
             "Schedule once for each month of the plan, including each month of an " +
             "annual plan. The credits for a billing period are granted only once " +
             "that period's payment has succeeded, so a renewal's credits arrive " +
@@ -262,12 +278,15 @@ export const TERMS_DOC: LegalDocument = {
           text:
             "While a plan is active, the Customer may buy additional credits in " +
             "packs at the rates in the Fee Schedule, which are the same on every " +
-            "plan. The Customer may turn on automatic recharge, which buys credits " +
-            "at the same rates when the balance falls below a threshold the " +
-            "Customer sets, for an amount the Customer sets, charging the saved " +
-            "payment method, up to a monthly limit the Customer sets. Automatic " +
-            "recharge can be turned off at any time. A failed recharge stops " +
-            "further recharges and does not withdraw credits already held.",
+            "plan. A Customer with an active plan may turn on automatic recharge, " +
+            "which buys credits at the same rates when the balance falls below a " +
+            "threshold the Customer sets, for an amount the Customer sets, " +
+            "charging the saved card, up to a monthly limit the Customer sets. A " +
+            "member may set a monthly limit of up to $1,000; an owner or admin may " +
+            "set a higher one. We record who turned it on and the terms they " +
+            "agreed to. Automatic recharge can be turned off at any time. A " +
+            "failed recharge stops further recharges and does not withdraw " +
+            "credits already held.",
         },
         {
           kind: "sub",
@@ -287,7 +306,8 @@ export const TERMS_DOC: LegalDocument = {
           heading: "Open work samples",
           text:
             "Each plan limits how many work samples an organization may have open " +
-            "at the same time, as stated in the Fee Schedule. The limit applies " +
+            "at the same time, as stated in the Fee Schedule; an organization " +
+            "without an active plan may have two. The limit applies " +
             "when a work sample is opened: it never closes a work sample that is " +
             "already open, and publishing a new version of an open work sample " +
             "does not count as opening another.",
@@ -335,9 +355,14 @@ export const TERMS_DOC: LegalDocument = {
           heading: "Customer Data and Output",
           text:
             "As between the parties, the Customer owns its Customer Data. The " +
-            "Customer may use Output for its internal hiring purposes. The Customer " +
-            "grants us a limited license to host and process Customer Data to " +
-            "provide the Platform and as permitted by the Privacy Policy and DPA.",
+            "Customer may use Output for its own hiring, assessment and workforce " +
+            "purposes, and may share it with the candidate it describes. The " +
+            "Customer grants us a limited license to host and process Customer " +
+            "Data to provide the Platform and as permitted by the Privacy Policy " +
+            "and DPA, and to use it in de-identified, aggregated form that " +
+            "identifies neither the Customer nor any person, to measure and " +
+            "improve the Platform. We do not use Customer Data, or candidates' " +
+            "assessment data, to train or fine-tune AI models.",
         },
         {
           kind: "sub",
@@ -450,8 +475,12 @@ export const TERMS_DOC: LegalDocument = {
           text:
             "We will defend the Customer against a third-party claim that the " +
             "Platform infringes that third party's intellectual-property rights, " +
-            "and pay resulting damages finally awarded, subject to the exclusions " +
-            "and liability limits in the Agreement.",
+            "and pay resulting damages finally awarded. This does not apply to a " +
+            "claim caused by Customer Data, by the Customer's changes or " +
+            "combinations, or by use in breach of the Agreement. If the Platform " +
+            "is found or likely to infringe, we may modify it, obtain the right " +
+            "for the Customer to keep using it, or end the affected subscription " +
+            "and refund prepaid fees for the unused period.",
         },
         {
           kind: "sub",
@@ -524,12 +553,16 @@ export const TERMS_DOC: LegalDocument = {
           heading: "Arbitration and class waiver",
           text:
             "Any dispute not resolved informally will be finally settled by " +
-            "binding arbitration on an individual basis; the parties waive any " +
-            "right to a jury trial and to participate in a class or representative " +
-            "action, to the extent permitted by law. Either party may seek " +
-            "injunctive relief for intellectual-property or confidentiality " +
-            "matters in court. [Counsel to confirm arbitral forum, rules, seat, and " +
-            "any consumer/employment carve-outs.]",
+            "binding arbitration administered by the American Arbitration " +
+            "Association under its Commercial Arbitration Rules, before a single " +
+            "arbitrator, seated in San Francisco, California, and conducted in " +
+            "English. Judgment on the award may be entered in any court with " +
+            "jurisdiction. Arbitration is on an individual basis: the parties " +
+            "waive any right to a jury trial and to bring or join a class or " +
+            "representative action, to the extent permitted by law. Either party " +
+            "may bring an individual claim in small-claims court, and may seek " +
+            "injunctive relief in court for intellectual-property or " +
+            "confidentiality matters.",
         },
       ],
     },
@@ -559,10 +592,26 @@ export const TERMS_DOC: LegalDocument = {
           text:
             "The Agreement is the entire agreement on its subject and supersedes " +
             "prior discussions. If there is a conflict, the order of precedence is: " +
-            "an executed order form or recruiting services agreement, any accepted " +
-            "Fee Terms and the Fee Schedule (for billing), " +
-            "these Terms, and then the incorporated policies — except where a " +
-            "document expressly overrides a specific provision.",
+            "an executed order form or recruiting services agreement, then for " +
+            "billing the Fee Schedule and then any accepted Fee Terms, then these " +
+            "Terms, and then the incorporated policies, except where a document " +
+            "expressly overrides a specific provision.",
+        },
+        {
+          kind: "sub",
+          heading: "Force majeure",
+          text:
+            "Neither party is liable for a delay or failure caused by events " +
+            "beyond its reasonable control, other than a failure to pay.",
+        },
+        {
+          kind: "sub",
+          heading: "Export control and sanctions",
+          text:
+            "Each party will comply with the export-control and sanctions laws " +
+            "that apply to it. The Customer will not use or give access to the " +
+            "Platform in a sanctioned country or region, or for a person on a " +
+            "government restricted-party list.",
         },
         {
           kind: "sub",

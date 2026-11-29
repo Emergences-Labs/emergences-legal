@@ -13,22 +13,22 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const BIAS_AUDIT_VERSION = "2026-07-03";
-export const BIAS_AUDIT_EFFECTIVE_DATE = "July 3, 2026";
+export const BIAS_AUDIT_VERSION = "2026-11-29";
+export const BIAS_AUDIT_EFFECTIVE_DATE = "November 29, 2026";
 
 export const BIAS_AUDIT_DOC: LegalDocument = {
   slug: "bias-audit",
-  scope: "neohuman",
+  scope: "neowork",
   title: "Bias Audit",
   description:
-    "How NeoWork's assessment is independently audited for disparate impact, " +
-    "what we measure, and where the results are published.",
+    "The status of an independent bias audit of NeoWork's assessment, what an " +
+    "audit measures, and where its results will be published.",
   version: BIAS_AUDIT_VERSION,
   effectiveDate: BIAS_AUDIT_EFFECTIVE_DATE,
   omitGoverningLaw: true,
   ledgerExtra: [
     { label: "Status", value: "Audit not yet completed" },
-    { label: "Most recent audit", value: "—" },
+    { label: "Most recent audit", value: "None" },
   ],
   preamble:
     `Where the law treats our assessment as an automated employment decision ` +
@@ -38,13 +38,12 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
   notice: {
     label: "Current status",
     text:
-      "An independent bias audit of the assessment has not yet been completed. " +
-      "We have prepared the audit methodology and data plan below and are " +
-      "engaging an independent auditor; the results table and the required dates " +
-      "will be filled in here when the audit is delivered. Until then, employers " +
-      "using the tool for roles in jurisdictions that require an AEDT audit are " +
-      "responsible for their own compliance and should contact us for the data " +
-      "needed to support it.",
+      "No independent bias audit of the assessment has been completed, and " +
+      "none is scheduled. The methodology and data plan below are ready for an " +
+      "auditor. Until an audit is completed and published here, do not use the " +
+      "assessment to evaluate candidates for jobs in New York City, where Local " +
+      "Law 144 requires one before use. Employers elsewhere who need data for " +
+      "their own review can ask us for it.",
   },
   sections: [
     {
@@ -109,26 +108,11 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "When the independent audit is complete, the impact-ratio results " +
-            "appear in the table below. We do not publish provisional or " +
-            "self-generated figures in their place.",
-        },
-        {
-          kind: "table",
-          columns: ["Category", "Selection rate", "Impact ratio", "Records"],
-          rows: [
-            ["Sex", "—", "—", "Pending"],
-            ["Race / ethnicity", "—", "—", "Pending"],
-            ["Sex × race/ethnicity", "—", "—", "Pending"],
-          ],
-        },
-        {
-          kind: "callout",
-          label: "Results — pending independent audit",
-          text:
-            "The dashes above are placeholders for the audited figures. The audit " +
-            "date and the tool's distribution date will be published alongside " +
-            "them.",
+            "There are no results yet. When an independent audit is completed, " +
+            "its selection or scoring rates and impact ratios by sex, by race " +
+            "and ethnicity, and by both together will be published here, with " +
+            "the audit date and the date the tool was first distributed. We do " +
+            "not publish provisional or self-generated figures in their place.",
         },
       ],
     },
@@ -157,7 +141,7 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
           items: [
             "Scoring is based on cited evidence from the work against explicit criteria, not overall impression.",
             "Protected characteristics and their proxies are excluded from inputs and are never inferred.",
-            "An unobserved behavior is treated as insufficient evidence and flagged for human review, not penalized.",
+            "Unobserved behaviour lowers the Competency average (it counts as zero), so an audit will report how often skills went unobserved, by group.",
             "A human at the employer makes every decision.",
           ],
         },

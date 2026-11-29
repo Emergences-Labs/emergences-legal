@@ -2,142 +2,204 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import {
+  LEGAL_CONTACTS,
   LEGAL_ENTITY,
+  LEGAL_MAILING_ADDRESS,
   LEGAL_SCOPE_LABELS,
   type LegalDocument,
 } from "@emergences/legal";
-import { CATEGORY_LABELS, CATEGORY_ORDER, documentsIn } from "./catalog";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_LEADS,
+  CATEGORY_ORDER,
+  documentsIn,
+  recentlyRevised,
+} from "./catalog";
 
 export const dynamic = "force-static";
 
 /**
- * Every row on this page is the same shape: the DocRow from the product's
- * /legal index, down to the ArrowUpRight that nudges on hover.
+ * The legal center's home, redrawn 2026-11-29 from the approved canvas
+ * (neowork-hiring docs/design/2026-11-29-legal-center.md): grouped by who is
+ * reading, every document with the date it took effect, the most recent
+ * revisions, and the requests a candidate can make.
  *
- * The "Start here" group at the top is a CATEGORY SECTION, not a new component.
- * An earlier draft had a framed three-column panel there, which was invented for
- * this page and existed nowhere in the design system — so it read as a different
- * product. Routing a reader to the right document is a list of links, and the
- * system already has a list of links.
+ * Nothing here is computed from the build date. "Changed" marks were drawn on
+ * the canvas and left out on purpose: a static page cannot know when thirty
+ * days have passed, so the mark would outlive its truth until the next deploy.
+ * The effective date says the same thing and never goes stale.
+ *
+ * Every size is 12px or larger and no line joins facts with a dot, the house
+ * readability rules; the jump links and cards are at least 44px tall.
  */
-function Row({
-  title,
-  blurb,
-  href,
-  chip,
-}: {
-  title: string;
-  blurb: string;
-  href: string;
-  chip?: string;
-}): ReactElement {
+function DocCard({ doc }: { doc: LegalDocument }): ReactElement {
   return (
-    <Link
-      href={href}
-      className="group flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3.5 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)]"
-    >
-      <div className="min-w-0">
-        <div className="flex items-center gap-2">
-          <span className="text-[14px] font-semibold text-[var(--text-primary)]">
-            {title}
+    <li className="flex">
+      <Link
+        href={`/${doc.slug}`}
+        className="group flex min-h-[44px] flex-1 flex-col gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3.5 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)]"
+      >
+        <span className="flex items-start justify-between gap-2">
+          <span className="text-[15px] font-semibold leading-snug text-[var(--text-primary)]">
+            {doc.title}
           </span>
           <ArrowUpRight
-            className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand)]"
             strokeWidth={2}
             aria-hidden
           />
-          {chip ? (
-            <span className="shrink-0 rounded-full border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
-              {chip}
-            </span>
-          ) : null}
-        </div>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
-          {blurb}
-        </p>
-      </div>
-    </Link>
+        </span>
+        <span className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+          {doc.description}
+        </span>
+        <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[12px] text-[var(--text-muted)]">
+          <span>Effective {doc.effectiveDate}</span>
+          <span className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5">
+            {LEGAL_SCOPE_LABELS[doc.scope]}
+          </span>
+        </span>
+      </Link>
+    </li>
   );
 }
 
-const START_HERE = [
+const CANDIDATE_ASKS = [
   {
-    title: "You are a customer",
-    blurb:
-      "You use NeoWork to redesign roles and assess candidates. Start with the Terms of Service.",
-    href: "/terms",
+    title: "An accommodation",
+    text: "More time, a screen reader, captions or another format. The hiring team decides, and we help put it in place.",
   },
   {
-    title: "You are a candidate",
-    blurb:
-      "You were invited to an assessment, or took one from a public posting. Start with the Candidate Privacy Notice.",
-    href: "/candidate-privacy",
+    title: "Another way to be assessed",
+    text: "If you would rather not be assessed with AI. The hiring team chooses the other way.",
   },
   {
-    title: "You are visiting our website",
-    blurb:
-      "You are reading emergences.ai and nothing more. Start with the Website Privacy Notice.",
-    href: "/website-privacy",
+    title: "A person to review your result",
+    text: "Or an explanation of how it was reached, from the evidence in your work.",
+  },
+  {
+    title: "Your data",
+    text: "A copy, a correction or deletion. Our privacy team answers within 30 days.",
   },
 ];
 
 export default function LegalIndexPage(): ReactElement {
+  const recent = recentlyRevised(6);
   return (
     <article>
       <header className="pb-1">
-        <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
-          {LEGAL_ENTITY}
-        </p>
-        <h1 className="mt-2.5 font-serif text-[30px] font-normal leading-[1.14] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[36px]">
-          Legal &amp; Trust
+        <p className="m-0 text-[13px] text-[var(--text-muted)]">{LEGAL_ENTITY}</p>
+        <h1 className="mt-2 font-serif text-[32px] font-normal leading-[1.14] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[38px]">
+          Legal and Trust
         </h1>
-        <p className="mt-4 max-w-[46ch] text-[14px] leading-[1.7] text-[var(--text-secondary)]">
-          Our agreements, privacy notices, AI-transparency artifacts, and trust
-          commitments, in one place. Each document states the product it governs
-          and the date it took effect.
+        <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.7] text-[var(--text-secondary)]">
+          Every agreement, policy and notice for our products in one place. Each
+          one opens with a short summary in plain words, then the full text.
         </p>
       </header>
 
-      <div className="mt-9 space-y-9">
-        <section>
-          <h2 className="border-b border-[var(--border-subtle)] pb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            Start here
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {START_HERE.map((entry) => (
-              <Row key={entry.href} {...entry} />
-            ))}
-          </div>
-        </section>
+      <nav aria-label="Who is reading" className="mt-7">
+        <p className="m-0 text-[13px] text-[var(--text-secondary)]">Go to what matters to you</p>
+        <ul className="mt-2.5 flex list-none flex-wrap gap-2 p-0">
+          {CATEGORY_ORDER.map((category) => (
+            <li key={category}>
+              <a
+                href={`#${category}`}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 text-[14px] text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)]"
+              >
+                {CATEGORY_LABELS[category]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
+      <section
+        aria-labelledby="candidate-asks"
+        className="mt-8 rounded-[var(--radius-lg)] border border-[var(--brand-border)] bg-[var(--brand-subtle)] px-5 py-5"
+      >
+        <h2 id="candidate-asks" className="m-0 font-serif text-[19px] font-normal text-[var(--text-primary)]">
+          Taking a work sample? Ask for what you need
+        </h2>
+        <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+          Use the link in your invitation email, or write to{" "}
+          <a href={`mailto:${LEGAL_CONTACTS.privacy}`} className="font-medium text-[var(--brand)] no-underline hover:underline">
+            {LEGAL_CONTACTS.privacy}
+          </a>
+          . Asking never counts against you.
+        </p>
+        <ul className="mt-4 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
+          {CANDIDATE_ASKS.map((ask) => (
+            <li
+              key={ask.title}
+              className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3"
+            >
+              <p className="m-0 text-[14px] font-semibold text-[var(--text-primary)]">{ask.title}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">{ask.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-10 space-y-10">
         {CATEGORY_ORDER.map((category) => {
           const docs = documentsIn(category);
           if (docs.length === 0) return null;
           return (
-            <section key={category}>
-              <h2 className="border-b border-[var(--border-subtle)] pb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                {CATEGORY_LABELS[category]}
-              </h2>
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {docs.map((doc: LegalDocument) => (
-                  <Row
-                    key={doc.slug}
-                    title={doc.title}
-                    blurb={doc.description}
-                    href={`/${doc.slug}`}
-                    chip={LEGAL_SCOPE_LABELS[doc.scope]}
-                  />
-                ))}
+            <section key={category} id={category} aria-labelledby={`${category}-title`} className="scroll-mt-20">
+              <div className="flex items-baseline justify-between gap-3 border-b border-[var(--border-subtle)] pb-2">
+                <h2 id={`${category}-title`} className="m-0 font-serif text-[21px] font-normal text-[var(--text-primary)]">
+                  {CATEGORY_LABELS[category]}
+                </h2>
+                <span className="text-[13px] text-[var(--text-muted)]">
+                  {docs.length === 1 ? "1 document" : `${docs.length} documents`}
+                </span>
               </div>
+              <p className="mt-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                {CATEGORY_LEADS[category]}
+              </p>
+              <ul className="mt-4 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
+                {docs.map((doc) => (
+                  <DocCard key={doc.slug} doc={doc} />
+                ))}
+              </ul>
             </section>
           );
         })}
       </div>
 
-      <footer className="mt-12 border-t border-[var(--border-subtle)] pt-6">
-        <p className="m-0 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
-          Looking for something you don&apos;t see here? Contact us and we&apos;ll
-          point you to the right document or prepare one.
+      <section aria-labelledby="recent" className="mt-12 border-t border-[var(--border-subtle)] pt-6">
+        <h2 id="recent" className="m-0 font-serif text-[19px] font-normal text-[var(--text-primary)]">
+          Most recently revised
+        </h2>
+        <ol className="mt-3 list-none p-0">
+          {recent.map((doc) => (
+            <li
+              key={doc.slug}
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--border-subtle)] py-2.5 last:border-0"
+            >
+              <Link href={`/${doc.slug}`} className="text-[14px] font-medium text-[var(--brand)] no-underline hover:underline">
+                {doc.title}
+              </Link>
+              <span className="text-[13px] text-[var(--text-muted)]">Effective {doc.effectiveDate}</span>
+            </li>
+          ))}
+        </ol>
+        <Link href="/updates" className="mt-2 inline-flex min-h-[44px] items-center text-[14px] text-[var(--brand)] no-underline hover:underline">
+          Every document, with its version
+        </Link>
+      </section>
+
+      <footer className="mt-10 border-t border-[var(--border-subtle)] pt-6">
+        <h2 className="m-0 font-serif text-[17px] font-normal text-[var(--text-primary)]">Ask us</h2>
+        <p className="mt-2 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+          Privacy, legal and security questions go to one monitored inbox:{" "}
+          <a href={`mailto:${LEGAL_CONTACTS.legal}`} className="font-medium text-[var(--brand)] no-underline hover:underline">
+            {LEGAL_CONTACTS.legal}
+          </a>
+          .
+        </p>
+        <p className="mt-1 text-[13px] leading-[1.7] text-[var(--text-muted)]">
+          {LEGAL_ENTITY}, {LEGAL_MAILING_ADDRESS}
         </p>
       </footer>
     </article>

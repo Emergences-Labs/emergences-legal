@@ -13,7 +13,7 @@ export default function ProductUpdatesPage() {
   return (
     <article>
       <header>
-        <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+        <p className="m-0 font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
           {LEGAL_ENTITY}
         </p>
         <h1 className="mt-2.5 font-serif text-[30px] font-normal leading-[1.14] tracking-[-0.02em] sm:text-[34px]">
@@ -27,8 +27,11 @@ export default function ProductUpdatesPage() {
       </header>
 
       <section aria-labelledby="web-maintenance" className="mt-8 border-t border-[var(--border-subtle)] pt-6">
-        <p className="m-0 font-mono text-[11px] leading-[1.8] text-[var(--text-muted)]">
-          NeoWork web · Released October 18, 2026 · Note published October 20, 2026
+        <p className="m-0 text-[13px] leading-[1.7] text-[var(--text-muted)]">
+          NeoWork web, released October 18, 2026.
+        </p>
+        <p className="m-0 text-[13px] leading-[1.7] text-[var(--text-muted)]">
+          Note published October 20, 2026.
         </p>
         <h2 id="web-maintenance" className="mt-2 font-serif text-[22px] font-normal leading-[1.3]">
           Web application maintenance
