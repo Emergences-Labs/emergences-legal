@@ -55,11 +55,13 @@
 //   website's ScrapIn fallback is off in production: read 2026-11-14, Vercel
 //   production has no SCRAPIN_API_KEY, and without one tryScrapin returns
 //   before any request. Setting that key would make this list wrong.
-// - Exa is not listed (operator, 2026-12-02: no DPA signed). It is off in
-//   production: read 2026-12-02, the personal agent's Railway service has no
-//   EXA_API_KEY, the agent resolves Exa only from that variable, and the
-//   website never calls Exa. Web search falls back to the model provider's own
-//   search through OpenRouter. Setting that key would make this list wrong.
+// - Exa IS listed (operator, 2026-12-02 23:05, reversing the 05:06 "no DPA"
+//   reading: NeoHuman will run its own Exa key for the agent's web search, and
+//   Exa goes in the policy). What reaches Exa: the agent's search terms and the
+//   addresses of public pages it reads (services/neohuman-agent tools
+//   web_search_exa / web_fetch_exa), which can carry a company or role the
+//   person named. Exa's DPA sits in its Trust Center; how it takes effect is
+//   unconfirmed, so it stays inside the provider marker in section 4.
 // =============================================================
 
 import {
@@ -263,6 +265,7 @@ export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
             ["AI model", "Reads your profile during intake, for a limited group of accounts in a pilot", "Google (Gemini API)"],
             ["AI image model", "Draws your illustrated portrait from your photo", "OpenRouter, which routes the request to an image model"],
             ["Public profile retrieval", "Retrieves public LinkedIn profiles from links you give us", "Apify"],
+            ["Web search", "Searches the web and reads public pages when NeoHuman researches for you. It receives the search terms and page addresses, which can include a company or role you mention", "Exa"],
             ["Payments and identity verification", "Processes purchases, and ran identity checks for accounts verified in an earlier version", "Stripe"],
             ["Email", "Sends sign-in, notification and invitation emails", "Resend, Loops"],
             ["Product analytics", "Measures, in aggregate, how features are used", "PostHog, Vercel Analytics"],
