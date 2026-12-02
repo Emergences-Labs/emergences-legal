@@ -55,6 +55,11 @@
 //   website's ScrapIn fallback is off in production: read 2026-11-14, Vercel
 //   production has no SCRAPIN_API_KEY, and without one tryScrapin returns
 //   before any request. Setting that key would make this list wrong.
+// - Exa is not listed (operator, 2026-12-02: no DPA signed). It is off in
+//   production: read 2026-12-02, the personal agent's Railway service has no
+//   EXA_API_KEY, the agent resolves Exa only from that variable, and the
+//   website never calls Exa. Web search falls back to the model provider's own
+//   search through OpenRouter. Setting that key would make this list wrong.
 // =============================================================
 
 import {

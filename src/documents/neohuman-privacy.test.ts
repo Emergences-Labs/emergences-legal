@@ -75,13 +75,16 @@ describe("NeoHuman Privacy Policy", () => {
     expect(text).not.toMatch(/notion|connected[- ]account|connect (an|other) account|disconnect/i);
   });
 
-  it("names no provider the product has no data terms with (operator 2026-11-14)", () => {
-    // ScrapIn, Slack and Crustdata have no signed DPA: none is listed, and
-    // the product's own use of each is off (ScrapIn has no production key,
-    // Crustdata was removed). The premise: the provider table is there.
+  it("names no provider the product has no data terms with (operator 2026-11-14, 2026-12-02)", () => {
+    // ScrapIn, Slack, Crustdata and Exa have no signed DPA: none is listed,
+    // and the product's own use of each is off (ScrapIn and Exa have no
+    // production key, Crustdata was removed). Whole words, so "example" is
+    // not Exa. The premise: the provider table is there.
     const shared = sectionText(/who we share/i);
     expect(shared).toMatch(/Apify/);
-    for (const name of ["ScrapIn", "Slack", "Crustdata"]) expect(allText(), name).not.toMatch(new RegExp(name, "i"));
+    for (const name of ["ScrapIn", "Slack", "Crustdata", "Exa"]) {
+      expect(allText(), name).not.toMatch(new RegExp(`\\b${name}\\b`, "i"));
+    }
   });
 
   it("promises nothing about how long AI providers keep what they are sent", () => {
