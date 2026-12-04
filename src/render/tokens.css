@@ -10,6 +10,13 @@
    A host that already defines these (the product's globals.css does) can ignore
    this file. A host that does not — the legal site — imports it.
 
+   THE VALUES ARE NEOWORK'S (2026-12-04, operator: the legal pages look like the
+   Trust Center). Read from the custom properties in effect on
+   hiring.neo-work.ai/trust and /legal/privacy that day, so a document on
+   legal.emergences.ai and the same document inside the product are drawn in
+   the same colours. The product's generated design-tokens.json is the source;
+   a value changed there is changed here in the same release.
+
    The @media print block is not decoration either. It is the only thing that
    turns a dark-mode reader's screen into a black-on-white instrument when they
    print or save a PDF of a contract, and it is scoped to `.legal-doc`, which
@@ -19,8 +26,8 @@
 :root {
   /* Text */
   --text-primary: #2b2722;
-  --text-secondary: #5c5147;
-  --text-muted: #6f665c;
+  --text-secondary: #4e453c;
+  --text-muted: #564c43;
 
   /* Surfaces */
   --surface-card: #fffdf8;
@@ -28,10 +35,10 @@
   --surface-hover: #f3efe7;
 
   /* Borders */
-  --border-subtle: rgba(74, 58, 42, 0.08);
+  --border-subtle: rgba(74, 58, 42, 0.12);
 
   /* Brand */
-  --brand: #7c6249;
+  --brand: #70563d;
   --brand-border: rgba(124, 98, 73, 0.26);
   --brand-subtle: rgba(124, 98, 73, 0.1);
 

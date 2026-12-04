@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Sheet } from "../sheet";
 import type { Metadata } from "next";
 import { LEGAL_ENTITY } from "@emergences/legal";
 
@@ -11,6 +12,7 @@ export const dynamic = "force-static";
 
 export default function ProductUpdatesPage() {
   return (
+    <Sheet>
     <article>
       <header>
         <p className="m-0 font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
@@ -58,5 +60,6 @@ export default function ProductUpdatesPage() {
         .
       </p>
     </article>
+    </Sheet>
   );
 }
