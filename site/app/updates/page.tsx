@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Sheet } from "../sheet";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { ALL_LEGAL_DOCUMENTS, LEGAL_ENTITY, LEGAL_SCOPE_LABELS } from "@emergences/legal";
@@ -20,6 +21,7 @@ const ROWS = [...ALL_LEGAL_DOCUMENTS].sort((a, b) =>
 
 export default function UpdatesPage(): ReactElement {
   return (
+    <Sheet>
     <article>
       <header className="pb-1">
         <p className="m-0 font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
@@ -78,5 +80,6 @@ export default function UpdatesPage(): ReactElement {
         </table>
       </div>
     </article>
+    </Sheet>
   );
 }

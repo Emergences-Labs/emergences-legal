@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { ALL_LEGAL_DOCUMENTS, legalDocumentBySlug } from "@emergences/legal";
 import { LegalDocumentView } from "@emergences/legal/render";
 import { PrintButton } from "../print-button";
+import { Sheet } from "../sheet";
 import { PENDING_FRAMER_RETIREMENT } from "../pending-framer-retirement";
 
 export const dynamic = "force-static";
@@ -37,5 +38,9 @@ export default async function LegalDocumentPage({
   if (!doc) notFound();
   // Same renderer the product uses at the moment of acceptance — one document,
   // not two renderings of it.
-  return <LegalDocumentView doc={doc} printSlot={<PrintButton />} />;
+  return (
+    <Sheet>
+      <LegalDocumentView doc={doc} printSlot={<PrintButton />} />
+    </Sheet>
+  );
 }
