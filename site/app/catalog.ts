@@ -77,6 +77,13 @@ if (UNCATEGORIZED.length > 0) {
   );
 }
 
+/** The group a document sits in. */
+export function categoryOf(slug: string): Category {
+  const category = CATEGORY_BY_SLUG[slug];
+  if (!category) throw new Error(`"${slug}" has no category`);
+  return category;
+}
+
 /** A group's documents, in the order written above (the order a reader needs). */
 export function documentsIn(category: Category): LegalDocument[] {
   const order = Object.keys(CATEGORY_BY_SLUG);

@@ -1,113 +1,36 @@
-import { ArrowUpRight, Building2, FileText, Lock, Mail, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import type { ReactElement, ReactNode } from "react";
-import {
-  LEGAL_CONTACTS,
-  LEGAL_SCOPE_LABELS,
-  type LegalDocument,
-} from "@emergences/legal";
-import {
-  CATEGORY_LABELS,
-  CATEGORY_LEADS,
-  CATEGORY_ORDER,
-  type Category,
-  documentsIn,
-  recentlyRevised,
-} from "./catalog";
+import { ALL_LEGAL_DOCUMENTS, LEGAL_CONTACTS, LEGAL_SCOPE_LABELS, type LegalDocument, type LegalScope } from "@emergences/legal";
+import { CATEGORY_LABELS, CATEGORY_LEADS, CATEGORY_ORDER, documentsIn } from "./catalog";
+import { effectiveDay, isPending, publicationDays, shortDay, today, upcomingChange } from "./dates";
+import { LegalIndex, type Chip, type IndexGroup, type IndexRow } from "./legal-index";
 import { TRUST_CENTER_URL } from "./origin";
-import { BUTTON_OUTLINE, BUTTON_PRIMARY, CARD, FOCUS, LINK } from "./ui";
+import { BUTTON_OUTLINE, BUTTON_PRIMARY, CARD, LINK } from "./ui";
 
-export const dynamic = "force-static";
+// "Takes effect" depends on today, so the page is regenerated hourly instead of
+// frozen at the build (dates.ts).
+export const revalidate = 3600;
 
 /**
- * The legal center's home: grouped by who is reading (the approved 2026-11-29
- * canvas, neowork-hiring docs/design/2026-11-29-legal-center.md), drawn as
- * NeoWork's Trust Center is drawn (2026-12-04, operator: 「很多部分 privacy 啥的
- * 都要跟 trust 这边统一」): an overview card with tiles, then one card per
- * group, each document a row with its title, what it is, the date it took
- * effect and a View link.
- *
- * Nothing here is computed from the build date. "Changed" marks were drawn on
- * the canvas and left out on purpose: a static page cannot know when thirty
- * days have passed, so the mark would outlive its truth until the next deploy.
- * The effective date says the same thing and never goes stale.
+ * The legal center's home, built to the approved 2026-12-05 canvas (operator:
+ * 「都保留…开始落地」): one search over every document, two rows of filters
+ * (who is reading, which product), the documents grouped by reader, and beside
+ * them what is changing next, when the current versions were published, and
+ * who to ask. Drawn as NeoWork's Trust Center is drawn (2026-12-04).
  *
  * Every size is 12px or larger and no line joins facts with a dot, the house
  * readability rules.
  */
 
-/** Each reader group's mark, in the place the Trust Center draws a badge's. */
-const CATEGORY_ICONS: Record<Category, LucideIcon> = {
-  employers: Building2,
-  candidates: UserRound,
-  privacy: Lock,
-  trust: ShieldCheck,
+/** The product filter's words for each scope: the package calls Emergences "Emergences"; a reader asks for "Company-wide". */
+const PRODUCT_LABELS: Record<LegalScope, string> = {
+  neowork: "NeoWork",
+  neohuman: "NeoHuman",
+  emergences: "Company-wide",
+  website: "emergences.ai",
 };
-
-function countLabel(count: number): string {
-  return count === 1 ? "1 document" : `${count} documents`;
-}
-
-function Card({ id, title, aside, children }: { id: string; title: string; aside?: ReactNode; children: ReactNode }): ReactElement {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${CARD} flex scroll-mt-6 flex-col gap-6 px-5 pb-8 pt-7 sm:px-10 sm:pb-10 sm:pt-8`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id={`${id}-title`} className="m-0 text-[18px] font-bold">{title}</h2>
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-/** One row of a list: a mark, what the row is, and its one action at right. */
-function Row({ icon: Icon, title, detail, action }: { icon: LucideIcon; title: string; detail?: ReactNode; action: ReactNode }): ReactElement {
-  return (
-    <li className="flex min-h-14 items-start gap-3 border-b border-[var(--border-subtle)] py-3">
-      <Icon size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--brand)]" />
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-[14px] font-bold leading-snug">{title}</span>
-        {detail}
-      </span>
-      {action}
-    </li>
-  );
-}
-
-function ViewLink({ href, title, external = false }: { href: string; title: string; external?: boolean }): ReactElement {
-  const inner = (
-    <>
-      View
-      <span className="sr-only"> {title}</span>
-      <ArrowUpRight size={14} aria-hidden />
-    </>
-  );
-  const className = `mt-0.5 inline-flex items-center gap-1 whitespace-nowrap ${LINK}`;
-  return external ? (
-    <a href={href} className={className}>{inner}</a>
-  ) : (
-    <Link href={href} className={className}>{inner}</Link>
-  );
-}
-
-function DocRow({ doc }: { doc: LegalDocument }): ReactElement {
-  return (
-    <Row
-      icon={FileText}
-      title={doc.title}
-      detail={
-        <>
-          <span className="text-[13px] leading-relaxed text-[var(--text-secondary)]">{doc.description}</span>
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--text-muted)]">
-            <span>Effective {doc.effectiveDate}</span>
-            <span className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5">{LEGAL_SCOPE_LABELS[doc.scope]}</span>
-          </span>
-        </>
-      }
-      action={<ViewLink href={`/${doc.slug}`} title={doc.title} />}
-    />
-  );
-}
+const PRODUCT_ORDER: LegalScope[] = ["neowork", "neohuman", "emergences", "website"];
 
 const CANDIDATE_ASKS = [
   {
@@ -128,125 +51,166 @@ const CANDIDATE_ASKS = [
   },
 ];
 
+function CandidateAsks(): ReactElement {
+  return (
+    <div className="flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="m-0 text-[15px] font-bold">Taking a work sample? Ask for what you need</h3>
+        <a href={`mailto:${LEGAL_CONTACTS.privacy}`} className={LINK}>{LEGAL_CONTACTS.privacy}</a>
+      </div>
+      <p className="m-0 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+        Use the link in your invitation email, or write to us. Asking never counts against you.
+      </p>
+      <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+        {CANDIDATE_ASKS.map((ask) => (
+          <li key={ask.title} className="flex flex-col gap-1.5 rounded-[10px] border border-[var(--border-subtle)] p-4">
+            <h4 className="m-0 text-[14px] font-bold">{ask.title}</h4>
+            <p className="m-0 text-[13px] leading-relaxed text-[var(--text-secondary)]">{ask.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function rowFor(doc: LegalDocument, on: string): IndexRow {
+  const pending = isPending(doc, on);
+  return {
+    key: doc.slug,
+    href: `/${doc.slug}`,
+    external: false,
+    title: doc.title,
+    description: doc.description,
+    effective: pending ? null : `Effective ${shortDay(effectiveDay(doc))}`,
+    pending: pending ? `Takes effect ${shortDay(effectiveDay(doc))}` : null,
+    scope: doc.scope,
+    scopeLabel: LEGAL_SCOPE_LABELS[doc.scope],
+  };
+}
+
+/** The overview the security documents stand behind, first in the group a security reviewer reads. */
+const TRUST_CENTER_ROW: IndexRow = {
+  key: "trust-center",
+  href: TRUST_CENTER_URL,
+  external: true,
+  title: "NeoWork Trust Center",
+  description: "How NeoWork protects your organization's data and your candidates' data, on one page, with the security package on request.",
+  effective: null,
+  pending: null,
+  scope: "neowork",
+  scopeLabel: LEGAL_SCOPE_LABELS.neowork,
+};
+
+function AsideCard({ title, children }: { title: string; children: ReactNode }): ReactElement {
+  return (
+    <section className={`${CARD} flex flex-col gap-4 p-6`}>
+      <h2 className="m-0 text-[16px] font-bold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
 export default function LegalIndexPage(): ReactElement {
-  const recent = recentlyRevised(6);
+  const on = today();
+  const groups: IndexGroup[] = CATEGORY_ORDER.map((category) => ({
+    id: category,
+    label: CATEGORY_LABELS[category],
+    lead: CATEGORY_LEADS[category],
+    rows: [...(category === "trust" ? [TRUST_CENTER_ROW] : []), ...documentsIn(category).map((doc) => rowFor(doc, on))],
+    extra: category === "candidates" ? <CandidateAsks /> : undefined,
+  }));
+  const total = ALL_LEGAL_DOCUMENTS.length;
+  const audiences: Chip[] = [
+    { id: "all", label: "All", count: total },
+    ...CATEGORY_ORDER.map((category) => ({ id: category, label: CATEGORY_LABELS[category], count: documentsIn(category).length })),
+  ];
+  const products: Chip[] = [
+    { id: "all", label: "Every product" },
+    ...PRODUCT_ORDER.filter((scope) => ALL_LEGAL_DOCUMENTS.some((doc) => doc.scope === scope)).map((scope) => ({ id: scope, label: PRODUCT_LABELS[scope] })),
+  ];
+  const upcoming = upcomingChange(on);
+  const days = publicationDays();
+  const busiest = Math.max(...days.map((entry) => entry.documents.length));
+
   return (
     <article className="flex flex-col gap-6 pb-10">
-      {/* The bar above already names the company, so this row carries only the
-          two actions, where the Trust Center carries its own. */}
-      <div className="flex flex-wrap items-center justify-end gap-4">
-        <div className="flex flex-wrap gap-3">
-          <Link href="/updates" className={BUTTON_OUTLINE}>Version archive</Link>
-          <a href={`mailto:${LEGAL_CONTACTS.legal}`} className={BUTTON_PRIMARY}>
-            <Mail aria-hidden />
-            Ask us
-          </a>
-        </div>
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <Link href="/updates" className={BUTTON_OUTLINE}>Version archive</Link>
+        <a href={`mailto:${LEGAL_CONTACTS.legal}`} className={BUTTON_PRIMARY}>
+          <Mail aria-hidden />
+          Ask us
+        </a>
       </div>
 
-      <section aria-labelledby="overview-title" className={`${CARD} flex flex-col gap-8 p-5 sm:p-10`}>
-        <div className="flex max-w-[760px] flex-col gap-3">
-          <h1 id="overview-title" className="m-0 text-[26px] font-normal leading-[1.25] tracking-[-0.01em] sm:text-[32px]">
-            Legal and Trust
-          </h1>
-          <p className="m-0 text-[16px] leading-relaxed text-[var(--text-secondary)]">
-            Every agreement, policy and notice for our products in one place. Each
-            one opens with a short summary in plain words, then the full text.
-          </p>
-        </div>
-        <nav aria-label="Who is reading">
-          <h2 className="sr-only">Go to what matters to you</h2>
-          <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {CATEGORY_ORDER.map((category) => {
-              const Icon = CATEGORY_ICONS[category];
-              return (
-                <li key={category} className="flex">
-                  <a
-                    href={`#${category}`}
-                    className={`flex flex-1 items-center gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4 text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--border-strong)] ${FOCUS}`}
-                  >
-                    <span aria-hidden className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--brand)]">
-                      <Icon size={18} />
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-1">
-                      <span className="text-[14px] font-bold leading-snug">{CATEGORY_LABELS[category]}</span>
-                      <span className="text-[12px] leading-[1.4] text-[var(--text-secondary)]">{countLabel(documentsIn(category).length)}</span>
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+      <section aria-labelledby="overview-title" className={`${CARD} flex flex-col gap-3 p-5 sm:p-10`}>
+        <h1 id="overview-title" className="m-0 text-[26px] font-normal leading-[1.25] tracking-[-0.01em] sm:text-[32px]">
+          Legal and Trust
+        </h1>
+        <p className="m-0 max-w-[760px] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+          Every agreement, privacy notice, AI-transparency document and trust commitment we publish, for every product
+          we make. Each one opens with a short summary in plain words, then the full text.
+        </p>
       </section>
 
-      <Card
-        id="candidate-asks"
-        title="Taking a work sample? Ask for what you need"
-        aside={<a href={`mailto:${LEGAL_CONTACTS.privacy}`} className={LINK}>{LEGAL_CONTACTS.privacy}</a>}
-      >
-        <p className="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)]">
-          Use the link in your invitation email, or write to us. Asking never counts against you.
-        </p>
-        <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:gap-6">
-          {CANDIDATE_ASKS.map((ask) => (
-            <li key={ask.title} className="flex flex-col gap-2 rounded-[10px] border border-[var(--border-subtle)] p-5">
-              <h3 className="m-0 text-[14px] font-bold">{ask.title}</h3>
-              <p className="m-0 text-[13px] leading-relaxed text-[var(--text-secondary)]">{ask.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <LegalIndex groups={groups} audiences={audiences} products={products} total={total} />
 
-      {CATEGORY_ORDER.map((category) => {
-        const docs = documentsIn(category);
-        if (docs.length === 0) return null;
-        return (
-          <Card
-            key={category}
-            id={category}
-            title={CATEGORY_LABELS[category]}
-            aside={<span className="text-[13px] text-[var(--text-muted)]">{countLabel(docs.length)}</span>}
-          >
-            <p className="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)]">{CATEGORY_LEADS[category]}</p>
-            <ul className="m-0 grid list-none gap-x-6 p-0 md:grid-cols-2">
-              {category === "trust" ? (
-                // The overview the security documents stand behind, first in
-                // the group a security reviewer reads.
-                <Row
-                  icon={ShieldCheck}
-                  title="NeoWork Trust Center"
-                  detail={
-                    <span className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                      How NeoWork protects your organization&apos;s data and your candidates&apos; data, on one page, with the security package on request.
-                    </span>
-                  }
-                  action={<ViewLink href={TRUST_CENTER_URL} title="NeoWork Trust Center" external />}
-                />
-              ) : null}
-              {docs.map((doc) => (
-                <DocRow key={doc.slug} doc={doc} />
+        <aside aria-label="About these documents" className="flex flex-col gap-6 lg:sticky lg:top-6">
+          {upcoming ? (
+            <AsideCard title="Coming up">
+              <p className="m-0 text-[14px] leading-relaxed">
+                {upcoming.documents.length === 1 ? "One document changes" : `${upcoming.documents.length} documents change`} on{" "}
+                <span className="font-bold">{shortDay(upcoming.effective)}</span>
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                {upcoming.documents.map((doc) => (
+                  <li key={doc.slug}>
+                    <Link href={`/${doc.slug}`} className={LINK}>{doc.title}</Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col gap-1.5">
+                <span aria-hidden className="block h-1.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                  <span
+                    className="block h-full rounded-full bg-[var(--brand)]"
+                    style={{ width: `${((upcoming.noticeDays > 0 ? upcoming.daysPassed / upcoming.noticeDays : 1) * 100).toFixed(1)}%` }}
+                  />
+                </span>
+                <span className="flex justify-between text-[12px] text-[var(--text-muted)]">
+                  <span>Published {shortDay(upcoming.published)}</span>
+                  <span>Takes effect {shortDay(upcoming.effective)}</span>
+                </span>
+                <span className="sr-only">{`${upcoming.daysPassed} of ${upcoming.noticeDays} days of notice have passed.`}</span>
+              </div>
+              <Link href="/updates#coming" className={LINK}>See what changes</Link>
+            </AsideCard>
+          ) : null}
+
+          <AsideCard title="When the current versions were published">
+            <ol className="m-0 flex list-none flex-col gap-3 p-0">
+              {days.map((entry) => (
+                <li key={entry.day} className="grid grid-cols-[96px_minmax(0,1fr)_28px] items-center gap-3 text-[13px]">
+                  <span className="text-[var(--text-secondary)]">{shortDay(entry.day)}</span>
+                  <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                    <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${((entry.documents.length / busiest) * 100).toFixed(1)}%` }} />
+                  </span>
+                  <span className="text-right font-bold">
+                    {entry.documents.length}
+                    <span className="sr-only"> {entry.documents.length === 1 ? "document" : "documents"}</span>
+                  </span>
+                </li>
               ))}
-            </ul>
-          </Card>
-        );
-      })}
+            </ol>
+            <Link href="/updates" className={LINK}>Open the version archive</Link>
+          </AsideCard>
 
-      <Card id="recent" title="Most recently revised" aside={<Link href="/updates" className={LINK}>Every document, with its version</Link>}>
-        <ol className="m-0 list-none p-0">
-          {recent.map((doc) => (
-            <li
-              key={doc.slug}
-              className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[var(--border-subtle)] py-2 last:border-0"
-            >
-              <Link href={`/${doc.slug}`} className={`text-[14px] font-bold text-[var(--text-primary)] no-underline hover:text-[var(--brand)] hover:underline hover:underline-offset-[3px] ${FOCUS}`}>
-                {doc.title}
-              </Link>
-              <span className="text-[13px] text-[var(--text-muted)]">Effective {doc.effectiveDate}</span>
-            </li>
-          ))}
-        </ol>
-      </Card>
+          <AsideCard title="Questions about a document?">
+            <p className="m-0 text-[14px] leading-relaxed text-[var(--text-secondary)]">Write to us and a person replies.</p>
+            <a href={`mailto:${LEGAL_CONTACTS.legal}`} className={`self-start ${LINK}`}>{LEGAL_CONTACTS.legal}</a>
+            <Link href="/vulnerability-disclosure" className={`self-start ${LINK}`}>Report a vulnerability</Link>
+          </AsideCard>
+        </aside>
+      </div>
     </article>
   );
 }
