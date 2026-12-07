@@ -51,13 +51,25 @@
 //   publishes this repository's main branch, so the git history at that time
 //   gives the text that was in effect. Counsel: say if it must be stored
 //   with each consent instead.
+//
+// WHERE THE WORK CAME FROM (2026-12-07; Jack approved the words 12/07).
+// The desktop now records, for each key, click and paste, whether it came
+// from the candidate's keyboard and mouse or was sent by another program (on
+// a Mac, which program); pastes made with a menu or by dragging; each mouse
+// press and release, with whether the pointer moved and never where; and
+// which apps use the microphone (name and product name, no sound, no path).
+// The AI reviewer is told how each part of the work arrived. Code:
+// Emergences-Labs/arena branch claude/human-marks-1206, invitation-page
+// notice recording_notice.2026-12-06.v5 (a session agreed under v4 records
+// none of the new signals). The invitation page's tile now reads "Screen,
+// typing, copying and pasting"; the microphone is stated here only.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-11-29";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "November 29, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-12-07";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 7, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -131,10 +143,11 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
           kind: "list",
           items: [
             "Your screen — a video of one display. No sound is recorded.",
-            "Every key you press — in every app, each key with the character it typed and when. A password field that your computer marks as secure usually keeps only the timing, or nothing at all. Not every password prompt is marked (a terminal’s, for example), and what you type there is recorded like any other typing.",
-            "What you copy and paste — the full text on your clipboard each time it changes, whichever app put it there, and each time you paste with the keyboard, including text you copied before you pressed Start. Each comes with the app and window in front at that moment (for a paste, the one you paste into). Only text is read, not images or files, and the app is built to skip text that a password manager marks as hidden.",
+            "Every key you press — in every app, each key with the character it typed and when. A password field that your computer marks as secure usually keeps only the timing, or nothing at all. Not every password prompt is marked (a terminal’s, for example), and what you type there is recorded like any other typing. For each key, click and paste, whether it came from your keyboard and mouse or was sent by another program, and on a Mac, which program sent it.",
+            "What you copy and paste — the full text on your clipboard each time it changes, whichever app put it there, and the text you paste, whether with the keyboard, a menu or by dragging it, including text you copied before you pressed Start. Each comes with the app and window in front at that moment (for a paste, the one you paste into, and the app you copied the text from). Only text is read, not images or files, and the app is built to skip text that a password manager marks as hidden.",
             "Text on your screen — the text in the window you are using, read through your computer’s accessibility features and text recognition, including what is in the box you are typing in and the web address in a browser’s address bar. On Windows, text recognition reads that window’s part of the screen, so a notification or another window on top of it is read too. On a Mac, the app may also read a text box in another open app when its text changes.",
-            "Apps, windows and clicks — which app is in front, its window title (a browser’s title often names the page), its icon, and where its program is installed on your computer. For each click: the app, the window and the button or field you clicked, but not where on the screen.",
+            "Apps, windows and clicks — which app is in front, its window title (a browser’s title often names the page), its icon, and where its program is installed on your computer. For each click, and each time you press and release a mouse button (as when you drag something): the app, the window and the button or field under the pointer, and whether the pointer moved in between, but not where on the screen.",
+            "Which apps use your microphone — the name of an app, and its product name, while it uses your microphone, and when. Not any sound, and not where the app is installed.",
             "Your use of AI tools — captured the same way as everything else: your prompts and the answers you see are part of the typing and screen record above, and the AI tools you used are identified from it.",
             "Screenshots in some assessments — still screenshots of your screen go to an AI in the app (a coach, or an examiner that may ask you questions): about once a minute while you are active, every two minutes while you are still until five minutes pass without input, more often while you type, click, scroll or switch apps, and each time you ask it something.",
             "Your computer — a random ID for this installation of the app; the app version; your operating system’s exact version, processor type and graphics card model; and, when more than one display is connected, each display’s name and size. The app’s diagnostic log is sent when you open Help or when something goes wrong, which can be before you press Start or after you submit. It can name the apps you used and buttons or fields on screen, and includes the computer’s memory and processor use, sleep and screen-lock times, the folders the app uses (which can contain your user name) and the invitation (your name, the assessment and the Employer). It is built to leave out window titles, typed text and copied text, but an error message or the name of a button or field kept in it can include text from your screen. When you agree to be recorded, and if you move to another computer, your IP address and browser details are stored.",
@@ -143,7 +156,7 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "Not recorded by the desktop app: your microphone, your camera, sound, " +
+            "Not recorded by the desktop app: sound from your microphone or anything else, your camera, " +
             "your network traffic, and files you do not choose to submit. Mouse " +
             "movement is not logged on its own, but the screen video shows the " +
             "pointer. A live call, if your assessment includes one, uses your " +
@@ -267,6 +280,14 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "set of competency indicators, each supported by specific evidence from " +
             "your work. It describes your demonstrated level; it does not label you " +
             "“hire” or “no-hire”.",
+        },
+        {
+          kind: "p",
+          text:
+            "To tell which parts of your work you made yourself, we give our AI " +
+            "reviewer a summary of how each part arrived (typed, pasted, or sent " +
+            "by another program) and the names of apps that used your microphone " +
+            "at the time. It never receives any sound.",
         },
         {
           kind: "callout",
