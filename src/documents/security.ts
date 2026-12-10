@@ -84,8 +84,10 @@ export const SECURITY_DOC: LegalDocument = {
           text:
             "We maintain audit logging with request correlation, error and " +
             "performance monitoring (configured to scrub personal data), and rate " +
-            "limiting against abuse. Code changes pass automated type, test, and " +
-            "build checks on every change, and dependencies are kept current.",
+            "limiting against abuse. Every code change runs automated type, test, " +
+            "and build checks; a failing check is fixed or rolled back promptly by " +
+            "the responsible engineer. Dependencies are monitored for known " +
+            "vulnerabilities and kept current.",
         },
       ],
     },
