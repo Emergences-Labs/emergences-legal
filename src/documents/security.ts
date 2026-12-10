@@ -13,8 +13,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SECURITY_VERSION = "2026-11-29";
-export const SECURITY_EFFECTIVE_DATE = "November 29, 2026";
+export const SECURITY_VERSION = "2026-12-10";
+export const SECURITY_EFFECTIVE_DATE = "December 10, 2026";
 
 export const SECURITY_DOC: LegalDocument = {
   slug: "security",
@@ -112,10 +112,12 @@ export const SECURITY_DOC: LegalDocument = {
           kind: "callout",
           label: "SOC 2",
           text:
-            "Our controls are mapped to the SOC 2 Trust Services Criteria. We have " +
-            "not engaged an auditor, do not hold a SOC 2 report, and have not had " +
-            "an independent penetration test. Our answers to a standard security " +
-            "questionnaire are available under NDA.",
+            "Our controls are mapped to the SOC 2 Trust Services Criteria. We are " +
+            "undergoing a SOC 2 Type II examination by Sensiba, an independent CPA " +
+            "firm; the observation period runs to February 2027. We do not yet hold " +
+            "a SOC 2 report, and will share it under NDA once it is issued. We have " +
+            "not had an independent penetration test. Our answers to a standard " +
+            "security questionnaire are available under NDA.",
         },
       ],
     },
