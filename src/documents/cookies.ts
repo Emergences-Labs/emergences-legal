@@ -16,9 +16,11 @@ import type { LegalDocument } from "../model.js";
 // Bumping this version invalidates every stored consent choice and re-prompts
 // the banner (see src/lib/consent/cookie-consent.ts) — required whenever the
 // factual basis of a category changes (2026-07-04: analytics went from "none
-// in use" to consent-gated PostHog product analytics + optional replay).
-export const COOKIES_VERSION = "2026-11-29";
-export const COOKIES_EFFECTIVE_DATE = "November 29, 2026";
+// in use" to consent-gated PostHog product analytics + optional replay;
+// 2026-12-12: analytics also remembers, for 30 days, how a visitor first
+// reached NeoWork, in the neowork.first-touch cookie).
+export const COOKIES_VERSION = "2026-12-12";
+export const COOKIES_EFFECTIVE_DATE = "December 12, 2026";
 
 export const COOKIES_DOC: LegalDocument = {
   slug: "cookies",
@@ -103,7 +105,10 @@ export const COOKIES_DOC: LegalDocument = {
             "With your consent, we use a product-analytics service (PostHog) to " +
             "understand how the platform is used: page views, feature usage, and " +
             "— where enabled — session replays in which on-screen text is masked " +
-            "by default. Analytics loads only after you allow it through the " +
+            "by default. With the same consent, we remember for 30 days how you " +
+            "first reached us (the campaign link you followed or the site that " +
+            "referred you), so we can tell which of our content brings people to " +
+            "sign up. Analytics loads only after you allow it through the " +
             "consent banner, and you can withdraw at any time. We do not use " +
             "advertising or cross-site tracking cookies.",
         },
@@ -134,6 +139,7 @@ export const COOKIES_DOC: LegalDocument = {
             ["Theme (local storage)", "Remember light or dark mode", "Until you change it", "Strictly necessary"],
             ["Sentry", "Detect and diagnose errors (personal data scrubbed)", "Set by Sentry", "Security & reliability"],
             ["PostHog", "Understand product usage: page views, feature usage, optional session replay with text masked", "Set by PostHog", "Analytics (only with your consent)"],
+            ["neowork.first-touch", "Remember how you first reached us (the campaign link you followed or the site that referred you)", "30 days", "Analytics (only with your consent)"],
           ],
         },
       ],

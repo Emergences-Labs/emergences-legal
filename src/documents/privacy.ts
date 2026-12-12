@@ -17,8 +17,8 @@
 import { DOMAINS, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const PRIVACY_VERSION = "2026-11-29";
-export const PRIVACY_EFFECTIVE_DATE = "November 29, 2026";
+export const PRIVACY_VERSION = "2026-12-12";
+export const PRIVACY_EFFECTIVE_DATE = "December 12, 2026";
 
 export const PRIVACY_DOC: LegalDocument = {
   slug: "privacy",
@@ -143,7 +143,7 @@ export const PRIVACY_DOC: LegalDocument = {
             ],
             [
               "Usage & security metadata",
-              "IP address, device/browser, audit and rate-limit logs, product-usage events",
+              "IP address, device/browser, audit and rate-limit logs, product-usage events, how you first reached us (the campaign labels of the link you followed, the site that referred you, the page you landed on)",
               "Customer Users & Candidates",
               "Automatically",
             ],
@@ -418,7 +418,11 @@ export const PRIVACY_DOC: LegalDocument = {
             "assessment was saved — tied to your user and organization " +
             "identifiers, to understand how the Platform is used. They may " +
             "include an internal Candidate record ID, but not a Candidate's " +
-            "name, contact details, or submitted work.",
+            "name, contact details, or submitted work. When you sign up, we " +
+            "also keep with your account how you first reached us: the campaign " +
+            "labels of the link you followed, the site that referred you (its " +
+            "name only, not the page) and the page you landed on. We use it to " +
+            "learn which of our content and outreach brings customers.",
         },
       ],
     },
