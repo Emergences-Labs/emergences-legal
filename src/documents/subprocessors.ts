@@ -12,8 +12,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SUBPROCESSORS_VERSION = "2026-11-29";
-export const SUBPROCESSORS_EFFECTIVE_DATE = "November 29, 2026";
+export const SUBPROCESSORS_VERSION = "2026-12-25";
+export const SUBPROCESSORS_EFFECTIVE_DATE = "December 25, 2026";
 
 export const SUBPROCESSORS_DOC: LegalDocument = {
   slug: "subprocessors",
@@ -107,16 +107,6 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
               "Apify",
               "Reading public LinkedIn profiles: a hiring manager's own profile when they provide it at onboarding, people a customer asks the agent to research, and people Find candidates matches to a role",
               "A person's LinkedIn profile address or name, and the profile details returned",
-            ],
-            [
-              "Treg",
-              "Looking up the work email address of a person a customer found and chose to contact, through the business-contact data providers it works with (such as Hunter, Prospeo and LeadMagic)",
-              "The person's LinkedIn profile address, and the work email address returned",
-            ],
-            [
-              "Crustdata",
-              "Company and people data lookups for the AI agent's research, where enabled",
-              "Company names, person names or profile addresses, and the data returned",
             ],
           ],
         },
