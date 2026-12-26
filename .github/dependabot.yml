@@ -1,0 +1,16 @@
+# The public site (site/) had no regular upgrade and fell behind on patched
+# advisories. One grouped pull request a month; a person merges it, and Vercel
+# deploys the site from main.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      site:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
