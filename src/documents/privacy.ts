@@ -342,7 +342,8 @@ export const PRIVACY_DOC: LegalDocument = {
             "of the account and deleted on request or after closure, subject to " +
             "records we must keep (for example, invoices). Candidate data is kept " +
             "until the employer deletes it or asks us to, or until a verified " +
-            "deletion request is completed. Our Data Retention & Deletion Policy " +
+            "deletion request is completed; the records of a hackathon run on " +
+            "NeoWork stay until the participant asks. Our Data Retention & Deletion Policy " +
             "says what we delete automatically and what we delete on request.",
         },
       ],

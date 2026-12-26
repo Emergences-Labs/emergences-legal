@@ -11,7 +11,9 @@
 //
 // HACKATHONS (2026-12-26, the operator's decision): a hackathon's recordings
 // have no automatic deletion date; a participant's own verified request still
-// deletes them. The rule in code: Emergences-Labs/mono
+// deletes them. The same day the operator decided that a company's deletion or request
+// does not (「公司要求也不删」), for everything a hackathon holds; that half is a
+// draft for counsel, with the DPA. The rule in code: Emergences-Labs/mono
 // docs/design/2026-11-24-recording-retention.md, protocol key `hackathon`.
 // =============================================================
 
@@ -52,7 +54,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
     `as the schedule below shows. Recordings from a hackathon are not. For ` +
     `candidate data, ` +
     `the employer that ran the assessment (the controller) can delete it or ` +
-    `ask us to delete it at any time. Records the law requires us to keep are ` +
+    `ask us to delete it at any time, except what belongs to a hackathon run ` +
+    `on NeoWork. Records the law requires us to keep are ` +
     `kept for as long as the law requires.`,
   sections: [
     {
@@ -69,6 +72,11 @@ export const DATA_RETENTION_DOC: LegalDocument = {
               "Kept until the employer deletes the assessment or its organization, or until a verified deletion request is completed. On a candidate's request we delete or de-identify the candidate's record.",
             ],
             [
+              "Records of a hackathon run on NeoWork (tracks, entries, results, submitted work and the materials of its work samples)",
+              "Until deleted",
+              "They stay when an employer deletes its organization or asks us to delete its data, and an assessment that people entered a hackathon with cannot be deleted. The employer's own decisions and notes about a participant are deleted with its organization. On a participant's verified request we delete or de-identify the participant's record.",
+            ],
+            [
               "Assessment session recordings and captured activity (screen recording, on-screen text, typing, copy and paste, app activity)",
               "180 days after the outcome",
               "Deleted 180 days after the last of the employer's decision, the score, the submission or the candidate's withdrawal; test recordings after 30 days. The employer can choose a shorter period in Settings, or agree a longer one with us in writing. Deleted earlier when the employer asks us to, or on a candidate's verified request, unless the law requires us to keep them or they are under a legal hold.",
@@ -81,12 +89,12 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             [
               "Recordings, captured activity and live call records from a hackathon run on NeoWork",
               "Until deleted",
-              "Not deleted automatically: the 180 days, the 30 days for test recordings and any shorter period an employer sets do not apply. Deleted on a participant's verified request, unless the law requires us to keep them or they are under a legal hold.",
+              "Not deleted automatically: the 180 days, the 30 days for test recordings and any shorter period an employer sets do not apply, and an employer's request, or the deletion of its organization, does not delete them. Deleted on a participant's verified request, unless the law requires us to keep them or they are under a legal hold.",
             ],
             [
               "A candidate's talent profile (the skills assessments showed, with their evidence)",
               "12 months after the last assessment, unless the candidate claims it",
-              "Kept by NeoWork for the candidate, across employers. Deleted on the candidate's request.",
+              "Kept by NeoWork for the candidate, across employers. What a hackathon run on NeoWork recorded there has no automatic deletion date. Deleted on the candidate's request.",
             ],
             [
               "AI evaluation outputs (scores, reports)",
@@ -148,7 +156,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "and delete them earlier when the employer asks us to or a " +
             "candidate's verified deletion request is completed, unless the law " +
             "requires us to keep them. Recordings from a hackathon are the " +
-            "exception: we do not delete them after a fixed period, and we " +
+            "exception: we do not delete them after a fixed period or when an " +
+            "employer asks us to, and we " +
             "delete them when a participant's verified deletion request is " +
             "completed.",
         },
@@ -204,7 +213,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "An organization's owner can delete the organization's data in the " +
             "product, which cascades to associated records and cancels billing, " +
             "and can ask us to delete the assessment recordings and session data " +
-            "held for their organization. Candidates can " +
+            "held for their organization. Neither reaches the records and " +
+            "recordings of a hackathon run on NeoWork. Candidates can " +
             "request deletion via the employer or us. On a verified request we " +
             "delete or de-identify the personal data within 30 days, except " +
             "where we must retain limited data for legal, tax, security, or " +

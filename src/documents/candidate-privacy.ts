@@ -66,7 +66,9 @@
 //
 // HACKATHONS (2026-12-26, the operator's decision): section 7 says a
 // hackathon's recording and call transcript have no automatic deletion date.
-// The Data Retention & Deletion Policy carries the same exception.
+// The Data Retention & Deletion Policy carries the same exception. That an
+// employer's request does not delete what a hackathon holds is a draft for
+// counsel, with the DPA (operator, the same day: 「公司要求也不删」).
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
@@ -346,7 +348,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             `showed to later opportunities without being assessed from scratch. ` +
             `Another employer learns who you are from it only if you accept its ` +
             `invitation. If you never claim the profile, it is deleted 12 months ` +
-            `after your last assessment. You can object to it, and ask us to ` +
+            `after your last assessment, except what a hackathon run on ` +
+            `${PRODUCT_NAME} recorded there. You can object to it, and ask us to ` +
             `delete it, at any time at ${LEGAL_CONTACTS.privacy}.`,
         },
       ],
@@ -392,7 +395,9 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "withdrawal. The Employer can choose a shorter time. If you took " +
             "part in a hackathon run on NeoWork, this does not apply: your " +
             "recording and call transcript have no automatic deletion date, and " +
-            "you can ask us to delete them. Your other assessment data is " +
+            "you can ask us to delete them. Your entry, your result and the " +
+            "work you submitted there stay too, also when the Employer asks us " +
+            "to delete its data, until you ask us to delete them. Your other assessment data is " +
             "kept until the Employer deletes it or asks us to, unless the " +
             "Employer has chosen a fixed period, which is never less than four " +
             "years because hiring records must be kept that long in some places. " +
