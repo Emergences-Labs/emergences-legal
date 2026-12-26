@@ -121,13 +121,28 @@ export const DPA_DOC: LegalDocument = {
             "Privacy Notice, for these purposes only: keeping the skills a " +
             "candidate's assessments showed in a talent profile for that " +
             "candidate, from which another customer learns who the candidate is " +
-            "only if the candidate accepts its invitation; keeping a list of " +
+            "only if the candidate accepts its invitation; keeping the records " +
+            "of a hackathon run on NeoWork, as described below; keeping a list of " +
             "people who asked not to be contacted, which applies to every " +
             "customer; securing the services against abuse; keeping audit records " +
             "after the Customer's account is deleted; and measuring and improving " +
             "the services with de-identified, aggregated data. NeoWork does not " +
             "use Personal Data to train or fine-tune AI models, and does not sell " +
             "or share it for cross-context advertising.",
+        },
+        {
+          kind: "sub",
+          heading: "Hackathons run on NeoWork",
+          text:
+            "Where the Customer offers a track or a work sample in a hackathon " +
+            "run on NeoWork, NeoWork keeps the hackathon's records as an " +
+            "independent controller: the tracks, the entries and results, the " +
+            "participants' submitted work, their session recordings and call " +
+            "transcripts, and the materials of the work samples they did. The " +
+            "Customer's choice to delete Personal Data, during the Agreement or " +
+            "at its end, does not reach these records. A participant's own " +
+            "verified deletion request does. The Customer's own decisions and " +
+            "notes about a participant are deleted with the Customer's data.",
         },
       ],
     },
@@ -142,7 +157,7 @@ export const DPA_DOC: LegalDocument = {
             "Ensure personnel authorized to process Personal Data are bound by confidentiality.",
             "Implement appropriate technical and organizational security measures (the measures schedule).",
             "Assist the Customer, taking into account the nature of processing, with data-subject requests and with security, breach-notification, and impact-assessment obligations.",
-            "At the Customer's choice, delete or return Personal Data at the end of the services, subject to legal retention.",
+            "At the Customer's choice, delete or return Personal Data at the end of the services, subject to legal retention and except for the records of a hackathon run on NeoWork (section 1).",
             "Make available information necessary to demonstrate compliance and allow for audits as described below.",
           ],
         },
