@@ -8,13 +8,18 @@
 // period is "employer-configurable", the employer's setting governs within the
 // stated floor/ceiling. Counsel to confirm the EU member-state invoice periods
 // and the unsuccessful-candidate window for the customers' jurisdictions.
+//
+// HACKATHONS (2026-12-26, the operator's decision): a hackathon's recordings
+// have no automatic deletion date; a participant's own verified request still
+// deletes them. The rule in code: Emergences-Labs/mono
+// docs/design/2026-11-24-recording-retention.md, protocol key `hackathon`.
 // =============================================================
 
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DATA_RETENTION_VERSION = "2026-11-29";
-export const DATA_RETENTION_EFFECTIVE_DATE = "November 29, 2026";
+export const DATA_RETENTION_VERSION = "2026-12-26";
+export const DATA_RETENTION_EFFECTIVE_DATE = "December 26, 2026";
 
 export const DATA_RETENTION_DOC: LegalDocument = {
   slug: "data-retention",
@@ -28,7 +33,7 @@ export const DATA_RETENTION_DOC: LegalDocument = {
   summary: [
     {
       label: "Recordings: 180 days",
-      text: "Session recordings and call transcripts are deleted 180 days after the outcome. Other account and assessment data stays until it is deleted or a verified deletion request is completed.",
+      text: "Session recordings and call transcripts are deleted 180 days after the outcome, except those from a hackathon, which have no automatic deletion date. Other account and assessment data stays until it is deleted or a verified deletion request is completed.",
     },
     {
       label: "Some data clears itself",
@@ -44,7 +49,8 @@ export const DATA_RETENTION_DOC: LegalDocument = {
     `when a customer deletes it, when an organization is deleted, or when we ` +
     `complete a verified deletion request. Some categories, including ` +
     `assessment recordings, are deleted automatically after a fixed period, ` +
-    `as the schedule below shows. For candidate data, ` +
+    `as the schedule below shows. Recordings from a hackathon are not. For ` +
+    `candidate data, ` +
     `the employer that ran the assessment (the controller) can delete it or ` +
     `ask us to delete it at any time. Records the law requires us to keep are ` +
     `kept for as long as the law requires.`,
@@ -71,6 +77,11 @@ export const DATA_RETENTION_DOC: LegalDocument = {
               "Live call records, where an assessment includes a call (the transcript, and what the evaluation quoted from it)",
               "180 days after the outcome",
               "Follows the recording period above. The provider that runs the call keeps its own recording and transcript under its own terms; when we delete ours, we ask the provider to delete its copy.",
+            ],
+            [
+              "Recordings, captured activity and live call records from a hackathon run on NeoWork",
+              "Until deleted",
+              "Not deleted automatically: the 180 days, the 30 days for test recordings and any shorter period an employer sets do not apply. Deleted on a participant's verified request, unless the law requires us to keep them or they are under a legal hold.",
             ],
             [
               "A candidate's talent profile (the skills assessments showed, with their evidence)",
@@ -136,7 +147,10 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "days after the outcome or a shorter period the employer chooses, " +
             "and delete them earlier when the employer asks us to or a " +
             "candidate's verified deletion request is completed, unless the law " +
-            "requires us to keep them.",
+            "requires us to keep them. Recordings from a hackathon are the " +
+            "exception: we do not delete them after a fixed period, and we " +
+            "delete them when a participant's verified deletion request is " +
+            "completed.",
         },
         {
           kind: "p",

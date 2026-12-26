@@ -32,6 +32,7 @@ const PERIODS: Period[] = [
   { label: "An unclaimed talent profile", period: "12 months after the last assessment", phrase: "12 months after the last assessment, unless the candidate claims it", kind: "clock", days: YEAR },
   { label: "Audit logs after an organization is deleted", period: "12 months from each event", phrase: "after it is deleted, 12 months from each event", kind: "clock", days: YEAR },
   { label: "Billing, invoice and tax records", period: "7 years (US), up to 10 years (EU)", phrase: "7 years (US); up to 10 years (EU)", kind: "law", days: 7 * YEAR, upToDays: 10 * YEAR },
+  { label: "Recordings from a hackathon", period: "Until deleted", phrase: "Not deleted automatically: the 180 days", kind: "untilDeleted" },
   { label: "Assessment data, résumés, accounts, support mail", period: "Until deleted", phrase: "We keep personal data until it is deleted", kind: "untilDeleted" },
 ];
 
