@@ -63,13 +63,17 @@
 // notice recording_notice.2026-12-06.v5 (a session agreed under v4 records
 // none of the new signals). The invitation page's tile now reads "Screen,
 // typing, copying and pasting"; the microphone is stated here only.
+//
+// HACKATHONS (2026-12-26, the operator's decision): section 7 says a
+// hackathon's recording and call transcript have no automatic deletion date.
+// The Data Retention & Deletion Policy carries the same exception.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-07";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 7, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-12-26";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 26, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -385,7 +389,10 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "We delete the recording of your session, and the transcript of a " +
             "live call, 180 days after the last of these: the Employer's " +
             "decision about you, your score, your submission, or your " +
-            "withdrawal. The Employer can choose a shorter time. Your other assessment data is " +
+            "withdrawal. The Employer can choose a shorter time. If you took " +
+            "part in a hackathon run on NeoWork, this does not apply: your " +
+            "recording and call transcript have no automatic deletion date, and " +
+            "you can ask us to delete them. Your other assessment data is " +
             "kept until the Employer deletes it or asks us to, unless the " +
             "Employer has chosen a fixed period, which is never less than four " +
             "years because hiring records must be kept that long in some places. " +
