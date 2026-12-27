@@ -141,7 +141,7 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
           items: [
             "Scoring is based on cited evidence from the work against explicit criteria, not overall impression.",
             "We do not ask for protected characteristics, no scoring criterion uses them, and the system does not try to infer them. A recording can still show something that suggests one, such as a name or a photo on screen.",
-            "Unobserved behaviour lowers the Competency average (it counts as zero), so an audit will report how often skills went unobserved, by group.",
+            "Unobserved behaviour is left out of the Competency average, so an audit will report how often skills went unobserved, by group.",
             "A human at the employer makes every decision.",
           ],
         },
