@@ -141,7 +141,7 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
           items: [
             "Scoring is based on cited evidence from the work against explicit criteria, not overall impression.",
             "Protected characteristics and their proxies are excluded from inputs and are never inferred.",
-            "Unobserved behaviour lowers the Competency average (it counts as zero), so an audit will report how often skills went unobserved, by group.",
+            "Unobserved behaviour is left out of the Competency average, so an audit will report how often skills went unobserved, by group.",
             "A human at the employer makes every decision.",
           ],
         },
