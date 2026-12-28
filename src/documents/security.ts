@@ -1,8 +1,12 @@
 // =============================================================
 // Trust / Security overview — the public page an enterprise security review
 // asks for by name. Summarizes the platform's security practices
-// (docs/SOC2_READINESS.md, SOC2_REMEDIATION.md): encryption, tenant isolation
-// (RLS), access control, monitoring, change management, incident response.
+// (docs/SOC2_READINESS.md, SOC2_REMEDIATION.md): encryption, tenant isolation,
+// access control, monitoring, change management, incident response.
+//
+// ISOLATION: the application separates organizations. The services reach the
+// database with a role that bypasses row-level security, so do not say that
+// row-level security isolates a tenant; it only limits direct connections.
 //
 // HONESTY: SOC 2 is NOT claimed as attested. Control implementation and
 // validation remain in progress; readiness is not a completed examination.
@@ -34,7 +38,7 @@ export const SECURITY_DOC: LegalDocument = {
     },
     {
       label: "Isolated per tenant",
-      text: "Row-level security and application-layer scoping keep each organization's data separate.",
+      text: "Organization scoping in the application keeps each organization's data separate.",
     },
     {
       label: "Monitored",
@@ -67,7 +71,8 @@ export const SECURITY_DOC: LegalDocument = {
         {
           kind: "list",
           items: [
-            "Row-level security in the database plus application-layer organization scoping isolate each tenant's data.",
+            "Each tenant's data is isolated by application-layer organization scoping.",
+            "Row-level security is also enabled on our database tables, to limit what can be read by connecting to the database directly instead of through our services.",
             "Least-privilege access controls gate administrative and sensitive actions.",
             "Enterprise SSO and directory (SCIM) provisioning are supported for customer identity.",
             "The AI agent asks a person before it writes to a connected outside tool or removes saved memory.",
