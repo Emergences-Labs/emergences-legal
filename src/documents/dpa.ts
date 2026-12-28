@@ -44,9 +44,10 @@ export const DPA_DOC: LegalDocument = {
     text:
       "This version was published on December 28, 2026 and takes effect on " +
       "February 1, 2027; until then the version of November 27, 2026 " +
-      "applies, and we send it on request. Its terms are those we first " +
-      "published on November 29, 2026; only the effective date has moved, " +
-      "from December 29, 2026.",
+      "applies, and we send it on request. We first published it on " +
+      "November 29, 2026. Since then the effective date has moved from " +
+      "December 29, 2026, and section 1 now names the directory of people " +
+      "found through Find candidates, in use since December 12, 2026.",
   },
   preamble:
     `This Data Processing Addendum (“DPA”) forms part of the Agreement between ` +
@@ -104,7 +105,7 @@ export const DPA_DOC: LegalDocument = {
             ],
             [
               "People found through Find candidates",
-              "name, headline, current employer, public profile address, the AI-written note of fit, and a work email address where looked up",
+              "name, headline, location, current employer, public profile address, the AI-written note of fit, and a work email address where looked up",
               "Public profiles and code repositories, and business-contact data providers",
             ],
             [
@@ -123,7 +124,13 @@ export const DPA_DOC: LegalDocument = {
             "Privacy Notice, for these purposes only: keeping the skills a " +
             "candidate's assessments showed in a talent profile for that " +
             "candidate, from which another customer learns who the candidate is " +
-            "only if the candidate accepts its invitation; keeping a list of " +
+            "only if the candidate accepts its invitation; keeping the public " +
+            "professional facts of people in the United States found through " +
+            "Find candidates (name, headline, location, public profile address, " +
+            "and facts taken from public pages) in a directory that " +
+            "other customers' searches can read, without an email address, the " +
+            "role searched for, the note of fit, or anything the Customer wrote; " +
+            "keeping a list of " +
             "people who asked not to be contacted, which applies to every " +
             "customer; securing the services against abuse; keeping audit records " +
             "after the Customer's account is deleted; and measuring and improving " +
