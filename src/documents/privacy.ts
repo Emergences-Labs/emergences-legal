@@ -17,8 +17,8 @@
 import { DOMAINS, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const PRIVACY_VERSION = "2026-12-12";
-export const PRIVACY_EFFECTIVE_DATE = "December 12, 2026";
+export const PRIVACY_VERSION = "2026-12-28";
+export const PRIVACY_EFFECTIVE_DATE = "December 28, 2026";
 
 export const PRIVACY_DOC: LegalDocument = {
   slug: "privacy",
@@ -207,6 +207,10 @@ export const PRIVACY_DOC: LegalDocument = {
             "through business-contact data providers. The first message to that " +
             "person says where we found them and which provider supplied the " +
             "address, and they can ask not to be contacted again by any Customer. " +
+            "For people whose public profile places them in the United States, we " +
+            "keep the public facts found (never an email address) in one directory " +
+            "that other Customers' searches can read, until the person asks us to " +
+            "stop. " +
             "Our Notice to People We Find has the details.",
         },
       ],
