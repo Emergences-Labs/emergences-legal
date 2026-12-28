@@ -67,6 +67,15 @@
 // HACKATHONS (2026-12-26, the operator's decision): section 7 says a
 // hackathon's recording and call transcript have no automatic deletion date.
 // The Data Retention & Deletion Policy carries the same exception.
+//
+// HOW THE WORK WAS COMPLETED (2026-12-28; the operator approved the words the
+// same day, no lawyer has read them). Section 1 says what the hiring team's AI
+// can answer about the account, the computers and the recording. Nothing new is
+// collected. Code: Emergences-Labs/neowork-hiring
+// src/lib/result-dashboard/completion-record.ts, which returns a match, a count
+// and minutes, and no email address, device or IP address. The second
+// publication on 2026-12-28, so the version date did not move; the git history
+// tells the two apart.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
@@ -188,7 +197,13 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "invalidates it. That flag takes effect without a person confirming " +
             "it first; you can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
             "and decides which parts the hiring team sees, and the hiring team " +
-            "can ask an AI questions about your session.",
+            "can ask an AI questions about your session. When the hiring team " +
+            "asks how you completed the work, the AI can also tell them whether " +
+            "you signed in with the email address that was invited, how many " +
+            "times you moved to another computer (reinstalling the app can count " +
+            "as one), and how much of the time between your start and your " +
+            "submission was recorded. This does not include your IP address or " +
+            "any details of your computers.",
         },
         {
           kind: "sub",
