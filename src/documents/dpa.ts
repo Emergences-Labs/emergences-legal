@@ -173,8 +173,9 @@ export const DPA_DOC: LegalDocument = {
             "The Customer authorizes NeoWork to engage the sub-processors listed " +
             "on the Sub-processors page, each under a written contract imposing " +
             "data-protection obligations no less protective than this DPA. NeoWork " +
-            "will give notice of intended changes (via the Sub-processors page and " +
-            "by email to the Customer's owners and admins) so the Customer may object on reasonable " +
+            "will give notice of intended changes (on the Sub-processors page, and " +
+            "to the Customer's owners and admins by a notice in the Platform or by " +
+            "email) so the Customer may object on reasonable " +
             "data-protection grounds; NeoWork remains liable for its " +
             "sub-processors' performance.",
         },
