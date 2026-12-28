@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_RIGHTS_VERSION = "2026-11-29";
-export const CANDIDATE_RIGHTS_EFFECTIVE_DATE = "November 29, 2026";
+export const CANDIDATE_RIGHTS_VERSION = "2026-12-28";
+export const CANDIDATE_RIGHTS_EFFECTIVE_DATE = "December 28, 2026";
 
 export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
   slug: "candidate-rights",
@@ -114,8 +114,9 @@ export const CANDIDATE_RIGHTS_DOC: LegalDocument = {
           text:
             "You can access the data held about you, correct it, ask for it to be " +
             "deleted, and object to certain uses. Your assessment data is not sold, " +
-            "and we never use it to train or fine-tune AI models. See the " +
-            "Candidate Privacy Notice for how.",
+            "and we never use it to train or fine-tune AI models. The one " +
+            "exception is hackathon work, without anything that identifies you, " +
+            "and you can opt out of it. See the Candidate Privacy Notice for how.",
         },
       ],
     },

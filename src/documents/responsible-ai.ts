@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const RESPONSIBLE_AI_VERSION = "2026-11-29";
-export const RESPONSIBLE_AI_EFFECTIVE_DATE = "November 29, 2026";
+export const RESPONSIBLE_AI_VERSION = "2026-12-28";
+export const RESPONSIBLE_AI_EFFECTIVE_DATE = "December 28, 2026";
 
 export const RESPONSIBLE_AI_DOC: LegalDocument = {
   slug: "responsible-ai",
@@ -102,7 +102,9 @@ export const RESPONSIBLE_AI_DOC: LegalDocument = {
           text:
             "Assessment data is protected with encryption, access controls, and " +
             "monitoring, and is not sold. We never use it to train or fine-tune AI " +
-            "models. Our sub-processors are disclosed, and " +
+            "models, with one exception: work that people submit in a hackathon, " +
+            "with what identifies them removed, under the Arena Assessment Terms " +
+            "they agree to. Our sub-processors are disclosed, and " +
             "AI-provider traffic is governed by contract.",
         },
       ],

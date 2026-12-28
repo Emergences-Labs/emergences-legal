@@ -234,7 +234,11 @@ export const PRIVACY_DOC: LegalDocument = {
           kind: "p",
           text:
             "We do not sell personal data, and we never use Candidate assessment " +
-            "content to train or fine-tune AI models.",
+            "content to train or fine-tune AI models. The one exception is work " +
+            "submitted in a hackathon joined on or after February 1, 2027: with " +
+            "what identifies the person removed, we may use it for synthetic " +
+            "data and AI training under the Arena Assessment Terms, and the " +
+            "person can opt out.",
         },
       ],
     },
