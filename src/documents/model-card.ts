@@ -135,9 +135,10 @@ export const MODEL_CARD_DOC: LegalDocument = {
           text:
             "Every verdict and every level is tied to specific evidence. A rubric " +
             "item the evidence cannot settle is marked not assessed rather than " +
-            "failed. In the Competency average, a skill the session gave no " +
-            "chance to observe has no level and counts as zero, so a shorter or " +
-            "narrower session lowers that headline.",
+            "failed. In the Competency average, a skill without enough evidence " +
+            "has no level and is left out. The result states how many of the 100 " +
+            "skills the average rests on, and shows no letter below 25. A shorter " +
+            "or narrower session therefore gives a less certain headline.",
         },
       ],
     },
@@ -151,7 +152,7 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "Two-stage scoring: first identify observable evidence, then combine that evidence to infer a level — no “overall impression” judgments.",
             "Explicit criteria: every rubric reduces to a defined observable variable with inclusion/exclusion thresholds.",
             "Three-valued logic: each criterion is confirmed-true, confirmed-false, or undeterminable — the last is distinct from a failure.",
-            "Not enough evidence is not a failure for a rubric item; in the Competency average an unobserved skill counts as zero (see Outputs).",
+            "Not enough evidence is not a failure for a rubric item; in the Competency average an unobserved skill is left out, and the number of skills observed is shown (see Outputs).",
             "Corroboration: a level needs evidence from the session, and on conflicts about the result the submitted work wins.",
             "One exception to corroboration: a rubric item the scoring standard marks as a red flag (for example, passing off AI-written work as one's own where the task forbids it) sets the AI Quotient to zero and invalidates the submission, without a person confirming it first. The candidate can ask for a person to review it.",
           ],

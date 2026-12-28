@@ -171,14 +171,16 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
         },
         {
           kind: "sub",
-          heading: "Not assessed is not zero, with one exception",
+          heading: "Not assessed is not zero",
           text:
             "A rubric item the evidence cannot settle is shown as not assessed " +
             "and does not count against the AI Quotient. In the Competency " +
-            "reading, a skill the session gave no chance to observe has no level " +
-            "and counts as zero in the average, so a short or narrow session " +
-            "lowers the headline. Read which skills were observed before " +
-            "comparing two candidates.",
+            "reading, a skill without enough evidence has no level and is left " +
+            "out of the average. The result states how many of the 100 skills " +
+            "were observed. The system cannot always tell a skill the task gave " +
+            "no chance to show from one the candidate had a chance to show and " +
+            "did not, so read which skills were observed before comparing two " +
+            "candidates.",
         },
         {
           kind: "sub",
@@ -195,9 +197,11 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
           kind: "sub",
           heading: "Letter grades",
           text:
-            "Both readings also show a letter from A to F. A letter is a band of " +
-            "the same number, not a separate judgement. If your team treats a " +
-            "letter as a pass mark, you have set a cut score: section 6 applies.",
+            "Both readings also show a letter from A to F, except a Competency " +
+            "reading with fewer than 25 skills observed, which shows the number " +
+            "alone. A letter is a band of the same number, not a separate " +
+            "judgement. If your team treats a letter as a pass mark, you have set " +
+            "a cut score: section 6 applies.",
         },
         {
           kind: "sub",
