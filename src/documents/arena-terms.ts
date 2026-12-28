@@ -203,9 +203,10 @@ export const ARENA_TERMS_DOC: LegalDocument = {
           kind: "sub",
           heading: "What we remove first",
           text:
-            "Before any of these uses outside running and improving our own " +
-            "service, we remove your name, contact details, account names, face, " +
-            "voice and anything else that identifies you. We do not try to " +
+            "Before we make synthetic data from your work, train, test or " +
+            "evaluate any AI model with it, our own included, or license or sell " +
+            "anything made from it, we remove your name, contact details, account " +
+            "names, face, voice and anything else that identifies you. We do not try to " +
             "identify you again, and we require the same of anyone who receives " +
             "the data. We never give anyone else your raw screen recording, or " +
             "sound or video of you, for these uses.",

@@ -74,8 +74,8 @@ export const RESPONSIBLE_AI_DOC: LegalDocument = {
           items: [
             "Assessments are scored against observable evidence from the work, using explicit criteria — not overall impression.",
             "Each rubric verdict and each skill level must cite observed evidence. A rubric item the evidence cannot settle is marked not assessed rather than failed. The Competency average does count an unobserved skill as zero, which is why employers are told to read which skills were observed.",
-            "The assessment does not use, request, or infer protected characteristics, or stand-ins for them, as inputs to a score, and it never infers a candidate's emotions.",
-            "We are building disparate-impact testing into the assessment, support employers' own bias audits, and will publish a summary once our tool is independently audited.",
+            "The assessment does not ask for protected characteristics, no scoring criterion uses them, and the system does not try to infer them or a candidate's emotions. A recording can still show something that suggests one, such as a name or a photo on screen.",
+            "We have not yet measured results by demographic group, and our tool has not yet been independently audited. We support employers' own bias audits and will publish a summary when ours is done.",
           ],
         },
       ],

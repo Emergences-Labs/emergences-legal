@@ -12,8 +12,8 @@
 import { PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const MODEL_CARD_VERSION = "2026-11-29";
-export const MODEL_CARD_EFFECTIVE_DATE = "November 29, 2026";
+export const MODEL_CARD_VERSION = "2026-12-28";
+export const MODEL_CARD_EFFECTIVE_DATE = "December 28, 2026";
 
 export const MODEL_CARD_DOC: LegalDocument = {
   slug: "model-card",
@@ -88,8 +88,9 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "The system reads observable signals from the assessment session — " +
             "the candidate's screen recording, the on-screen content, the software " +
             "and tools used, input behavior, the submitted files (the deliverable), " +
-            "and the process/event timeline. It does not take, request, or infer " +
-            "protected characteristics.",
+            "and the process/event timeline. It does not ask for protected " +
+            "characteristics or try to infer them. A recording can still show " +
+            "something that suggests one, such as a name or a photo on screen.",
         },
         {
           kind: "p",
@@ -199,8 +200,8 @@ export const MODEL_CARD_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "Evidence-based scoring and excluding protected characteristics as " +
-            "inputs are fairness controls. Measured scorer consistency, from work " +
+            "Scoring from cited evidence, with no criterion that uses a protected " +
+            "characteristic, is a fairness control. Measured scorer consistency, from work " +
             "the system had already scored twice (not a random sample, so read as " +
             "indicative):",
         },
@@ -214,6 +215,13 @@ export const MODEL_CARD_DOC: LegalDocument = {
             ["Competency: same level when both scorings found evidence", "92% of skills, never more than one level apart", "25 submissions scored twice"],
             ["Competency: whether a skill was observed at all", "The two scorings disagreed on about half", "The same 25 submissions"],
           ],
+        },
+        {
+          kind: "p",
+          text:
+            "These figures were measured on November 19, 2026. " +
+            "We have updated the scorer since then and have not measured them " +
+            "again yet.",
         },
         {
           kind: "p",
