@@ -32,8 +32,8 @@
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const TERMS_VERSION = "2026-11-29";
-export const TERMS_EFFECTIVE_DATE = "December 29, 2026";
+export const TERMS_VERSION = "2026-12-28";
+export const TERMS_EFFECTIVE_DATE = "February 1, 2027";
 
 export const TERMS_DOC: LegalDocument = {
   slug: "terms",
@@ -74,9 +74,11 @@ export const TERMS_DOC: LegalDocument = {
       "By clicking to accept, signing an order form, or accessing or using the " +
       "Platform, you agree to these Terms on behalf of your organization and " +
       "represent that you are authorized to bind it. If you do not agree, do not " +
-      "use the Platform. This version was published on November 29, 2026 and " +
-      "takes effect on December 29, 2026; until then the version of November " +
-      "19, 2026 applies, and we send it on request.",
+      "use the Platform. This version was published on December 28, 2026 and " +
+      "takes effect on February 1, 2027; until then the version of November " +
+      "19, 2026 applies, and we send it on request. Its terms are those we " +
+      "first published on November 29, 2026; only the effective date has " +
+      "moved, from December 29, 2026.",
   },
   sections: [
     {
