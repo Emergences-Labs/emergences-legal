@@ -584,8 +584,9 @@ export const TERMS_DOC: LegalDocument = {
             "We may update these Terms from time to time. The current version and " +
             "its effective date are shown at the top of this page, and prior " +
             "versions are available in the Legal Updates archive. For material " +
-            "changes we will provide reasonable advance notice; continued use after " +
-            "the changes take effect constitutes acceptance. No change applies " +
+            "changes we will give the Customer's owners and admins reasonable " +
+            "advance notice, by a notice in the Platform or by email; continued use " +
+            "after the changes take effect constitutes acceptance. No change applies " +
             "retroactively to obligations already accrued.",
         },
       ],

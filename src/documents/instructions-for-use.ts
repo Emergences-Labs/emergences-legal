@@ -346,8 +346,9 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
             "Rubrics and assessments are versioned, and a published version is " +
             "not changed under a candidate who is taking it. When we change how " +
             "scoring works in a way that could change results, we publish what " +
-            "changed on the Legal Updates page and email the owners and admins " +
-            "of every organization before it takes effect.",
+            "changed on the Legal Updates page and tell the owners and admins of " +
+            "every organization before it takes effect, by a notice in the " +
+            "Platform or by email.",
         },
       ],
     },
