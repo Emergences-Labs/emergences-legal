@@ -13,8 +13,8 @@
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DPA_VERSION = "2026-11-29";
-export const DPA_EFFECTIVE_DATE = "December 29, 2026";
+export const DPA_VERSION = "2026-12-28";
+export const DPA_EFFECTIVE_DATE = "February 1, 2027";
 
 export const DPA_DOC: LegalDocument = {
   slug: "dpa",
@@ -42,9 +42,11 @@ export const DPA_DOC: LegalDocument = {
   notice: {
     label: "Effective date",
     text:
-      "This version was published on November 29, 2026 and takes effect on " +
-      "December 29, 2026; until then the version of November 27, 2026 " +
-      "applies, and we send it on request.",
+      "This version was published on December 28, 2026 and takes effect on " +
+      "February 1, 2027; until then the version of November 27, 2026 " +
+      "applies, and we send it on request. Its terms are those we first " +
+      "published on November 29, 2026; only the effective date has moved, " +
+      "from December 29, 2026.",
   },
   preamble:
     `This Data Processing Addendum (“DPA”) forms part of the Agreement between ` +
