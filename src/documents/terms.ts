@@ -364,7 +364,11 @@ export const TERMS_DOC: LegalDocument = {
             "and DPA, and to use it in de-identified, aggregated form that " +
             "identifies neither the Customer nor any person, to measure and " +
             "improve the Platform. We do not use Customer Data, or candidates' " +
-            "assessment data, to train or fine-tune AI models.",
+            "assessment data, to train or fine-tune AI models. The one exception " +
+            "is a hackathon the Customer hosts: each participant licenses their " +
+            "own work to us under section 4 of the Arena Assessment Terms. That " +
+            "license never covers the Customer's own materials or confidential " +
+            "information.",
         },
         {
           kind: "sub",

@@ -13,8 +13,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SECURITY_VERSION = "2026-12-10";
-export const SECURITY_EFFECTIVE_DATE = "December 10, 2026";
+export const SECURITY_VERSION = "2026-12-28";
+export const SECURITY_EFFECTIVE_DATE = "December 28, 2026";
 
 export const SECURITY_DOC: LegalDocument = {
   slug: "security",
@@ -102,7 +102,9 @@ export const SECURITY_DOC: LegalDocument = {
             "Processing Addendum, shared only with the sub-processors we disclose, " +
             "and retained per our Data Retention & Deletion Policy. Candidate " +
             "assessment content is not sold, and we never use it to train or " +
-            "fine-tune AI models.",
+            "fine-tune AI models. Work submitted in a hackathon is covered by " +
+            "the Arena Assessment Terms, which allow it with what identifies the " +
+            "person removed.",
         },
       ],
     },

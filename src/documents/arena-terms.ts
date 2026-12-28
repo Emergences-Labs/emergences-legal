@@ -9,13 +9,26 @@
 // clickwrap cannot cover a member of the public. Counsel to review —
 // especially the results-sharing scope, the public-profile default, and the
 // IP/confidentiality framing of submitted work.
+//
+// 2026-12-28, HACKATHON WORK. Section 4 is new: a person who joins a hackathon
+// on or after February 1, 2027 licenses the work to us for synthetic data and
+// AI training, with everything that identifies them removed and an opt-out at
+// any time. It reaches only people who agree to this version by joining, never
+// work already collected under the earlier "never used to train" wording. Work
+// done for an employer is outside it. The documents that say we never train on
+// assessment data carry the same exception, so change them together: Terms
+// section 6, DPA section 1, Privacy, Candidate Privacy section 5, Candidate
+// Rights section 6, Responsible AI section 5, Security section 4.
+//   Counsel: the residents left out (EEA, UK, Switzerland, mainland China),
+//   the de-identification standard, and whether the opt-out needs a control in
+//   the product rather than an email address.
 // =============================================================
 
-import { PRODUCT_NAME } from "../company.js";
+import { LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const ARENA_TERMS_VERSION = "2026-07-22";
-export const ARENA_TERMS_EFFECTIVE_DATE = "July 22, 2026";
+export const ARENA_TERMS_VERSION = "2026-12-28";
+export const ARENA_TERMS_EFFECTIVE_DATE = "December 28, 2026";
 
 export const ARENA_TERMS_DOC: LegalDocument = {
   slug: "arena-terms",
@@ -36,6 +49,10 @@ export const ARENA_TERMS_DOC: LegalDocument = {
     {
       label: "Your result goes to the company",
       text: "The company behind the posting receives your scored report, your work, and a record of how you worked with AI during the task.",
+    },
+    {
+      label: "Hackathon work helps us build",
+      text: "If you join a hackathon on or after February 1, 2027, we may use your work, without anything that identifies you, to make synthetic data and to train and test AI. You can opt out at any time.",
     },
     {
       label: "You control your public profile",
@@ -128,8 +145,9 @@ export const ARENA_TERMS_DOC: LegalDocument = {
           text:
             "You keep ownership of the work you submit. You grant NeoWork and " +
             "the Company a license to use it for evaluating your attempt, " +
-            "operating and improving the assessment service, and — where you " +
-            "keep the public profile option on — presenting derived scores and " +
+            "operating and improving the assessment service, for the uses in " +
+            "section 4 if it is hackathon work, and, where you " +
+            "keep the public profile option on, presenting derived scores and " +
             "levels on your pseudonymous profile. Neither NeoWork nor the " +
             "Company may pass your submission off as its own deliverable.",
         },
@@ -138,9 +156,10 @@ export const ARENA_TERMS_DOC: LegalDocument = {
           text:
             "Your submission is never published publicly and never placed " +
             "under an open license. Unlike open-competition platforms, your " +
-            "work stays between you, the Company, and NeoWork — only derived " +
+            "work stays between you, the Company, and NeoWork. Only derived " +
             "scores can appear publicly, pseudonymously, and only if you keep " +
-            "the profile option on.",
+            "the profile option on. Section 4 says what else we may do with " +
+            "hackathon work.",
         },
         {
           kind: "p",
@@ -153,6 +172,69 @@ export const ARENA_TERMS_DOC: LegalDocument = {
     },
     {
       n: 4,
+      title: "Hackathon work: synthetic data and AI training",
+      blocks: [
+        {
+          kind: "p",
+          text:
+            "This section applies when you join a hackathon run on NeoWork on or " +
+            "after February 1, 2027. It does not apply to hackathons you joined " +
+            "before then, or to an assessment you take for a job.",
+        },
+        {
+          kind: "p",
+          text:
+            `You keep ownership of your hackathon work. You also grant ` +
+            `${LEGAL_ENTITY} a worldwide, perpetual, royalty-free, ` +
+            `transferable and sublicensable license to use, copy, adapt and make ` +
+            `derivative works from the work you submit and the record of how you ` +
+            `made it, in order to:`,
+        },
+        {
+          kind: "list",
+          items: [
+            "build and improve our assessments, scoring and other products;",
+            "create synthetic data, which means new tasks, examples, solutions and records generated from hackathon work or modelled on it;",
+            "train, test and evaluate AI models, our own and those of companies we work with; and",
+            "license or sell the synthetic data, and data sets from which you can no longer be identified.",
+          ],
+        },
+        {
+          kind: "sub",
+          heading: "What we remove first",
+          text:
+            "Before any of these uses outside running and improving our own " +
+            "service, we remove your name, contact details, account names, face, " +
+            "voice and anything else that identifies you. We do not try to " +
+            "identify you again, and we require the same of anyone who receives " +
+            "the data. We never give anyone else your raw screen recording, or " +
+            "sound or video of you, for these uses.",
+        },
+        {
+          kind: "sub",
+          heading: "What we leave out",
+          text:
+            "The host's own materials and confidential information, and the work " +
+            "of anyone under 18. We also leave out the work of people who live in " +
+            "the European Economic Area, the United Kingdom, Switzerland or " +
+            "mainland China, unless they agree to it separately. Where your work " +
+            "includes text made by an AI tool, we use that part only as the " +
+            "tool's provider allows.",
+        },
+        {
+          kind: "sub",
+          heading: "Your choice",
+          text:
+            `You can opt out at any time by writing to ${LEGAL_CONTACTS.privacy}. ` +
+            `Opting out does not affect your entry, your score or any prize. We ` +
+            `stop using your work for this section from then on. Synthetic data ` +
+            `already made, and models already trained, stay as they are. You are ` +
+            `not paid for these uses.`,
+        },
+      ],
+    },
+    {
+      n: 5,
       title: "Your public profile",
       blocks: [
         {
@@ -175,7 +257,7 @@ export const ARENA_TERMS_DOC: LegalDocument = {
       ],
     },
     {
-      n: 5,
+      n: 6,
       title: "Fair play",
       blocks: [
         {
@@ -195,7 +277,7 @@ export const ARENA_TERMS_DOC: LegalDocument = {
       ],
     },
     {
-      n: 6,
+      n: 7,
       title: "Your data",
       blocks: [
         {

@@ -72,8 +72,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-26";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 26, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-12-28";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 28, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -333,7 +333,20 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "Your data is used to run and evaluate the assessment for the " +
             "Employer's hiring decision, to keep the assessment secure and fair, " +
             "and to comply with law. It is not sold, and we never use it to train " +
-            "or fine-tune AI models.",
+            "or fine-tune AI models. Hackathon work is the one exception, and " +
+            "only as follows.",
+        },
+        {
+          kind: "sub",
+          heading: "If you join a hackathon",
+          text:
+            `If you join a hackathon on ${PRODUCT_NAME} on or after February 1, ` +
+            `2027, we may also use the work you submit and the record of how you ` +
+            `made it, with everything that identifies you removed, to create ` +
+            `synthetic data and to train and test AI models, and we may license ` +
+            `or sell the result. Section 4 of the Arena Assessment Terms says ` +
+            `what we leave out. You can opt out at any time at ` +
+            `${LEGAL_CONTACTS.privacy}, and it does not affect your entry.`,
         },
         {
           kind: "sub",

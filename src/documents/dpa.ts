@@ -133,10 +133,14 @@ export const DPA_DOC: LegalDocument = {
             "keeping a list of " +
             "people who asked not to be contacted, which applies to every " +
             "customer; securing the services against abuse; keeping audit records " +
-            "after the Customer's account is deleted; and measuring and improving " +
-            "the services with de-identified, aggregated data. NeoWork does not " +
-            "use Personal Data to train or fine-tune AI models, and does not sell " +
-            "or share it for cross-context advertising.",
+            "after the Customer's account is deleted; removing what identifies " +
+            "the participants from work submitted in a hackathon the Customer " +
+            "hosts, so that it can be used for synthetic data and AI training " +
+            "under the license each participant gives in the Arena Assessment " +
+            "Terms, and never from the Customer's own materials; and measuring " +
+            "and improving the services with de-identified, aggregated data. " +
+            "NeoWork does not use Personal Data to train or fine-tune AI models, " +
+            "and does not sell or share it for cross-context advertising.",
         },
       ],
     },
