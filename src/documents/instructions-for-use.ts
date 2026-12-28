@@ -6,8 +6,8 @@ import {
 } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const INSTRUCTIONS_FOR_USE_VERSION = "2026-11-29";
-export const INSTRUCTIONS_FOR_USE_EFFECTIVE_DATE = "November 29, 2026";
+export const INSTRUCTIONS_FOR_USE_VERSION = "2026-12-28";
+export const INSTRUCTIONS_FOR_USE_EFFECTIVE_DATE = "December 28, 2026";
 
 export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
   slug: "instructions-for-use",
@@ -127,10 +127,11 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "Not taken in, and never inferred: name, photo, age, sex, race or " +
-            "ethnicity, disability, religion, nationality or any other " +
-            "protected characteristic. A candidate's name can appear in the " +
-            "recording; it is not an input to any score.",
+            "Not asked for in order to score, not used by any scoring criterion, " +
+            "and not inferred: photo, age, sex, race or ethnicity, disability, " +
+            "religion, nationality or any other protected characteristic. A " +
+            "candidate's name or photo can appear in the recording; no scoring " +
+            "criterion uses it.",
         },
         {
           kind: "callout",
@@ -231,6 +232,13 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
             ["Competency: same level when both scorings found evidence", "92% of skills, never more than one level apart", "25 submissions scored twice"],
             ["Competency: whether a skill was observed at all", "The two scorings disagreed on about half", "The same 25 submissions"],
           ],
+        },
+        {
+          kind: "p",
+          text:
+            "These figures were measured on November 19, 2026. " +
+            "We have updated the scorer since then and have not measured them " +
+            "again yet.",
         },
         {
           kind: "p",

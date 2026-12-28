@@ -13,8 +13,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const BIAS_AUDIT_VERSION = "2026-11-29";
-export const BIAS_AUDIT_EFFECTIVE_DATE = "November 29, 2026";
+export const BIAS_AUDIT_VERSION = "2026-12-28";
+export const BIAS_AUDIT_EFFECTIVE_DATE = "December 28, 2026";
 
 export const BIAS_AUDIT_DOC: LegalDocument = {
   slug: "bias-audit",
@@ -140,7 +140,7 @@ export const BIAS_AUDIT_DOC: LegalDocument = {
           kind: "list",
           items: [
             "Scoring is based on cited evidence from the work against explicit criteria, not overall impression.",
-            "Protected characteristics and their proxies are excluded from inputs and are never inferred.",
+            "We do not ask for protected characteristics, no scoring criterion uses them, and the system does not try to infer them. A recording can still show something that suggests one, such as a name or a photo on screen.",
             "Unobserved behaviour lowers the Competency average (it counts as zero), so an audit will report how often skills went unobserved, by group.",
             "A human at the employer makes every decision.",
           ],
