@@ -76,9 +76,11 @@ export const TERMS_DOC: LegalDocument = {
       "represent that you are authorized to bind it. If you do not agree, do not " +
       "use the Platform. This version was published on December 28, 2026 and " +
       "takes effect on February 1, 2027; until then the version of November " +
-      "19, 2026 applies, and we send it on request. Its terms are those we " +
-      "first published on November 29, 2026; only the effective date has " +
-      "moved, from December 29, 2026.",
+      "19, 2026 applies, and we send it on request. We first published it on " +
+      "November 29, 2026. Since then the effective date has moved from " +
+      "December 29, 2026, and section 6 now names one exception to our promise " +
+      "not to train AI models on assessment data: work submitted in a " +
+      "hackathon the Customer hosts, under the license each participant gives.",
   },
   sections: [
     {

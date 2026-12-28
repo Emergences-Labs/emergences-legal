@@ -46,8 +46,10 @@ export const DPA_DOC: LegalDocument = {
       "February 1, 2027; until then the version of November 27, 2026 " +
       "applies, and we send it on request. We first published it on " +
       "November 29, 2026. Since then the effective date has moved from " +
-      "December 29, 2026, and section 1 now names the directory of people " +
-      "found through Find candidates, in use since December 12, 2026.",
+      "December 29, 2026, and section 1 now names two things: the directory " +
+      "of people found through Find candidates, in use since December 12, " +
+      "2026, and the removal of what identifies participants from hackathon " +
+      "work, so that it can be used for synthetic data and AI training.",
   },
   preamble:
     `This Data Processing Addendum (“DPA”) forms part of the Agreement between ` +
