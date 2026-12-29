@@ -1,24 +1,22 @@
-// The Trust Center's own drawing, as plain class strings (2026-12-04, operator:
-// 「很多部分 privacy 啥的都要跟 trust 这边统一」). Every value was measured on
-// hiring.neo-work.ai/trust that day: its cards, rows, links and the two button
-// kinds. This site has no component library, so the classes are the contract;
-// a change to the Trust Center's look is a change here too.
+// The parts every page is drawn from, as plain class strings. This site has no
+// component library, so the classes are the contract. They follow the product's
+// DESIGN.md (neowork-hiring): a type role for every text, one of its seven
+// steps for every space, a token for every colour and corner.
 
 export const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-page)]";
 
-/** A section card: 12px corners, the faint border, the card ground. */
-export const CARD =
-  "rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-card)]";
+/** The window's own edges and the widest a page grows, the same for the bar, the page and the foot. */
+export const PAGE = "mx-auto w-full max-w-[1184px] px-4 md:px-6 lg:px-8";
 
-/** The underlined brand link a card's header and a row's "View" use. */
-export const LINK = `rounded-[var(--radius-xs)] text-[13px] text-[var(--brand)] underline underline-offset-[3px] hover:text-[var(--text-primary)] ${FOCUS}`;
+/** Every page's two columns: what a part is called, then the part itself. */
+export const COLUMNS = "lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-12";
 
-const BUTTON =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-3 text-[12px] leading-none no-underline transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-card)] motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5";
+/** A link inside a sentence, or standing alone where it must be seen as one. */
+export const LINK = `rounded-[var(--radius-xs)] text-[var(--brand)] underline underline-offset-[3px] transition-colors hover:text-[var(--text-primary)] ${FOCUS}`;
 
-/** The quiet button: card ground, darker border (Sign in, Get updates). */
-export const BUTTON_OUTLINE = `${BUTTON} border-[var(--control-border)] bg-[var(--surface-card)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]`;
+/** A link that is plainly one by where it stands: the bar, the foot, the way back. */
+export const QUIET_LINK = `rounded-[var(--radius-xs)] text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)] ${FOCUS}`;
 
-/** The one strong button a header carries (Request access). */
-export const BUTTON_PRIMARY = `${BUTTON} border-[var(--brand)] bg-[var(--brand)] text-white hover:border-[var(--brand-strong)] hover:bg-[var(--brand-strong)]`;
+/** The product's outline button, its middle height, 44px under a finger. */
+export const BUTTON = `inline-flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--control-border)] bg-[var(--surface-card)] px-3 text-control text-[var(--text-primary)] no-underline transition-colors duration-150 hover:bg-[var(--surface-hover)] [@media(pointer:coarse)]:h-11 [&_svg]:h-3.5 [&_svg]:w-3.5 ${FOCUS}`;

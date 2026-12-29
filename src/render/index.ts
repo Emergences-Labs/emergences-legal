@@ -1,1 +1,6 @@
-export { LegalDocumentView } from "./legal-document.js";
+export {
+  LegalDocumentBody,
+  LegalDocumentHeader,
+  LegalDocumentView,
+  LegalFact,
+} from "./legal-document.js";

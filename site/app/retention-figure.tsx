@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
 import { legalDocumentBySlug } from "@emergences/legal";
-import { CARD } from "./ui";
 
 // The Data Retention page's figure (the approved 2026-12-05 canvas): each
 // period of the schedule on one line, so a reader sees at a glance what is
@@ -72,27 +71,27 @@ const FILL: Record<Kind, string> = {
 };
 
 function Swatch({ kind }: { kind: Kind }): ReactElement {
-  return <span aria-hidden className="inline-block h-2.5 w-6 shrink-0 rounded-full" style={{ background: FILL[kind] }} />;
+  return <span aria-hidden className="inline-block h-2 w-6 shrink-0 rounded-full" style={{ background: FILL[kind] }} />;
 }
 
 export function RetentionFigure(): ReactElement {
   return (
-    <figure className={`${CARD} m-0 flex flex-col gap-5 px-5 py-7 sm:px-10 print:break-inside-avoid`}>
+    <figure className="mx-0 mb-0 mt-8 flex max-w-[580px] flex-col gap-6 [print-color-adjust:exact] print:break-inside-avoid">
       <figcaption className="flex flex-col gap-1">
-        <span className="text-[18px] font-bold">How long each kind of data is kept</span>
-        <span className="text-[13px] text-[var(--text-secondary)]">The longest period in the schedule below. Each step on the line is ten times longer than the last.</span>
+        <span className="text-section-title">How long each kind of data is kept</span>
+        <span className="text-support text-[var(--text-secondary)]">The longest period in the schedule below. Each step on the line is ten times longer than the last.</span>
       </figcaption>
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {PERIODS.map((row) => {
           const share = row.days ? place(row.days) : 1;
           const lawShare = row.upToDays ? place(row.upToDays) : null;
           return (
-            <li key={row.label} className="flex flex-col gap-1.5">
-              <span className="flex flex-col gap-0.5 text-[13px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <li key={row.label} className="flex flex-col gap-1">
+              <span className="flex flex-col text-support sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <span className="text-[var(--text-secondary)]">{row.label}</span>
-                <span className="font-bold">{row.period}</span>
+                <span className="font-medium">{row.period}</span>
               </span>
-              <span aria-hidden className="relative block h-2.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+              <span aria-hidden className="relative block h-2 overflow-hidden rounded-full bg-[var(--surface-inset)]">
                 <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: percent(share), background: FILL[row.kind] }} />
                 {lawShare !== null ? (
                   <span
@@ -105,7 +104,7 @@ export function RetentionFigure(): ReactElement {
           );
         })}
       </ul>
-      <div aria-hidden className="relative h-4 text-[12px] text-[var(--text-muted)]">
+      <div aria-hidden className="relative h-5 text-meta text-[var(--text-muted)]">
         {TICKS.map((tick) => {
           const share = place(tick.days);
           return (
@@ -115,7 +114,7 @@ export function RetentionFigure(): ReactElement {
           );
         })}
       </div>
-      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[12px] text-[var(--text-secondary)]">
+      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-meta text-[var(--text-secondary)]">
         {LEGEND.map((entry) => (
           <li key={entry.kind} className="flex items-center gap-2">
             <Swatch kind={entry.kind} />

@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { ChevronRight } from "lucide-react";
-import { ALL_LEGAL_DOCUMENTS, LEGAL_CONTACTS, LEGAL_SCOPE_LABELS, legalDocumentBySlug } from "@emergences/legal";
-import { LegalDocumentView } from "@emergences/legal/render";
-import { CATEGORY_LABELS, categoryOf, documentsIn } from "../catalog";
-import { effectiveDay, isPending, shortDay, today } from "../dates";
+import { ALL_LEGAL_DOCUMENTS, LEGAL_CONTACTS, legalDocumentBySlug } from "@emergences/legal";
+import { LegalDocumentBody, LegalDocumentHeader, LegalFact } from "@emergences/legal/render";
+import { CATEGORY_LABELS, PRODUCT_LABELS, categoryOf, documentsIn, rowFor } from "../catalog";
+import { ContentsFold, ContentsRail } from "../contents";
+import { isPending, today } from "../dates";
+import { DocRows } from "../doc-row";
+import { Section } from "../parts";
 import { PrintButton } from "../print-button";
 import { RetentionFigure } from "../retention-figure";
-import { Sheet } from "../sheet";
 import { PENDING_FRAMER_RETIREMENT } from "../pending-framer-retirement";
-import { CARD, LINK } from "../ui";
+import { COLUMNS, LINK, QUIET_LINK } from "../ui";
 
 // "Not yet in effect" depends on today, so the page is regenerated hourly
 // instead of frozen at the build (dates.ts).
@@ -37,16 +39,12 @@ export async function generateMetadata({
   };
 }
 
-const RAIL_HEAD = "m-0 text-[12px] font-bold text-[var(--text-secondary)]";
-
 /**
- * One document (the approved 2026-12-05 canvas): a rail beside the sheet with
- * where the document sits, what is on the page, when it binds and whom, how to
- * get an earlier version, and Save as PDF. The sheet itself is the package's
- * renderer, the one the product shows at the moment of acceptance, so the text
- * is drawn once. At widths where the rail shows, it carries the contents and
- * the sheet's own contents list steps aside (`doc-has-rail`, globals.css); on
- * a phone and on paper the sheet keeps it.
+ * One document (2026-12-29): where it belongs, its name and what it is, the
+ * facts that say when it binds and whom, each said once; then the contents
+ * beside the text. The text stands on the page itself, as every page here does,
+ * and is drawn by the package's renderer, the one the product shows at the
+ * moment of acceptance.
  */
 export default async function LegalDocumentPage({
   params,
@@ -55,82 +53,56 @@ export default async function LegalDocumentPage({
 }): Promise<ReactElement> {
   const doc = legalDocumentBySlug((await params).slug);
   if (!doc) notFound();
+  const on = today();
   const category = categoryOf(doc.slug);
-  const pending = isPending(doc, today());
   const related = documentsIn(category).filter((other) => other.slug !== doc.slug).slice(0, 4);
+  const entries = doc.sections.map((section) => ({ n: section.n, title: section.title }));
 
   return (
-    <div className="doc-has-rail grid grid-cols-[minmax(0,1fr)] items-start gap-8 xl:grid-cols-[240px_minmax(0,1fr)]">
-      <aside aria-label="About this document" className="hidden flex-col gap-6 xl:sticky xl:top-6 xl:flex print:hidden">
-        <nav aria-label="Breadcrumb">
-          <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-[13px] text-[var(--text-secondary)]">
-            <li><Link href="/" className={LINK}>Legal and Trust</Link></li>
-            <li aria-hidden><ChevronRight size={14} /></li>
-            <li><Link href={`/#${category}`} className={LINK}>{CATEGORY_LABELS[category]}</Link></li>
-          </ol>
-        </nav>
-        <nav aria-label="On this page" className="flex flex-col gap-2">
-          <p className={RAIL_HEAD}>On this page</p>
-          <ol className="m-0 flex list-none flex-col gap-0.5 border-l border-[var(--border-subtle)] p-0">
-            {doc.sections.map((section) => (
-              <li key={section.n}>
-                <a
-                  href={`#clause-${section.n}`}
-                  className="-ml-px block border-l border-transparent py-1 pl-3 text-[13px] leading-snug text-[var(--text-secondary)] no-underline hover:border-[var(--brand)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                >
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <dl className="m-0 flex flex-col gap-3 text-[13px]">
-          <div className="flex flex-col gap-1">
-            <dt className={RAIL_HEAD}>Effective</dt>
-            <dd className="m-0 flex flex-wrap items-center gap-2">
-              {shortDay(effectiveDay(doc))}
-              {pending ? <span className="rounded-full bg-[var(--brand-subtle)] px-2 py-0.5 text-[12px] text-[var(--brand-strong)]">Not yet in effect</span> : null}
-            </dd>
+    <>
+      <article>
+        <LegalDocumentHeader
+          doc={doc}
+          overSlot={
+            <nav aria-label="Breadcrumb" className="print:hidden">
+              <ol className="m-0 flex list-none flex-wrap items-center gap-1 p-0 text-support text-[var(--text-secondary)]">
+                <li><Link href="/" className={QUIET_LINK}>Legal and Trust</Link></li>
+                <li aria-hidden className="flex text-[var(--text-muted)]"><ChevronRight size={14} /></li>
+                <li><Link href={`/#${category}`} className={QUIET_LINK}>{CATEGORY_LABELS[category]}</Link></li>
+              </ol>
+            </nav>
+          }
+          leadSlot={
+            <p className="mb-0 mt-3 max-w-[580px] text-body text-[var(--text-secondary)] [text-wrap:pretty]">{doc.description}</p>
+          }
+          effectiveSlot={isPending(doc, on) ? <span className="block text-meta text-[var(--text-secondary)]">Not yet in effect</span> : null}
+          appliesTo={PRODUCT_LABELS[doc.scope]}
+          factsSlot={
+            <LegalFact label="Earlier versions">
+              <a href={`mailto:${LEGAL_CONTACTS.legal}?subject=${encodeURIComponent(`Earlier version of ${doc.title}`)}`} className={LINK}>
+                Ask us
+              </a>
+            </LegalFact>
+          }
+          printSlot={<PrintButton />}
+        />
+        <div className={`mt-8 border-t border-[var(--border-subtle)] lg:pt-8 print:pt-6 ${COLUMNS}`}>
+          <div className="mb-8 lg:hidden print:hidden"><ContentsFold entries={entries} /></div>
+          <aside className="hidden lg:block print:hidden">
+            <div className="sticky top-8"><ContentsRail entries={entries} /></div>
+          </aside>
+          <div className="doc-text min-w-0">
+            <LegalDocumentBody doc={doc} afterSummarySlot={doc.slug === "data-retention" ? <RetentionFigure /> : null} />
           </div>
-          <div className="flex flex-col gap-1">
-            <dt className={RAIL_HEAD}>Applies to</dt>
-            <dd className="m-0">{LEGAL_SCOPE_LABELS[doc.scope]}</dd>
-          </div>
-          <div className="flex flex-col gap-1">
-            <dt className={RAIL_HEAD}>Earlier versions</dt>
-            <dd className="m-0 leading-relaxed text-[var(--text-secondary)]">
-              <a href={`mailto:${LEGAL_CONTACTS.legal}?subject=${encodeURIComponent(`Earlier version of ${doc.title}`)}`} className={LINK}>Ask us</a>{" "}
-              and we send it.
-            </dd>
-          </div>
-        </dl>
-        <PrintButton />
-      </aside>
-
-      <div className="flex min-w-0 flex-col gap-6">
-        {doc.slug === "data-retention" ? (
-          <div className="mx-auto w-full max-w-3xl">
-            <RetentionFigure />
-          </div>
-        ) : null}
-        {/* Same renderer the product uses at the moment of acceptance — one
-            document, not two renderings of it. */}
-        <Sheet>
-          <LegalDocumentView doc={doc} printSlot={<span className="xl:hidden"><PrintButton /></span>} />
-        </Sheet>
-        {related.length > 0 ? (
-          <nav aria-labelledby="related-title" className={`${CARD} mx-auto flex w-full max-w-3xl flex-col gap-3 px-5 py-6 sm:px-12 print:hidden`}>
-            <h2 id="related-title" className="m-0 text-[16px] font-bold">Related documents</h2>
-            <ul className="m-0 grid list-none gap-x-6 gap-y-2 p-0 sm:grid-cols-2">
-              {related.map((other) => (
-                <li key={other.slug}>
-                  <Link href={`/${other.slug}`} className={LINK}>{other.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
-      </div>
-    </div>
+        </div>
+      </article>
+      {related.length > 0 ? (
+        <div className="mt-12 print:hidden">
+          <Section id="related" title="Related documents" lead={<Link href={`/#${category}`} className={LINK}>{CATEGORY_LABELS[category]}</Link>}>
+            <DocRows rows={related.map((other) => rowFor(other, on))} />
+          </Section>
+        </div>
+      ) : null}
+    </>
   );
 }

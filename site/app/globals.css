@@ -11,26 +11,19 @@
    drew the same documents in Libre Baskerville. */
 
 :root {
-  /* Surfaces the SHELL needs, beyond the renderer's own contract. NeoWork's
-     values, measured on hiring.neo-work.ai/trust (2026-12-04): the page sits on
-     --surface-page, cards carry no shadow, a strong border is 0.4. */
-  --surface-page: #faf7f2;
-  --surface-muted: #f2eee6;
-  --border-strong: rgba(74, 58, 42, 0.4);
-  --control-border: rgba(74, 58, 42, 0.58);
+  /* Surfaces the SHELL needs, beyond the renderer's own contract. The product's
+     light values, copied from its globals.css on 2026-12-29. */
+  --surface-page: #f7f5f1;
+  --surface-muted: #f3f1eb;
+  --border-strong: rgba(67, 62, 41, 0.42);
+  --control-border: #82817a;
   --brand-strong: #574436;
   --radius-sm: 8px;
   --radius-md: 10px;
-  --radius-3xl: 18px;
   --radius-full: 9999px;
-  --shadow-card: none;
 
-  /* One text face everywhere, as in the product: its `--font-mono` is a legacy
-     alias that renders the brand serif (NeoWork 2026-09-10), so the renderer's
-     labels read the same here as they do on the product's own legal pages. */
-  --font-body: var(--font-libre-baskerville), Georgia, "Times New Roman", "Noto Serif", "PingFang SC",
+  --font-body: var(--font-libre), Georgia, "Times New Roman", "Noto Serif", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", serif;
-  --font-mono: var(--font-body);
 }
 
 * {
@@ -45,31 +38,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-serif {
-  font-family: var(--font-body);
-}
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-@media print {
-  .print\:hidden {
-    display: none !important;
-  }
-}
-
 /* Tailwind must come AFTER the token import so the tokens are defined when the
    utilities that reference them are evaluated. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* A document page with its rail showing (≥1280px on screen): the rail carries
-   the contents, so the sheet's own contents list (the package renderer's
-   `nav[aria-label="Contents"]`) steps aside. On a phone and on paper the sheet
-   keeps it. */
-@media screen and (min-width: 1280px) {
-  .doc-has-rail .legal-sheet nav[aria-label="Contents"] {
+/* On screen the page carries the contents itself (the rail, or the fold on a
+   narrow window), so the renderer's own list steps aside. Paper keeps it. */
+@media screen {
+  .doc-text nav[aria-label="Contents"] {
     display: none;
   }
 }
