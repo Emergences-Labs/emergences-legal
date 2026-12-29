@@ -42,6 +42,7 @@ const CATEGORY_BY_SLUG: Record<string, Category> = {
   "acceptable-use": "employers",
   dpa: "employers",
   subprocessors: "employers",
+  switching: "employers",
   "instructions-for-use": "employers",
   "employer-compliance-kit": "employers",
   "candidate-rights": "candidates",

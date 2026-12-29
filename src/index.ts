@@ -72,6 +72,7 @@ export * from "./documents/refunds.js";
 export * from "./documents/responsible-ai.js";
 export * from "./documents/security.js";
 export * from "./documents/subprocessors.js";
+export * from "./documents/switching.js";
 export * from "./documents/terms.js";
 export * from "./documents/vulnerability-disclosure.js";
 export * from "./documents/website-privacy.js";
