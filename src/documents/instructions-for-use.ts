@@ -6,8 +6,8 @@ import {
 } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const INSTRUCTIONS_FOR_USE_VERSION = "2026-12-28";
-export const INSTRUCTIONS_FOR_USE_EFFECTIVE_DATE = "December 28, 2026";
+export const INSTRUCTIONS_FOR_USE_VERSION = "2026-12-29";
+export const INSTRUCTIONS_FOR_USE_EFFECTIVE_DATE = "December 29, 2026";
 
 export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
   slug: "instructions-for-use",
@@ -190,8 +190,13 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
             "example, passing off AI-written work as one's own where the task " +
             "forbids it) sets the AI Quotient to zero and invalidates the " +
             "submission as soon as the scorer finds it. No person confirms it " +
-            "first. Read the evidence before you act on an invalidated " +
-            "submission; the candidate can ask for a person to review it.",
+            "first, unless your organization asks for that. The setting is under " +
+            "Settings, for owners and admins: \u201cA person confirms every red " +
+            "flag\u201d. It is off by default and starts on for an organization that " +
+            "joins the Enterprise plan. While it is on, no score is shown for a " +
+            "flagged result while it waits for a reviewer. Either way, " +
+            "read the evidence before you act on an invalidated submission; the " +
+            "candidate can ask for a person to review it.",
         },
         {
           kind: "sub",
