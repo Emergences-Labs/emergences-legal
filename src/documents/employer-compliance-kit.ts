@@ -1,8 +1,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const EMPLOYER_KIT_VERSION = "2026-11-29";
-export const EMPLOYER_KIT_EFFECTIVE_DATE = "November 29, 2026";
+export const EMPLOYER_KIT_VERSION = "2026-12-29";
+export const EMPLOYER_KIT_EFFECTIVE_DATE = "December 29, 2026";
 
 export const EMPLOYER_KIT_DOC: LegalDocument = {
   slug: "employer-compliance-kit",
@@ -152,25 +152,33 @@ export const EMPLOYER_KIT_DOC: LegalDocument = {
           text:
             "The Illinois Human Rights Act makes it a civil-rights violation to " +
             "use AI in a hiring decision without notice. The rules on the form " +
-            "of the notice were proposed and then withdrawn in 2026. Last " +
-            "checked 2026-11-29.",
+            "of the notice are not final: a first proposal was withdrawn, and " +
+            "the state published a new one on 18 December 2026, open for " +
+            "comments until about 1 February 2027. Last checked 2026-12-29.",
         },
         {
           kind: "callout",
-          label: "Add to the core notice",
+          label: "Add to the core notice, and put in the job posting",
           text:
             "[Company] uses artificial intelligence, the NeoWork assessment " +
-            "made by Emergences AI, Inc., to help evaluate candidates for " +
-            "[role]. It is used to inform the decision on [which stage]. It " +
-            "uses the data listed above. Questions: [contact]. You may ask for " +
-            "a reasonable accommodation.",
+            "made and supplied by Emergences AI, Inc., to help evaluate " +
+            "candidates for [role]. Its purpose is to show how a candidate does " +
+            "a realistic task from the job, and it informs the decision on " +
+            "[which stage]. It uses the work you hand in and a recording of the " +
+            "session: your screen, the keys you press, what you copy, the apps " +
+            "you use and how you use AI tools, with a transcript of the call if " +
+            "the task has one. Questions: [contact]. To ask for a reasonable " +
+            "accommodation, write to [contact].",
         },
         {
           kind: "p",
           text:
-            "Put it in the job posting as well, in the languages your " +
-            "candidates use, and keep a copy of each notice and when it was " +
-            "given.",
+            "The template covers what the new proposal would ask a notice to " +
+            "say. The proposal would also have you give the notice in the " +
+            "languages your workforce commonly speaks, give it to current " +
+            "employees every year if you use the tool on them, and keep the " +
+            "notices and your records of using AI for three years. Doing this " +
+            "now saves a change later.",
         },
       ],
     },
@@ -182,9 +190,10 @@ export const EMPLOYER_KIT_DOC: LegalDocument = {
           kind: "p",
           text:
             "SB 26-189 applies to decisions made from 1 January 2027 about " +
-            "Colorado residents. Last checked 2026-11-29; the Attorney " +
-            "General's rules on the adverse-outcome notice are newly adopted, " +
-            "so check their final text.",
+            "Colorado residents. The Attorney General's final rules, due to take " +
+            "effect on 14 January 2027, say what the notice after a decision " +
+            "must contain and how a review by a person works. Last checked " +
+            "2026-12-29.",
         },
         {
           kind: "callout",
@@ -197,16 +206,26 @@ export const EMPLOYER_KIT_DOC: LegalDocument = {
           kind: "callout",
           label: "Within 30 days of a decision against the candidate",
           text:
-            "You applied for [role]. [Company] decided [decision]. A NeoWork " +
-            "assessment of your work was one input: [what part it played]. You " +
-            "can ask for the tool's name, version and maker and the kinds and " +
-            "sources of data it used, ask us to correct data about you, and " +
-            "ask for a meaningful review of the decision by a person. Write to " +
-            "[contact].",
+            "You applied for [role]. [Company] decided [decision]. We used the " +
+            "NeoWork assessment to [the specific purpose, such as scoring your " +
+            "work sample for this role]. Its part in the decision was [what the " +
+            "result was used for, and what the people who decided did]. You can " +
+            "ask for the tool's name, version and maker and the kinds and " +
+            "sources of data it used. You can ask for the personal data about " +
+            "you that was used, ask us to correct it if it is wrong, and ask " +
+            "for a person to review and reconsider the decision. To do any of " +
+            "these, go to [link], at any time, or write to [contact].",
         },
         {
-          kind: "p",
-          text: "Keep your records of both notices for three years.",
+          kind: "list",
+          items: [
+            "Be specific and accurate about the part the assessment played. If your process turned the applicant away automatically, the notice must say so. If the result was missing or incomplete and that is why, say that too.",
+            "Send the notice after a decision in writing, through every channel you normally use with the candidate, with a working link for requests. Answer a request for more about the tool within 15 days.",
+            "Write both notices in plain language, in every language you ordinarily use with candidates, and in a form people with disabilities can use.",
+            "When someone asks for a review, confirm within 10 days and, where a review is commercially reasonable, finish it within 45. If you find it is not, explain why. The reviewer must be a person with the authority to change the decision, and automated decision tools may not help with the review, with narrow exceptions, so have that person look at the work itself. Give the reasons that apply to this candidate.",
+            "Answer a request to correct data within 45 days.",
+            "Keep your records of the notices and of each review, including who reviewed it and why they decided as they did, for three years.",
+          ],
         },
       ],
     },
@@ -270,7 +289,17 @@ export const EMPLOYER_KIT_DOC: LegalDocument = {
             "a significant decision based solely on automated processing only " +
             "with safeguards. Keep a person in every decision, and tell " +
             "candidates how to make representations and contest a decision. " +
-            "Last checked 2026-11-29.",
+            "Last checked 2026-12-29.",
+        },
+        {
+          kind: "p",
+          text:
+            "The regulator's final guidance, published on 9 December 2026, says " +
+            "what counts as a person in the decision: someone trained to " +
+            "understand the result and its limits, who looks at the relevant " +
+            "information before the decision takes effect and has the authority " +
+            "to change it. Routine sign-off and spot checks do not count. Keep a " +
+            "record of what that person looked at and decided.",
         },
       ],
     },
@@ -301,16 +330,30 @@ export const EMPLOYER_KIT_DOC: LegalDocument = {
     },
     {
       n: 10,
-      title: "Connecticut",
+      title: "Connecticut and New Jersey",
       blocks: [
         {
-          kind: "p",
+          kind: "sub",
+          heading: "Connecticut",
           text:
             "For technology deployed from 1 October 2027, tell candidates that " +
             "it is used, its purpose, the decision it informs, its trade name, " +
             "and the categories and sources of the data it uses, and give a " +
             "written notice before the decision. Section 1 has the facts. Last " +
             "checked 2026-11-29.",
+        },
+        {
+          kind: "sub",
+          heading: "New Jersey",
+          text:
+            "Rules in force since 15 December 2025 say that a selection tool, " +
+            "an AI one included, can be unlawful when it puts a protected group " +
+            "at a disadvantage without a sufficient business reason, even if " +
+            "nobody meant it to, and that an employer " +
+            "using a vendor's tool must take reasonable steps to check it. They " +
+            "set no notice of their own. No independent bias audit of the " +
+            "assessment has been completed (section 3), so compare your own " +
+            "selection rates across groups. Last checked 2026-12-29.",
         },
       ],
     },
