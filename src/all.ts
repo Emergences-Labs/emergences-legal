@@ -39,6 +39,7 @@ import { REFUNDS_DOC } from "./documents/refunds.js";
 import { RESPONSIBLE_AI_DOC } from "./documents/responsible-ai.js";
 import { SECURITY_DOC } from "./documents/security.js";
 import { SUBPROCESSORS_DOC } from "./documents/subprocessors.js";
+import { SWITCHING_DOC } from "./documents/switching.js";
 import { TERMS_DOC } from "./documents/terms.js";
 import { VULN_DISCLOSURE_DOC } from "./documents/vulnerability-disclosure.js";
 import { WEBSITE_PRIVACY_DOC } from "./documents/website-privacy.js";
@@ -55,6 +56,7 @@ export const ALL_LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   DPA_DOC,
   SUBPROCESSORS_DOC,
   DATA_RETENTION_DOC,
+  SWITCHING_DOC,
   DO_NOT_SELL_DOC,
   PEOPLE_WE_FIND_DOC,
   CANDIDATE_PRIVACY_DOC,

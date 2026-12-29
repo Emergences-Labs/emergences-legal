@@ -76,13 +76,33 @@
 // and minutes, and no email address, device or IP address. The second
 // publication on 2026-12-28, so the version date did not move; the git history
 // tells the two apart.
+//
+// OTHER PEOPLE'S INFORMATION (2026-12-30; DRAFT, no lawyer has read it). Section
+// 2 now says what to do when a recording shows someone else's or another
+// company's information, and that a person who is not the candidate can report
+// it. What stands behind it, read on 2026-12-29: the desktop app hides whole
+// apps by name, not a page in a browser; the AI screening removes passages from
+// what the Employer sees; and Arena can delete a whole recording, one
+// candidate's data or one organization's. Nothing in the code removes a single
+// passage from the stored original, so the notice promises a decision and the
+// deletion of a recording, never of a passage. A person does this by hand
+// (neowork-hiring docs/runbooks/dsar-erasure.md). A hackathon recording is left
+// out of the promise, because the operator decided on 2026-12-26 that only the
+// participant's own request deletes one. Counsel: whether a stranger's request
+// can be refused on that ground, and which notice the law
+// asks for when a stranger's data is caught (GDPR Art. 14(5)).
+//
+// CALL PROVIDER NAMED (2026-12-30). Section 1 names Nuance, so that a candidate
+// can see who records the call without opening another page. This reverses the
+// 2026-11-12 choice above to name it only on the Sub-processors page. If the
+// provider changes, change both. The call screen still does not name it.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-29";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 29, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-12-30";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 30, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -212,8 +232,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             `Some assessments include one live call. You are told before you ` +
             `start if yours does. You join the call in your browser and speak ` +
             `with an AI system that plays someone from the job, not with a ` +
-            `person. The call is run by our call provider (see ` +
-            `Sub-processors). Your microphone is needed for the call; your ` +
+            `person. The call is run by our call provider, Nuance ` +
+            `(nuancelabs.ai). Your microphone is needed for the call; your ` +
             `camera stays off unless you turn it on; and both are used only ` +
             `for the call. If you ` +
             `choose to share your screen on the call, still images of it are ` +
@@ -269,6 +289,31 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "something personal comes up, and do not type a real password while " +
             "you are recording: anything on your screen, and anything you type, " +
             "may be recorded.",
+        },
+        {
+          kind: "sub",
+          heading: "Other people's information",
+          text:
+            "Before you start, also close anything that belongs to your current " +
+            "employer, a client or another company, and anything that shows " +
+            "someone else's personal details. Do not open them during the " +
+            "assessment. A page like this in your browser is recorded like any " +
+            "other page.",
+        },
+        {
+          kind: "sub",
+          heading: "If a recording shows something it should not",
+          text:
+            `Write to ${LEGAL_CONTACTS.privacy}. Anyone can do this, not only the ` +
+            `person who took the assessment: for example, someone whose message ` +
+            `was on the screen, or a company whose document was. Tell us what was ` +
+            `shown and, if you know them, the name of the candidate, the ` +
+            `assessment and the time. Do not send us the document itself. We ` +
+            `check the recording, tell the Employer where it needs to act, and ` +
+            `answer you within 30 days. If the information should not have been ` +
+            `recorded, the recording is deleted, unless the law requires it to ` +
+            `be kept. A hackathon recording has no deletion date: we check it in ` +
+            `the same way and tell you what we can do.`,
         },
       ],
     },
