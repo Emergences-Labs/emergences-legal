@@ -13,8 +13,18 @@
 // organization-export-actions.ts (owner only). If one of those changes, this
 // page changes with it. On 2026-12-29 the real packaging code was run on made-up
 // records: the ZIP files opened, and the formats, the file list and the 180 MB
-// limit were as described. Nobody has yet run an export for a real organization,
-// or seen a whole deletion with its certificate.
+// limit were as described. Nobody has yet run an export for a real organization.
+//
+// DELETION, checked on 2026-12-29. A drill on a made-up organization finished and
+// gave a certificate, and rows were left behind. Production showed the same for
+// organizations already deleted: background agent tasks and the session cache
+// (both hold text), notification rows (a member's email address), and queues.
+// Section 6 says so. The fix is Emergences-Labs/neowork-hiring
+// clear_deleted_organization_rows (commit cac00f4ac5f0). REMOVE "What the
+// deletion does not reach yet", and the two sentences on it in data-retention.ts,
+// only once that fix is live AND a new deletion's certificate shows nothing left.
+// The same day 20 newer tables were missing from the export's list; sections 2
+// and 3 say so until the release that adds them is live.
 //
 // FOR COUNSEL:
 //   1. Whether prepaid yearly plans and credits that are not refunded count as
@@ -26,7 +36,8 @@
 //   4. The Digital Omnibus would change parts of this chapter. It was still a
 //      proposal on 2026-12-22.
 // FOR THE OPERATOR: section 3 promises that support hands over what the export
-// cannot carry within 30 days. A person does that by hand.
+// cannot carry within 30 days, and section 6 that we delete leftover records
+// within 30 days of a request. A person does both by hand.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
@@ -74,7 +85,7 @@ export const SWITCHING_DOC: LegalDocument = {
           items: [
             "Export. An owner starts an export in Settings. You do not need to give notice first, and you can export as often as you like. The files can be downloaded for 7 days; after that, start a new export.",
             `Ask for the rest. Section 3 lists what the export cannot carry. Write to ${LEGAL_CONTACTS.support} and we will send it to you.`,
-            "Check what you have. The export includes a list of every file in it, so you can confirm that nothing is missing before you delete anything.",
+            "Check what you have. The export includes a list of every file in it, so you can check that you received all of them before you delete anything.",
             "Delete, when you are ready. An owner can delete the organization in Settings. Download everything first: an export cannot be started once deletion has been requested.",
           ],
         },
@@ -108,7 +119,7 @@ export const SWITCHING_DOC: LegalDocument = {
             ],
             [
               "A list of everything in the export",
-              "JSON. It names every file with its size and SHA-256 checksum, and every set of records that was left out, with the reason",
+              "JSON. It names every file with its size and SHA-256 checksum, and the sets of records that were left out, with the reason. A few sets we added recently are not named yet",
             ],
           ],
         },
@@ -129,6 +140,7 @@ export const SWITCHING_DOC: LegalDocument = {
           items: [
             "The work candidates submitted, their screen recordings, and the detailed record of how the work was scored.",
             "Any single stored file larger than 180 MB. The list in your export names it.",
+            "A few kinds of records we added to the product recently. We are adding them to the export.",
           ],
         },
         {
@@ -199,18 +211,31 @@ export const SWITCHING_DOC: LegalDocument = {
           kind: "p",
           text:
             "When an owner deletes the organization, we delete its data and send " +
-            "that person a certificate that lists what was deleted and what was " +
-            "kept. We keep a small set of records:",
+            "that person a certificate that says what was deleted, what was kept, " +
+            "and whether any other records were still there when we checked. We " +
+            "keep a small set of records on purpose:",
         },
         {
           kind: "list",
           items: [
-            "Billing amounts, without names.",
+            "Billing and usage records: amounts, dates and reference numbers, without names.",
             "A security log of what was done in the organization, for twelve months.",
             "The record of the deletion, and proof that candidates' recordings were erased.",
             "Our own record of what our staff did. It holds none of your content.",
-            "What belongs to a hackathon: its entries, results and recordings.",
+            "What belongs to a hackathon: its entries, results, recordings and activity records.",
           ],
+        },
+        {
+          kind: "sub",
+          heading: "What the deletion does not reach yet",
+          text:
+            "Some other records still stay behind when the deletion finishes: " +
+            "records of background jobs and notifications, which can include a " +
+            "member's email address, and background copies of research and files " +
+            "the NeoWork agent made for you. We are changing the product so that " +
+            "these are deleted too. Until then, write to " +
+            `${LEGAL_CONTACTS.support} and we will delete them within 30 days. ` +
+            "This also applies to an organization you deleted earlier.",
         },
         {
           kind: "p",

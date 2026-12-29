@@ -18,8 +18,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DATA_RETENTION_VERSION = "2026-12-26";
-export const DATA_RETENTION_EFFECTIVE_DATE = "December 26, 2026";
+export const DATA_RETENTION_VERSION = "2026-12-30";
+export const DATA_RETENTION_EFFECTIVE_DATE = "December 30, 2026";
 
 export const DATA_RETENTION_DOC: LegalDocument = {
   slug: "data-retention",
@@ -106,7 +106,7 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             [
               "AI workforce-agent conversations and work",
               "Life of the organization",
-              "Deleted when the organization is deleted or on request. The agent's internal working state for a conversation is deleted automatically after 30 days of inactivity.",
+              "Deleted when the organization is deleted or on request. Some background copies are not deleted with the organization yet; section 4 says how to have them deleted. The agent's internal working state for a conversation is deleted automatically after 30 days of inactivity.",
             ],
             [
               "Billing, invoice & tax records",
@@ -204,7 +204,9 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "An organization's owner can delete the organization's data in the " +
             "product, which cascades to associated records and cancels billing, " +
             "and can ask us to delete the assessment recordings and session data " +
-            "held for their organization. Candidates can " +
+            "held for their organization. A few background records are not deleted " +
+            "with the organization yet. The Switching & Data Export page lists " +
+            "them, and we delete them within 30 days when the owner asks. Candidates can " +
             "request deletion via the employer or us. On a verified request we " +
             "delete or de-identify the personal data within 30 days, except " +
             "where we must retain limited data for legal, tax, security, or " +
