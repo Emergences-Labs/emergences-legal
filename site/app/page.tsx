@@ -59,7 +59,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     a: (
       <p>
         No. We do not use customer data, or candidates&rsquo; assessment data, to train or fine-tune AI models. The one exception is
-        work submitted in a hackathon: each participant licenses their own to us under the{" "}
+        a hackathon: people who join one on or after February 1, 2027 license their own work to us under the{" "}
         <Doc slug="arena-terms">Arena Assessment Terms</Doc>, and can opt out.
       </p>
     ),
