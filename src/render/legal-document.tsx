@@ -27,8 +27,9 @@ import type { LegalBlock, LegalDocument } from "../model.js";
 // exported separately; `LegalDocumentView` is the two together.
 // =============================================================
 
-/** A line of prose stops near 75 letters, however wide the column is. */
-const MEASURE = "max-w-[580px]";
+/** A line of prose stops near 75 letters, however wide the column is. A host
+ *  that sets larger type says its own width in `--doc-measure`. */
+const MEASURE = "max-w-[var(--doc-measure,580px)]";
 const PROSE = `${MEASURE} text-body text-[var(--text-secondary)] [text-wrap:pretty]`;
 const LINK =
   "rounded-[var(--radius-xs)] text-[var(--brand)] underline underline-offset-[3px] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)]";

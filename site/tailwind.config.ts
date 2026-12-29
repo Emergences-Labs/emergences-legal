@@ -1,13 +1,15 @@
 import type { Config } from "tailwindcss";
 
-// The product's type roles (neowork-hiring DESIGN.md, "Typography"): a size, a
-// line height and a weight under the name of the job they do. The renderer in
-// ../src/render writes the same names, and the product defines them itself, so
-// one document is set in the same type in both places. No other size exists.
-const role = (size: string, line: string, weight: string): [string, { lineHeight: string; fontWeight: string }] => [
+// A size, a line height and a weight under the name of the job they do. The
+// first group is the renderer's: ../src/render writes those names, the product
+// gives them its own values, and here they are the sizes of a page made for
+// reading. The second group is this site's shell. Sizes grow with the window
+// between the two ends measured on anthropic.com/legal (globals.css).
+const role = (size: string, line: string, weight: string, letterSpacing?: string): [string, { lineHeight: string; fontWeight: string; letterSpacing?: string }] => [
   size,
-  { lineHeight: line, fontWeight: weight },
+  { lineHeight: line, fontWeight: weight, ...(letterSpacing ? { letterSpacing } : {}) },
 ];
+const READING = "clamp(16px, 15.75px + 0.065vw, 17px)";
 
 // The content globs MUST include the package's renderer. It is written in
 // Tailwind utilities, so a build that does not scan it emits a stylesheet with
@@ -22,20 +24,34 @@ const config: Config = {
   ],
   theme: {
     fontSize: {
+      // The renderer's.
       display: role("34px", "42px", "400"),
-      "page-title": role("20px", "27px", "600"),
-      subheading: role("18px", "24px", "400"),
-      "section-title": role("16px", "22px", "600"),
-      body: role("14px", "23px", "400"),
-      "item-title": role("14px", "19px", "500"),
-      support: role("13px", "20px", "400"),
-      control: role("13px", "20px", "400"),
-      meta: role("12px", "19px", "400"),
+      "page-title": role("clamp(19px, 17px + 0.3vw, 23px)", "1.25", "700", "-0.005em"),
+      "section-title": role(READING, "1.4", "700"),
+      body: role(READING, "1.53", "400"),
+      "item-title": role(READING, "1.4", "700"),
+      support: role("14px", "21px", "400"),
+      meta: role("13px", "20px", "400"),
+
+      // The shell's.
+      hero: role("clamp(64px, 48px + 4.1vw, 110px)", "1.12", "300", "-0.02em"),
+      lead: role("clamp(20px, 17.56px + 0.624vw, 27px)", "1.35", "400", "-0.005em"),
+      title: role("clamp(32px, 24.6px + 1.896vw, 61px)", "1.12", "700", "-0.015em"),
+      heading: role("clamp(25px, 22.2px + 0.719vw, 36px)", "1.16", "700", "-0.01em"),
+      intro: role("clamp(18px, 16.5px + 0.38vw, 23px)", "1.4", "400"),
+      name: role("clamp(15px, 14.49px + 0.131vw, 17px)", "1.3", "700"),
+      control: role("13px", "20px", "400", "0.01em"),
+      tag: role("12px", "18px", "400", "0.01em"),
+      // 16px, so a phone does not zoom into the field.
       "phone-field": role("16px", "22px", "400"),
     },
-    // The seven steps of the product's spacing, by the pixels they are.
     extend: {
-      fontFamily: { serif: ["var(--font-body)"] },
+      screens: { wide: "1200px" },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"],
+        mono: ["var(--font-mono)"],
+      },
     },
   },
   plugins: [],

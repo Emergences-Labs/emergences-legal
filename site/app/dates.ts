@@ -36,6 +36,12 @@ for (const doc of ALL_LEGAL_DOCUMENTS) {
   effectiveDay(doc);
 }
 
+/** The short form a card and a table use: "Feb 1, 2027". */
+export function shortDate(day: string): string {
+  const [year, month, date] = day.split("-").map(Number);
+  return `${MONTHS[month - 1].slice(0, 3)} ${date}, ${year}`;
+}
+
 /** Today as an ISO day. Called at render, so a regenerated page counts from its own day. */
 export function today(): string {
   return new Date().toISOString().slice(0, 10);

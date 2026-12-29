@@ -1,37 +1,59 @@
 import type { ReactElement, ReactNode } from "react";
+import { MARK, PAGE } from "./ui";
 
-/**
- * The top of a page: its name with room around it, then one sentence on what is
- * here. Nothing else stands beside it (2026-12-29).
- */
-export function PageHead({ title, lead }: { title: string; lead: ReactNode }): ReactElement {
+/** The top of a listing page: its mark, its name very large at left, one sentence at right on the name's last line. */
+export function Hero({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }): ReactElement {
   return (
-    <header className="pb-12 md:pt-12">
-      <h1 className="m-0 text-display tracking-[-0.01em]">{title}</h1>
-      <p className="mb-0 mt-3 max-w-[580px] text-body text-[var(--text-secondary)] [text-wrap:pretty]">{lead}</p>
+    <header className={`${PAGE} pt-12 wide:pt-20`}>
+      <p className={MARK} aria-hidden>§ 01</p>
+      <div className="mt-3 grid gap-4 md:mt-6 md:grid-cols-2 md:items-end">
+        <h1 className="m-0 max-w-[4.3em] font-serif text-hero wide:leading-none">{title}</h1>
+        <div className="md:pb-3">
+          <p className="m-0 max-w-[668px] text-lead text-[var(--ink-quiet)] [text-wrap:pretty]">{lead}</p>
+          {children}
+        </div>
+      </div>
     </header>
   );
 }
 
-/** One part of a page: its name, one sentence when it needs one, then the part. Space parts it from the next, never a line or a box. */
-export function Part({
+/** The rounded ground the documents lie on, a step wider than the text at the widest window. */
+export function Panel({ children, id }: { children: ReactNode; id?: string }): ReactElement {
+  return (
+    <div id={id} className="mx-auto mt-12 max-w-[1856px] scroll-mt-[calc(var(--bar)+8px)] px-4 md:px-12">
+      <div className="rounded-[40px] bg-[var(--surface-panel)] px-6 pb-12 pt-6 md:px-8">{children}</div>
+    </div>
+  );
+}
+
+/** A centred part of the home: its mark, its name, one sentence, then the part. */
+export function Section({
   id,
+  mark,
   title,
   lead,
-  children,
+  serif = false,
   className = "",
+  children,
 }: {
   id: string;
+  mark: string;
   title: string;
-  lead?: ReactNode;
-  children?: ReactNode;
+  lead: ReactNode;
+  serif?: boolean;
   className?: string;
+  children: ReactNode;
 }): ReactElement {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-8 ${className}`}>
-      <h2 id={`${id}-title`} className="m-0 text-page-title [text-wrap:balance]">{title}</h2>
-      {lead ? <p className="mb-0 mt-2 max-w-[480px] text-body text-[var(--text-secondary)] [text-wrap:pretty]">{lead}</p> : null}
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-[var(--bar)] py-20 wide:py-28 ${className}`}>
+      <div className={PAGE}>
+        <div className="mx-auto max-w-[840px] md:text-center">
+          <p className={MARK} aria-hidden>§ {mark}</p>
+          <h2 id={`${id}-title`} className="mb-0 mt-3 text-heading [text-wrap:balance]">{title}</h2>
+          <p className={`mx-auto mb-0 mt-4 max-w-[560px] text-intro text-[var(--ink-quiet)] [text-wrap:balance] ${serif ? "font-serif" : ""}`}>{lead}</p>
+        </div>
+        {children}
+      </div>
     </section>
   );
 }

@@ -76,7 +76,7 @@ function Swatch({ kind }: { kind: Kind }): ReactElement {
 
 export function RetentionFigure(): ReactElement {
   return (
-    <figure className="mx-0 mb-0 mt-8 flex max-w-[580px] flex-col gap-6 [print-color-adjust:exact] print:break-inside-avoid">
+    <figure className="mx-0 mb-0 mt-8 flex max-w-[var(--doc-measure)] flex-col gap-6 [print-color-adjust:exact] print:break-inside-avoid">
       <figcaption className="flex flex-col gap-1">
         <span className="text-section-title">How long each kind of data is kept</span>
         <span className="text-support text-[var(--text-secondary)]">The longest period in the schedule below. Each step on the line is ten times longer than the last.</span>

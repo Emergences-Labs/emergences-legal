@@ -24,16 +24,6 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   trust: "Security and company",
 };
 
-/** One sentence under each heading: what is in the group. A document carries its name alone. */
-export const CATEGORY_LEADS: Record<Category, string> = {
-  employers:
-    "What you agree to, what you pay, and what you owe the people you assess.",
-  candidates:
-    "What is recorded while you work, how it is judged, and what you can ask for.",
-  privacy: "For everyone who visits or uses our products.",
-  trust: "For security reviews, procurement and regulators.",
-};
-
 /** Each group's documents, in the order a reader needs them. */
 const GROUPS: Record<Category, readonly string[]> = {
   employers: [
@@ -106,3 +96,53 @@ export function documentsIn(category: Category): LegalDocument[] {
 
 /** What each scope is called on this site. A document the package files under the company covers every product, and "Company-wide" says so. */
 export const PRODUCT_LABELS: Record<LegalScope, string> = { ...LEGAL_SCOPE_LABELS, emergences: "Company-wide" };
+
+/** Who a document is for, as its tag and the home's filter say it. */
+export type Audience = "employers" | "candidates" | "everyone";
+export const AUDIENCE_LABELS: Record<Audience, string> = { employers: "Employers", candidates: "Candidates", everyone: "Everyone" };
+export function audienceOf(slug: string): Audience {
+  const category = categoryOf(slug);
+  return category === "employers" || category === "candidates" ? category : "everyone";
+}
+
+/** What kind of text a document is. */
+export type Kind = "Terms" | "Policy" | "Notice" | "Reference";
+const KINDS: Record<Kind, readonly string[]> = {
+  Terms: ["terms", "fee-terms", "fee-schedule", "dpa", "arena-terms", "website-terms"],
+  Policy: ["privacy", "acceptable-use", "refunds", "cookies", "data-retention", "security", "vulnerability-disclosure", "accessibility", "government-requests", "responsible-ai", "switching"],
+  Notice: ["candidate-privacy", "candidate-rights", "people-we-find", "website-privacy", "do-not-sell", "modern-slavery", "imprint"],
+  Reference: ["subprocessors", "instructions-for-use", "employer-compliance-kit", "model-card", "bias-audit"],
+};
+const KIND_BY_SLUG = new Map((Object.keys(KINDS) as Kind[]).flatMap((kind) => KINDS[kind].map((slug) => [slug, kind] as const)));
+
+export function kindOf(slug: string): Kind {
+  const kind = KIND_BY_SLUG.get(slug);
+  if (!kind) throw new Error(`"${slug}" has no kind`);
+  return kind;
+}
+
+/** The home's order: what most readers come for, then the rest group by group. */
+const FIRST = [
+  "terms",
+  "privacy",
+  "dpa",
+  "candidate-privacy",
+  "security",
+  "subprocessors",
+  "candidate-rights",
+  "acceptable-use",
+  "data-retention",
+  "fee-schedule",
+  "model-card",
+  "switching",
+] as const;
+export const FIRST_SHOWN = FIRST.length;
+export const LIBRARY: LegalDocument[] = [
+  ...FIRST,
+  ...CATEGORY_ORDER.flatMap((category) => GROUPS[category]).filter((slug) => !(FIRST as readonly string[]).includes(slug)),
+].map((slug) => {
+  const doc = DOCUMENT_BY_SLUG.get(slug);
+  if (!doc) throw new Error(`"${slug}" is listed first and is not a document`);
+  kindOf(slug);
+  return doc;
+});

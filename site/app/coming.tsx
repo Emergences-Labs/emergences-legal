@@ -29,9 +29,9 @@ export function ComingChanges({ on, className = "" }: { on: string; className?: 
   return (
     <div id="coming" className={`scroll-mt-8 space-y-2 ${className}`}>
       {changes.map((change) => (
-        <p key={change.effective} className="m-0 max-w-[720px] text-body [text-wrap:pretty]">
+        <p key={change.effective} className="m-0 max-w-[668px] text-body text-[var(--ink-quiet)] [text-wrap:pretty]">
           The <Names documents={change.documents} /> {change.documents.length === 1 ? "changes" : "change"} on{" "}
-          {change.documents[0].effectiveDate}.
+          <span className="whitespace-nowrap">{change.documents[0].effectiveDate}</span>.
         </p>
       ))}
     </div>

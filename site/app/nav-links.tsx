@@ -3,29 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactElement } from "react";
-import { NAV } from "./nav";
-import { FOCUS, PRESS } from "./ui";
+import { PAGES, type NavLink } from "./nav";
+import { PILL } from "./ui";
 
-/** The site's pages, the one being read in the first ink. A document belongs to Documents; a page only the foot leads to, to none. */
-export function NavLinks({ className = "" }: { className?: string }): ReactElement {
-  const path = usePathname();
-  const onDocuments = path !== "/updates" && path !== "/product-updates";
+/** One of the site's own pages in the bar; the one being read keeps the full ink. */
+function Page({ link }: { link: NavLink }): ReactElement {
+  const here = usePathname() === link.href;
   return (
-    <>
-      {NAV.map((item) => {
-        const here = item.href === "/" ? onDocuments : item.href === path;
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={path === item.href ? "page" : undefined}
-              className={`${PRESS} rounded-[var(--radius-xs)] text-body no-underline transition-colors hover:text-[var(--text-primary)] ${here ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"} ${FOCUS} ${className}`}
-            >
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
-    </>
+    <Link href={link.href} aria-current={here ? "page" : undefined} className={`${PILL} ${here ? "border-[var(--line-strong)] text-[var(--ink)]" : ""}`}>
+      {link.label}
+    </Link>
   );
+}
+
+export function CenterLink(): ReactElement {
+  return <Page link={PAGES[0]} />;
+}
+export function RestLinks(): ReactElement {
+  return <>{PAGES.slice(1).map((link) => <Page key={link.href} link={link} />)}</>;
 }

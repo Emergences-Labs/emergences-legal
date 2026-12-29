@@ -73,7 +73,12 @@ effective date, and a clause numbering that skipped 1.
 
 ## Deploying the site
 
-`site/` is the Next app behind `legal.emergences.ai`.
+`site/` is the Next app behind `legal.emergences.ai`. Its layout follows
+Anthropic's legal center (Kolento, 2026-12-29): the measured type steps, grounds,
+cards and foot live in `site/tailwind.config.ts`, `site/app/globals.css` and
+`site/app/ui.ts`, drawn in open fonts (`site/app/fonts/OFL.txt`). The name, the
+pictures and every word are ours. After each build `site/scripts/check-text.mjs`
+fails when a passage of a document is missing from its page.
 
 **Vercel's Root Directory must be set to `site`.** With it left at the repo root,
 Vercel installs THIS package as the project, which runs its `prepare` script —

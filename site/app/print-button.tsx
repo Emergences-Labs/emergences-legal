@@ -1,19 +1,20 @@
 "use client";
 
-import type { ReactElement } from "react";
-import { LINK, PRESS } from "./ui";
+import { Download } from "lucide-react";
+import { useEffect, type ReactElement } from "react";
 
-/** The host supplies this; the package renderer takes it as a slot so it needs
- *  no client boundary of its own. Drawn as a link in the line under the title:
- *  one page, one way to read it, so nothing there is a button. */
-export function PrintButton(): ReactElement {
+/** Opens the browser's own print sheet, where "Save as PDF" is. A card's PDF link ends in `#pdf` and opens it on arrival. */
+export function PrintButton({ className, arrives = false, children }: { className: string; arrives?: boolean; children: string }): ReactElement {
+  useEffect(() => {
+    if (!arrives || window.location.hash !== "#pdf") return;
+    // Once: going back to this page, or loading it again, is not asking again.
+    window.history.replaceState(null, "", window.location.pathname);
+    document.fonts.ready.then(() => window.print());
+  }, [arrives]);
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className={`cursor-pointer border-0 bg-transparent p-0 text-body ${PRESS} ${LINK}`}
-    >
-      Save as PDF
+    <button type="button" onClick={() => window.print()} className={className}>
+      {children}
+      <Download size={15} strokeWidth={1.5} aria-hidden />
     </button>
   );
 }

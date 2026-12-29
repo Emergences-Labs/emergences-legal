@@ -1,14 +1,17 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { ALL_LEGAL_DOCUMENTS, LEGAL_CONTACTS } from "@emergences/legal";
+import { audienceOf, kindOf } from "../catalog";
 import { ComingChanges } from "../coming";
-import { effectiveDay, today } from "../dates";
-import { PageHead } from "../parts";
-import { LINK, NAME } from "../ui";
+import { effectiveDay, isPending, shortDate, today } from "../dates";
+import { Hero, Panel } from "../parts";
+import { AudienceTag, KindTag } from "../tags";
+import { FOCUS, LINK, MARK } from "../ui";
 
 export const metadata: Metadata = {
-  title: "Version archive",
+  title: "Version history",
   description: "What changes next, and the effective date of the current version of every document we publish.",
 };
 
@@ -25,41 +28,48 @@ const ROWS = [...ALL_LEGAL_DOCUMENTS].sort(
 );
 
 /**
- * The version archive (2026-12-29): what takes effect next, then each document
- * and its day, newest first. Two columns and nothing else, as in Google's and
- * Atlassian's archives. The documents hold no change notes, so none are written
- * here.
+ * The version history, in the home's own parts: what takes effect next, then
+ * every document and its day, newest first. The documents hold no change notes,
+ * so none are written here.
  */
 export default function UpdatesPage(): ReactElement {
+  const on = today();
   return (
-    <>
-      <PageHead
-        title="Version archive"
-        lead={
-          <>
-            When we make a material change, we publish the new version, give notice before it takes effect, and record it
-            here. You can{" "}
+    <div className="pb-24 wide:pb-32">
+      <Hero
+        title="Version history"
+        lead="When we make a material change, we publish the new version, give notice before it takes effect, and record it here."
+      >
+        <ComingChanges on={on} className="mt-4" />
+      </Hero>
+      <Panel>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          <p className={MARK} aria-hidden>§ 02</p>
+          <p className="m-0 text-control text-[var(--ink-quiet)]">
+            You can{" "}
             <a href={`mailto:${LEGAL_CONTACTS.legal}?subject=${encodeURIComponent("Earlier version of a document")}`} className={LINK}>
               ask us for an earlier version
             </a>{" "}
             at any time.
-          </>
-        }
-      />
-      <ComingChanges on={today()} className="pb-12" />
-      <table className="w-full max-w-[720px] border-collapse text-left text-body">
-        <thead className="sr-only">
-          <tr><th scope="col">Document</th><th scope="col">Effective</th></tr>
-        </thead>
-        <tbody>
+          </p>
+        </div>
+        <ul className="m-0 mt-8 list-none rounded-[8px] bg-[var(--surface-white)] p-0">
           {ROWS.map((doc) => (
-            <tr key={doc.slug} className="border-b border-[var(--border-subtle)] last:border-0">
-              <th scope="row" className="py-1 pl-0 pr-6 font-normal"><Link href={`/${doc.slug}`} className={NAME}>{doc.title}</Link></th>
-              <td className="py-1 pr-0 text-right tabular-nums text-[var(--text-secondary)]">{doc.effectiveDate}</td>
-            </tr>
+            <li key={doc.slug} className="border-b border-[var(--line-soft)] last:border-0">
+              <Link href={`/${doc.slug}`} className={`group grid min-h-14 items-center gap-x-6 gap-y-2 rounded-[8px] px-6 py-3 text-[var(--ink)] no-underline md:grid-cols-[minmax(0,1fr)_104px_112px_168px_16px] ${FOCUS}`}>
+                <span className="text-name underline-offset-[3px] group-hover:underline">{doc.title}</span>
+                <span className="hidden md:block"><KindTag kind={kindOf(doc.slug)} /></span>
+                <span className="hidden md:block"><AudienceTag audience={audienceOf(doc.slug)} /></span>
+                <span className="text-control text-[var(--ink-quiet)]">
+                  {isPending(doc, on) ? "From " : ""}
+                  {shortDate(effectiveDay(doc))}
+                </span>
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="hidden text-[var(--ink-quiet)] md:block" />
+              </Link>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </>
+        </ul>
+      </Panel>
+    </div>
   );
 }
