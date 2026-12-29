@@ -36,14 +36,15 @@ for (const doc of ALL_LEGAL_DOCUMENTS) {
   effectiveDay(doc);
 }
 
+/** The short form a card and a table use: "Feb 1, 2027". */
+export function shortDate(day: string): string {
+  const [year, month, date] = day.split("-").map(Number);
+  return `${MONTHS[month - 1].slice(0, 3)} ${date}, ${year}`;
+}
+
 /** Today as an ISO day. Called at render, so a regenerated page counts from its own day. */
 export function today(): string {
   return new Date().toISOString().slice(0, 10);
-}
-
-/** An ISO day the short way: "Dec 29, 2026". Days are dates, not instants, so UTC. */
-export function shortDay(day: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 }
 
 /** True while a document is published but not yet in effect. */
@@ -51,45 +52,22 @@ export function isPending(doc: LegalDocument, on: string): boolean {
   return effectiveDay(doc) > on;
 }
 
-function daysBetween(from: string, to: string): number {
-  return (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
-}
-
 export interface UpcomingChange {
   effective: string;
-  published: string;
   documents: LegalDocument[];
-  noticeDays: number;
-  daysPassed: number;
 }
 
-/** The next day documents take effect after `on`, every document changing that day, and how much notice has run. */
-export function upcomingChange(on: string, documents: readonly LegalDocument[] = ALL_LEGAL_DOCUMENTS): UpcomingChange | null {
-  const waiting = documents.filter((doc) => isPending(doc, on));
-  if (waiting.length === 0) return null;
-  const effective = waiting.map(effectiveDay).sort()[0];
-  const changing = waiting.filter((doc) => effectiveDay(doc) === effective);
-  const published = changing.map(publishedDay).sort()[0];
-  const noticeDays = Math.max(0, daysBetween(published, effective));
-  return {
-    effective,
-    published,
-    documents: changing,
-    noticeDays,
-    daysPassed: Math.min(noticeDays, Math.max(0, daysBetween(published, on))),
-  };
-}
-
-/** Every document whose current version was published on each day, newest day first. */
-export function publicationDays(): { day: string; documents: LegalDocument[] }[] {
+/**
+ * Every day after `on` when documents take effect, soonest first, with the
+ * documents that change on it. A document that takes effect the day it is
+ * published gives no notice, so it is not a coming change: it is on its page,
+ * with its date, the moment it is out.
+ */
+export function upcomingChanges(on: string, documents: readonly LegalDocument[] = ALL_LEGAL_DOCUMENTS): UpcomingChange[] {
   const byDay = new Map<string, LegalDocument[]>();
-  for (const doc of ALL_LEGAL_DOCUMENTS) byDay.set(publishedDay(doc), [...(byDay.get(publishedDay(doc)) ?? []), doc]);
-  return [...byDay.entries()]
-    .sort(([a], [b]) => b.localeCompare(a))
-    .map(([day, docs]) => ({ day, documents: [...docs].sort((a, b) => a.title.localeCompare(b.title)) }));
-}
-
-/** The document's own sentence saying when this version binds and which applies until then, if it has one. */
-export function effectiveSentence(doc: LegalDocument): string | null {
-  return doc.notice?.text.match(/This version was published on [^.]*\./)?.[0] ?? null;
+  for (const doc of documents) {
+    const day = effectiveDay(doc);
+    if (day > on && day > publishedDay(doc)) byDay.set(day, [...(byDay.get(day) ?? []), doc]);
+  }
+  return [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([effective, changing]) => ({ effective, documents: changing }));
 }

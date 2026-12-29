@@ -1,36 +1,68 @@
 /* The token contract the renderer depends on, shipped by the package.
    Importing it is not optional: every colour in LegalDocumentView is a
    fallback-less var(), and an undefined custom property inherits rather than
-   errors — so a missing import produces a plausible page that is wrong. */
+   errors, so a missing import produces a plausible page that is wrong. */
 @import "@emergences/legal/tokens.css";
 
-/* The face is loaded by next/font in layout.tsx, not by a CSS @import.
-   Until 2026-12-04 a Google Fonts @import sat on the line after the one above;
-   the build inlines the token file first, so that @import followed rules and
-   every browser ignored it, and the site was drawn in Times while the product
-   drew the same documents in Libre Baskerville. */
-
+/* THE SITE'S OWN LOOK (Kolento, 2026-12-29: "直接按照 Anthropic 来"). Layout,
+   sizes, spacing and tones were measured on anthropic.com/legal at 390, 820,
+   1100, 1440 and 1920 pixels. The name, the picture, the words and the
+   typefaces are ours. The product keeps its own look: it defines the same
+   names in its own stylesheet. */
 :root {
-  /* Surfaces the SHELL needs, beyond the renderer's own contract. NeoWork's
-     values, measured on hiring.neo-work.ai/trust (2026-12-04): the page sits on
-     --surface-page, cards carry no shadow, a strong border is 0.4. */
-  --surface-page: #faf7f2;
-  --surface-muted: #f2eee6;
-  --border-strong: rgba(74, 58, 42, 0.4);
-  --control-border: rgba(74, 58, 42, 0.58);
-  --brand-strong: #574436;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-3xl: 18px;
-  --radius-full: 9999px;
-  --shadow-card: none;
+  /* Grounds, from the page up. */
+  --surface-page: #faf9f5;
+  --surface-panel: #f0eee6;
+  --surface-raised: #f5f4ed;
+  --surface-white: #ffffff;
+  --surface-dark: #141413;
+  --surface-dark-raised: #1f1e1d;
 
-  /* One text face everywhere, as in the product: its `--font-mono` is a legacy
-     alias that renders the brand serif (NeoWork 2026-09-10), so the renderer's
-     labels read the same here as they do on the product's own legal pages. */
-  --font-body: var(--font-libre-baskerville), Georgia, "Times New Roman", "Noto Serif", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", serif;
-  --font-mono: var(--font-body);
+  /* Ink. */
+  --ink: #141413;
+  --ink-control: #3d3d3a;
+  --ink-quiet: #5e5d59;
+  --ink-on-dark: #faf9f5;
+  --ink-on-dark-quiet: #b0aea5;
+
+  /* Lines. */
+  --line-soft: #e8e6dc;
+  --line: #dedcd1;
+  --line-strong: #c2c0b6;
+  --line-on-dark: #3d3d3a;
+
+  /* The two readers a document can be for. */
+  --employer-bg: #dfdbfd;
+  --employer-ink: #4a3aa7;
+  --candidate-bg: #cde2fb;
+  --candidate-ink: #184f95;
+
+  /* The renderer's names, given this site's values. */
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-quiet);
+  --text-muted: var(--ink-quiet);
+  --surface-card: var(--surface-page);
+  --surface-inset: var(--surface-panel);
+  --surface-hover: var(--surface-raised);
+  --border-subtle: var(--line);
+  --brand: var(--ink);
+  --brand-strong: #574436;
+  --focus-ring: #2f74cf;
+  --radius-xs: 4px;
+  --radius-xl: 12px;
+
+  --font-sans: var(--font-sans-face), system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-mono: var(--font-mono-face), ui-monospace, Menlo, Consolas, monospace;
+
+  --gutter: 32px;
+  --bar: 84px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 48px; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 80px; }
 }
 
 * {
@@ -40,22 +72,9 @@
 body {
   margin: 0;
   background: var(--surface-page);
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-}
-
-.font-serif {
-  font-family: var(--font-body);
-}
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-@media print {
-  .print\:hidden {
-    display: none !important;
-  }
 }
 
 /* Tailwind must come AFTER the token import so the tokens are defined when the
@@ -64,12 +83,100 @@ body {
 @tailwind components;
 @tailwind utilities;
 
-/* A document page with its rail showing (≥1280px on screen): the rail carries
-   the contents, so the sheet's own contents list (the package renderer's
-   `nav[aria-label="Contents"]`) steps aside. On a phone and on paper the sheet
-   keeps it. */
-@media screen and (min-width: 1280px) {
-  .doc-has-rail .legal-sheet nav[aria-label="Contents"] {
+/* THE DOCUMENT'S TEXT. The renderer writes role names; here they are set in the
+   reading serif, full ink, on a 625px line. A clause's name is in the sans. */
+.doc-text {
+  --doc-measure: 720px;
+  --text-secondary: var(--ink);
+  font-family: var(--font-serif);
+}
+.doc-text :is(h2, dt, figcaption, table, footer) {
+  font-family: var(--font-sans);
+}
+.doc-text h2 > span {
+  margin-right: 0.35em;
+  color: inherit;
+  font-weight: inherit;
+}
+.doc-text p > span:first-child {
+  color: inherit;
+}
+/* Equal-width figures leave a gap before a comma or a full stop in these faces. */
+.doc-text .tabular-nums {
+  font-variant-numeric: normal;
+}
+.doc-text section[id^="clause-"] {
+  scroll-margin-top: calc(var(--bar) - 16px);
+}
+.doc-text section[id^="clause-"] > :is(p, ul) {
+  margin-top: 20px;
+}
+.doc-text section[id^="clause-"] > h2 + :is(p, ul) {
+  margin-top: 24px;
+}
+.doc-text a {
+  text-decoration-thickness: 1px;
+}
+.doc-text footer {
+  --text-secondary: var(--ink-quiet);
+}
+@media (max-width: 1199px) {
+  .doc-text section[id^="clause-"] {
+    scroll-margin-top: calc(var(--bar) + 40px);
+  }
+}
+
+/* On screen the page carries the contents itself (the rail, or the bar on a
+   narrow window), so the renderer's own list steps aside. Paper keeps it. */
+@media screen {
+  .doc-text nav[aria-label="Contents"] {
     display: none;
   }
+}
+
+/* The bar covers the top of the window, so an address inside a page stops below it. */
+html {
+  scroll-padding-top: 0;
+}
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The side sheet and the full menu: a native dialog, so focus stays inside and
+   Escape closes it. */
+dialog {
+  color: inherit;
+}
+dialog.sheet {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(604px, 100vw);
+  max-width: none;
+}
+dialog.sheet::backdrop {
+  background: rgb(20 20 19 / 0.28);
+}
+dialog.menu {
+  margin: 0;
+  height: 100dvh;
+  max-height: none;
+  width: 100vw;
+  max-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] {
+    animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes sheet-in {
+    from { transform: translateX(32px); opacity: 0; }
+  }
+}
+
+@media print {
+  :root { --surface-page: #ffffff; }
+  .doc-text { --doc-measure: none; }
 }

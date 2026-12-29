@@ -43,8 +43,11 @@ exactly which legal text the product moved to.
 | `@emergences/legal/render` | `LegalDocumentView` and friends. | So the text a customer accepts in-product looks identical to the text published on the site. Two renderers would make one document look like two. |
 
 `/render` expects the host application to define the design tokens it uses
-(`--text-primary`, `--surface-card`, `--border-subtle`, the serif/mono families)
-and the print stylesheet. It is not self-contained CSS, by design — it inherits
+(`--text-primary`, `--surface-card`, `--border-subtle`, the serif/mono families),
+the type roles it writes (`text-display`, `text-page-title`, `text-section-title`,
+`text-body`, `text-item-title`, `text-support`, `text-meta`) and the print
+stylesheet. Both are the product's names (neowork-hiring `DESIGN.md`); a host
+that does not define a role draws that text at the inherited size. It is not self-contained CSS, by design — it inherits
 the surface it is dropped into.
 
 ## Layout
@@ -57,7 +60,7 @@ src/
   documents/      one module per document
   index.ts        re-exports everything above
 render/           LegalDocumentView, PrintButton, footer
-site/             (planned) the Next app serving legal.emergences.ai
+site/             the Next app serving legal.emergences.ai
 ```
 
 ## Invariants the tests enforce
@@ -70,7 +73,12 @@ effective date, and a clause numbering that skipped 1.
 
 ## Deploying the site
 
-`site/` is the Next app behind `legal.emergences.ai`.
+`site/` is the Next app behind `legal.emergences.ai`. Its layout follows
+Anthropic's legal center (Kolento, 2026-12-29): the measured type steps, grounds,
+cards and foot live in `site/tailwind.config.ts`, `site/app/globals.css` and
+`site/app/ui.ts`, drawn in open fonts (`site/app/fonts/OFL.txt`). The name, the
+pictures and every word are ours. After each build `site/scripts/check-text.mjs`
+fails when a passage of a document is missing from its page.
 
 **Vercel's Root Directory must be set to `site`.** With it left at the repo root,
 Vercel installs THIS package as the project, which runs its `prepare` script —
