@@ -101,8 +101,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-31";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 31, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2027-01-01";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "January 1, 2027";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -215,7 +215,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "wrote yourself, score your work, rate your skills on a scale of " +
             "levels, and flag a submission that breaks a rule of the task, which " +
             "invalidates it. That flag takes effect without a person confirming " +
-            "it first; you can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
+            "it first, unless the Employer's settings require one. Either way, you " +
+            "can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
             "and decides which parts the hiring team sees, and the hiring team " +
             "can ask an AI questions about your session. When the hiring team " +
             "asks how you completed the work, the AI can also tell them whether " +
