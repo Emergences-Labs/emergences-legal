@@ -419,6 +419,16 @@ export const TERMS_DOC: LegalDocument = {
             "If the Customer gives us feedback or suggestions, we may use them " +
             "without restriction or obligation.",
         },
+        {
+          kind: "sub",
+          heading: "Copyright complaints",
+          text:
+            "Anyone who believes that material on the Platform uses their work " +
+            `without permission can write to ${LEGAL_CONTACTS.legal}. Tell us where ` +
+            "it is, how to reach you, and that you own the work or act for its " +
+            "owner. We remove what should not be there and close the accounts of " +
+            "people who keep doing it.",
+        },
       ],
     },
     {
