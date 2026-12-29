@@ -1,13 +1,14 @@
-import { DOMAINS } from "@emergences/legal";
-import { CATEGORY_LABELS, CATEGORY_ORDER, documentsIn, type Category } from "./catalog";
+import { DOMAINS, LEGAL_CONTACTS, legalDocumentBySlug } from "@emergences/legal";
 import { TRUST_CENTER_URL } from "./origin";
 
 export interface NavLink {
   href: string;
   label: string;
-  /** Leaves this site. */
-  away?: boolean;
 }
+
+/** The company's name as its website, emergences.ai, sets it. The legal entity stands beside the ©. */
+export const COMPANY = "Emergences Labs";
+export const COMPANY_URL = `https://${DOMAINS.entity}/`;
 
 /** The site's own pages. */
 export const PAGES: NavLink[] = [
@@ -16,16 +17,38 @@ export const PAGES: NavLink[] = [
   { href: "/product-updates", label: "Product updates" },
 ];
 
-export const TRUST: NavLink = { href: TRUST_CENTER_URL, label: "Trust Center", away: true };
+export const TRUST: NavLink = { href: TRUST_CENTER_URL, label: "Trust Center" };
 
-export const PRODUCTS: NavLink[] = [
-  { href: `https://${DOMAINS.marketing}/`, label: "NeoWork", away: true },
-  { href: "https://neo-human.ai/", label: "NeoHuman", away: true },
+function documentLink(slug: string): NavLink {
+  const doc = legalDocumentBySlug(slug);
+  if (!doc) throw new Error(`The foot names "${slug}", which is not a published document.`);
+  return { href: `/${slug}`, label: doc.title };
+}
+
+/** The foot's columns: the documents most often asked for, how we protect data, and the company. */
+export const FOOT: { id: string; title: string; links: NavLink[] }[] = [
+  {
+    id: "documents",
+    title: "Documents",
+    links: [
+      ...["terms", "privacy", "dpa", "candidate-privacy", "candidate-rights"].map(documentLink),
+      { href: "/#documents", label: "All documents" },
+    ],
+  },
+  {
+    id: "trust",
+    title: "Trust",
+    links: [TRUST, ...["security", "subprocessors", "vulnerability-disclosure"].map(documentLink), ...PAGES.slice(1)],
+  },
+  {
+    id: "company",
+    title: "Company",
+    links: [
+      { href: `https://${DOMAINS.marketing}/`, label: "NeoWork" },
+      { href: "https://neo-human.ai/", label: "NeoHuman" },
+      { href: COMPANY_URL, label: COMPANY },
+      documentLink("imprint"),
+      { href: `mailto:${LEGAL_CONTACTS.legal}`, label: LEGAL_CONTACTS.legal },
+    ],
+  },
 ];
-
-/** Every document under its reader, for the menu and the foot. */
-export const GROUPED: { id: Category; label: string; links: NavLink[] }[] = CATEGORY_ORDER.map((id) => ({
-  id,
-  label: CATEGORY_LABELS[id],
-  links: documentsIn(id).map((doc) => ({ href: `/${doc.slug}`, label: doc.title })),
-}));

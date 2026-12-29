@@ -1,58 +1,40 @@
 import type { ReactElement, ReactNode } from "react";
-import { MARK, PAGE } from "./ui";
+import { PAGE, SPLIT } from "./ui";
 
-/** The top of a listing page: its mark, its name very large at left, one sentence at right on the name's last line. */
-export function Hero({ title, lead, children }: { title: string; lead: ReactNode; children?: ReactNode }): ReactElement {
+/** A picture from the company's own set of photographed objects, cut out of the product's sheets (neowork-hiring public/art/physical). */
+export interface Art {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/** The top of a listing page: a band to the window's edges with its name, one sentence and its object, as the Trust Center opens. */
+export function Band({ title, lead, art, children }: { title: string; lead: ReactNode; art: Art; children?: ReactNode }): ReactElement {
   return (
-    <header className={`${PAGE} pt-12 wide:pt-20`}>
-      <p className={MARK} aria-hidden>§ 01</p>
-      <div className="mt-3 grid gap-4 md:mt-6 md:grid-cols-2 md:items-end">
-        <h1 className="m-0 max-w-[4.3em] font-serif text-hero wide:leading-none">{title}</h1>
-        <div className="md:pb-3">
-          <p className="m-0 max-w-[668px] text-lead text-[var(--ink-quiet)] [text-wrap:pretty]">{lead}</p>
+    <header className="bg-[var(--band)]">
+      <div className={`${PAGE} flex items-center justify-between gap-10 py-12 md:min-h-[320px]`}>
+        <div className="max-w-[620px]">
+          <h1 className="m-0 text-hero [text-wrap:balance]">{title}</h1>
+          <p className="mb-0 mt-5 text-lead [text-wrap:pretty]">{lead}</p>
           {children}
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={art.src} alt="" width={art.width} height={art.height} className="mr-8 hidden h-auto max-h-[224px] w-auto max-w-[260px] shrink-0 md:block" />
       </div>
     </header>
   );
 }
 
-/** The rounded ground the documents lie on, a step wider than the text at the widest window. */
-export function Panel({ children, id }: { children: ReactNode; id?: string }): ReactElement {
+/** A part of the home: its name and one sentence at left, the part at right. */
+export function Section({ id, title, lead, children }: { id: string; title: string; lead: ReactNode; children: ReactNode }): ReactElement {
   return (
-    <div id={id} className="mx-auto mt-12 max-w-[1856px] scroll-mt-[calc(var(--bar)+8px)] px-4 md:px-12">
-      <div className="rounded-[40px] bg-[var(--surface-panel)] px-6 pb-12 pt-6 md:px-8">{children}</div>
-    </div>
-  );
-}
-
-/** A centred part of the home: its mark, its name, one sentence, then the part. */
-export function Section({
-  id,
-  mark,
-  title,
-  lead,
-  serif = false,
-  className = "",
-  children,
-}: {
-  id: string;
-  mark: string;
-  title: string;
-  lead: ReactNode;
-  serif?: boolean;
-  className?: string;
-  children: ReactNode;
-}): ReactElement {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-[var(--bar)] py-20 wide:py-28 ${className}`}>
-      <div className={PAGE}>
-        <div className="mx-auto max-w-[840px] md:text-center">
-          <p className={MARK} aria-hidden>§ {mark}</p>
-          <h2 id={`${id}-title`} className="mb-0 mt-3 text-heading [text-wrap:balance]">{title}</h2>
-          <p className={`mx-auto mb-0 mt-4 max-w-[560px] text-intro text-[var(--ink-quiet)] [text-wrap:balance] ${serif ? "font-serif" : ""}`}>{lead}</p>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${PAGE} scroll-mt-8 pt-20 wide:pt-28`}>
+      <div className={SPLIT}>
+        <div>
+          <h2 id={`${id}-title`} className="m-0 text-heading [text-wrap:balance]">{title}</h2>
+          <p className="mb-0 mt-3 max-w-[420px] text-support text-[var(--ink-quiet)] [text-wrap:pretty]">{lead}</p>
         </div>
-        {children}
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );

@@ -1,14 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { ALL_LEGAL_DOCUMENTS, LEGAL_CONTACTS } from "@emergences/legal";
-import { audienceOf, kindOf } from "../catalog";
 import { ComingChanges } from "../coming";
-import { effectiveDay, isPending, shortDate, today } from "../dates";
-import { Hero, Panel } from "../parts";
-import { AudienceTag, KindTag } from "../tags";
-import { FOCUS, LINK, MARK } from "../ui";
+import { effectiveDay, isPending, today } from "../dates";
+import { Band } from "../parts";
+import { CARD, LINK, PAGE } from "../ui";
 
 export const metadata: Metadata = {
   title: "Version history",
@@ -28,48 +25,39 @@ const ROWS = [...ALL_LEGAL_DOCUMENTS].sort(
 );
 
 /**
- * The version history, in the home's own parts: what takes effect next, then
- * every document and its day, newest first. The documents hold no change notes,
- * so none are written here.
+ * The version history: what takes effect next, then every document and its
+ * day, newest first. The documents hold no change notes, so none are written.
  */
 export default function UpdatesPage(): ReactElement {
   const on = today();
   return (
-    <div className="pb-24 wide:pb-32">
-      <Hero
+    <>
+      <Band
         title="Version history"
         lead="When we make a material change, we publish the new version, give notice before it takes effect, and record it here."
+        art={{ src: "/scroll.webp", width: 309, height: 246 }}
       >
-        <ComingChanges on={on} className="mt-4" />
-      </Hero>
-      <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-          <p className={MARK} aria-hidden>§ 02</p>
-          <p className="m-0 text-control text-[var(--ink-quiet)]">
-            You can{" "}
-            <a href={`mailto:${LEGAL_CONTACTS.legal}?subject=${encodeURIComponent("Earlier version of a document")}`} className={LINK}>
-              ask us for an earlier version
-            </a>{" "}
-            at any time.
-          </p>
-        </div>
-        <ul className="m-0 mt-8 list-none rounded-[8px] bg-[var(--surface-white)] p-0">
+        <ComingChanges on={on} className="mt-3" />
+      </Band>
+      <div className={`${PAGE} pt-10`}>
+        <ul className={`m-0 list-none px-5 sm:px-6 ${CARD}`}>
           {ROWS.map((doc) => (
-            <li key={doc.slug} className="border-b border-[var(--line-soft)] last:border-0">
-              <Link href={`/${doc.slug}`} className={`group grid min-h-14 items-center gap-x-6 gap-y-2 rounded-[8px] px-6 py-3 text-[var(--ink)] no-underline md:grid-cols-[minmax(0,1fr)_104px_112px_168px_16px] ${FOCUS}`}>
-                <span className="text-name underline-offset-[3px] group-hover:underline">{doc.title}</span>
-                <span className="hidden md:block"><KindTag kind={kindOf(doc.slug)} /></span>
-                <span className="hidden md:block"><AudienceTag audience={audienceOf(doc.slug)} /></span>
-                <span className="text-control text-[var(--ink-quiet)]">
-                  {isPending(doc, on) ? "From " : ""}
-                  {shortDate(effectiveDay(doc))}
-                </span>
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden className="hidden text-[var(--ink-quiet)] md:block" />
-              </Link>
+            <li key={doc.slug} className="flex flex-col gap-x-8 gap-y-1 border-t border-[var(--line)] py-4 first:border-0 sm:flex-row sm:items-baseline sm:justify-between">
+              <Link href={`/${doc.slug}`} className={`relative text-support after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] ${LINK}`}>{doc.title}</Link>
+              <span className="shrink-0 text-meta text-[var(--ink-quiet)]">
+                {isPending(doc, on) ? "Takes effect" : "In effect since"} {doc.effectiveDate}
+              </span>
             </li>
           ))}
         </ul>
-      </Panel>
-    </div>
+        <p className="mb-0 mt-6 text-support text-[var(--ink-quiet)]">
+          You can{" "}
+          <a href={`mailto:${LEGAL_CONTACTS.legal}?subject=${encodeURIComponent("Earlier version of a document")}`} className={LINK}>
+            ask us for an earlier version
+          </a>{" "}
+          at any time.
+        </p>
+      </div>
+    </>
   );
 }
