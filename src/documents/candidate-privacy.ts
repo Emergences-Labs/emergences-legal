@@ -86,7 +86,10 @@
 // candidate's data or one organization's. Nothing in the code removes a single
 // passage from the stored original, so the notice promises a decision and the
 // deletion of a recording, never of a passage. A person does this by hand
-// (neowork-hiring docs/runbooks/dsar-erasure.md). Counsel: which notice the law
+// (neowork-hiring docs/runbooks/dsar-erasure.md). A hackathon recording is left
+// out of the promise, because the operator decided on 2026-12-26 that only the
+// participant's own request deletes one. Counsel: whether a stranger's request
+// can be refused on that ground, and which notice the law
 // asks for when a stranger's data is caught (GDPR Art. 14(5)).
 //
 // CALL PROVIDER NAMED (2026-12-30). Section 1 names Nuance, so that a candidate
@@ -309,7 +312,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             `check the recording, tell the Employer where it needs to act, and ` +
             `answer you within 30 days. If the information should not have been ` +
             `recorded, the recording is deleted, unless the law requires it to ` +
-            `be kept.`,
+            `be kept. A hackathon recording has no deletion date: we check it in ` +
+            `the same way and tell you what we can do.`,
         },
       ],
     },
