@@ -154,7 +154,7 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "Three-valued logic: each criterion is confirmed-true, confirmed-false, or undeterminable — the last is distinct from a failure.",
             "Not enough evidence is not a failure for a rubric item; in the Competency average an unobserved skill is left out, and the number of skills observed is shown (see Outputs).",
             "Corroboration: a level needs evidence from the session, and on conflicts about the result the submitted work wins.",
-            "One exception to corroboration: a rubric item the scoring standard marks as a red flag (for example, passing off AI-written work as one's own where the task forbids it) sets the AI Quotient to zero and invalidates the submission. No person confirms it first unless the employer has turned that on. The candidate can ask for a person to review it.",
+            "One exception to corroboration: a rubric item the scoring standard marks as a red flag (for example, passing off AI-written work as one's own where the task forbids it) sets the AI Quotient to zero and invalidates the submission. No person confirms it first, unless the employer's settings require it. The candidate can ask for a person to review it.",
           ],
         },
       ],
@@ -172,7 +172,7 @@ export const MODEL_CARD_DOC: LegalDocument = {
             "conflicting signals are surfaced for a person rather than resolved " +
             "silently. Two steps are automatic and named so employers can account " +
             "for them: a red-flag verdict invalidates a submission, unless the " +
-            "employer has asked for a person to confirm it first, and the call " +
+            "employer's settings require a person to confirm it first, and the call " +
             "provider ends a live call if the camera shows only people who appear " +
             "to be under 18. Employers' duties are in the Instructions for Use.",
         },

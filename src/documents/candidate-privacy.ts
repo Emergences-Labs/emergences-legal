@@ -215,7 +215,7 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "wrote yourself, score your work, rate your skills on a scale of " +
             "levels, and flag a submission that breaks a rule of the task, which " +
             "invalidates it. That flag takes effect without a person confirming " +
-            "it first, unless the hiring team has asked for that; either way, you " +
+            "it first, unless the Employer's settings require one. Either way, you " +
             "can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
             "and decides which parts the hiring team sees, and the hiring team " +
             "can ask an AI questions about your session. When the hiring team " +

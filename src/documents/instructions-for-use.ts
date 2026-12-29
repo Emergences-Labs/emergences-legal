@@ -190,10 +190,11 @@ export const INSTRUCTIONS_FOR_USE_DOC: LegalDocument = {
             "example, passing off AI-written work as one's own where the task " +
             "forbids it) sets the AI Quotient to zero and invalidates the " +
             "submission as soon as the scorer finds it. No person confirms it " +
-            "first, unless your organization asks for that. The setting is under " +
-            "Settings, for owners and admins: \u201cA person confirms every red " +
-            "flag\u201d. It is off by default and starts on for an organization that " +
-            "joins the Enterprise plan. While it is on, no score is shown for a " +
+            "first, unless your organization's settings require it. The setting is " +
+            "under Settings, for owners and admins: \u201cA person confirms every red " +
+            "flag\u201d. It starts on when an organization joins the Enterprise plan, " +
+            "unless the organization had already saved its own choices there, and " +
+            "is off otherwise until an owner or admin turns it on. While it is on, no score is shown for a " +
             "flagged result while it waits for a reviewer. Either way, " +
             "read the evidence before you act on an invalidated submission; the " +
             "candidate can ask for a person to review it.",
