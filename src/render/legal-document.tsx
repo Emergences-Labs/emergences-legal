@@ -160,40 +160,23 @@ function Aside({ label, text, className = "" }: { label: string; text: string; c
   );
 }
 
-/** One fact in the head: its name in the third ink, the fact in the first. */
-export function LegalFact({ label, children }: { label: string; children: ReactNode }): ReactElement {
-  return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-meta text-[var(--text-muted)]">{label}</dt>
-      <dd className="m-0 text-support tabular-nums text-[var(--text-primary)]">{children}</dd>
-    </div>
-  );
-}
-
 /**
- * What the document is, when it binds and whom.
+ * The head: the document's name, and the one fact a reader needs before the
+ * text, the day it binds (2026-12-29). Google, Linear and Apple all stop there.
+ * Everything else about the document closes it (`LegalDocumentBody`).
  */
 export function LegalDocumentHeader({
   doc,
   overSlot,
-  leadSlot,
   effectiveSlot,
-  appliesTo = LEGAL_SCOPE_LABELS[doc.scope],
-  factsSlot,
   printSlot,
 }: {
   doc: LegalDocument;
-  /** What stands over the title: where the document belongs. The company's
-   *  name when the host says nothing. */
+  /** What stands over the title: the way back. The company's name when the
+   *  host says nothing. */
   overSlot?: ReactNode;
-  /** A line under the title. */
-  leadSlot?: ReactNode;
-  /** Beside the effective date, such as "Not yet in effect". */
+  /** After the effective date, such as "Not yet in effect". */
   effectiveSlot?: ReactNode;
-  /** Whom it covers, in the host's own words for a scope. */
-  appliesTo?: string;
-  /** More facts at the end of the row (`LegalFact`). */
-  factsSlot?: ReactNode;
   /** The host app's print control. A slot rather than a component, so this
    *  package needs no "use client" boundary and no framework of its own. */
   printSlot?: ReactNode;
@@ -201,31 +184,36 @@ export function LegalDocumentHeader({
   return (
     <header>
       {overSlot ?? <p className="m-0 text-support text-[var(--text-secondary)]">{LEGAL_ENTITY}</p>}
-      <div className="mt-3 flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
-        <div className="min-w-0 flex-[1_1_300px]">
-          <h1 className="m-0 text-display tracking-[-0.01em] text-[var(--text-primary)] [text-wrap:balance]">
-            {doc.title}
-          </h1>
-          {leadSlot}
-        </div>
-        {printSlot ? <div className="flex min-h-[42px] shrink-0 items-center print:hidden">{printSlot}</div> : null}
-      </div>
-      <dl className="mb-0 mt-8 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-12">
-        <LegalFact label="Effective">
-          {doc.effectiveDate}
+      <h1 className="mb-0 mt-6 text-display tracking-[-0.01em] text-[var(--text-primary)] [text-wrap:balance]">
+        {doc.title}
+      </h1>
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-body text-[var(--text-secondary)]">
+        <p className="m-0">
+          Effective {doc.effectiveDate}
           {effectiveSlot}
-        </LegalFact>
-        <LegalFact label="Applies to">{appliesTo}</LegalFact>
-        {doc.omitGoverningLaw ? null : (
-          <LegalFact label="Governing law">{GOVERNING_LAW}</LegalFact>
-        )}
-        <LegalFact label="Version">{doc.version}</LegalFact>
-        {doc.ledgerExtra?.map((item) => (
-          <LegalFact key={item.label} label={item.label}>{item.value}</LegalFact>
-        ))}
-        {factsSlot}
-      </dl>
+        </p>
+        {printSlot ? <div className="print:hidden">{printSlot}</div> : null}
+      </div>
     </header>
+  );
+}
+
+/** What a reader looks up about the document once, after reading it. */
+function Facts({ doc, appliesTo }: { doc: LegalDocument; appliesTo: string }): ReactElement {
+  const facts = [
+    { label: "Applies to", value: appliesTo },
+    ...(doc.omitGoverningLaw ? [] : [{ label: "Governing law", value: GOVERNING_LAW }]),
+    ...(doc.ledgerExtra ?? []),
+  ];
+  return (
+    <dl className="m-0 grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_minmax(0,1fr)]">
+      {facts.map((fact) => (
+        <div key={fact.label} className="flex flex-wrap gap-x-6 sm:contents">
+          <dt>{fact.label}</dt>
+          <dd className="m-0 tabular-nums text-[var(--text-primary)]">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -236,10 +224,13 @@ export function LegalDocumentHeader({
  */
 export function LegalDocumentBody({
   doc,
+  appliesTo = LEGAL_SCOPE_LABELS[doc.scope],
   afterSummarySlot,
   afterDocumentSlot,
 }: {
   doc: LegalDocument;
+  /** Whom it covers, in the host's own words for a scope. */
+  appliesTo?: string;
   /** Between the summary and the text: a picture of what the text says. */
   afterSummarySlot?: ReactNode;
   /** After the last clause, before the closing line. The Fee Terms acceptance
@@ -327,9 +318,11 @@ export function LegalDocumentBody({
 
       {afterDocumentSlot}
 
-      {/* The closing line: which text this was, so a printed page says it too. */}
-      <footer className="mt-12 border-t border-[var(--border-subtle)] pt-6 text-meta text-[var(--text-muted)]">
-        <p className={`m-0 ${MEASURE}`}>
+      {/* The close: which text this was, whom it covers and whom to ask, so a
+          printed page says it too. */}
+      <footer className="mt-12 border-t border-[var(--border-subtle)] pt-8 text-support text-[var(--text-secondary)]">
+        <Facts doc={doc} appliesTo={appliesTo} />
+        <p className={`mb-0 mt-6 ${MEASURE}`}>
           {doc.colophon ??
             "When we make material changes to this document we will update the version and notify affected users before the changes take effect."}{" "}
           Questions:{" "}

@@ -28,8 +28,8 @@ const missing = [];
 let count = 0;
 for (const doc of ALL_LEGAL_DOCUMENTS) {
   const text = visible(await readFile(new URL(`../.next/server/app/${doc.slug}.html`, import.meta.url), "utf8"));
-  const { title, description, version, effectiveDate, preamble, notice, summary, sections, ledgerExtra, colophon } = doc;
-  for (const sentence of sentences({ title, description, version, effectiveDate, preamble, notice, summary, sections, ledgerExtra, colophon })) {
+  const { title, version, effectiveDate, preamble, notice, summary, sections, ledgerExtra, colophon } = doc;
+  for (const sentence of sentences({ title, version, effectiveDate, preamble, notice, summary, sections, ledgerExtra, colophon })) {
     count += 1;
     if (!text.includes(sentence)) missing.push(`/${doc.slug}: ${sentence.slice(0, 100)}`);
   }

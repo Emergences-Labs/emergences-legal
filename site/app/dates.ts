@@ -41,11 +41,6 @@ export function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-/** An ISO day the short way: "Dec 29, 2026". Days are dates, not instants, so UTC. */
-export function shortDay(day: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
-}
-
 /** True while a document is published but not yet in effect. */
 export function isPending(doc: LegalDocument, on: string): boolean {
   return effectiveDay(doc) > on;
@@ -69,9 +64,4 @@ export function upcomingChanges(on: string, documents: readonly LegalDocument[] 
     if (day > on && day > publishedDay(doc)) byDay.set(day, [...(byDay.get(day) ?? []), doc]);
   }
   return [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([effective, changing]) => ({ effective, documents: changing }));
-}
-
-/** The document's own sentence saying when this version binds and which applies until then, if it has one. */
-export function effectiveSentence(doc: LegalDocument): string | null {
-  return doc.notice?.text.match(/This version was published on [^.]*\./)?.[0] ?? null;
 }
