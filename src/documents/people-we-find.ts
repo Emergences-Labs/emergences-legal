@@ -1,8 +1,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const PEOPLE_WE_FIND_VERSION = "2026-12-28";
-export const PEOPLE_WE_FIND_EFFECTIVE_DATE = "December 28, 2026";
+export const PEOPLE_WE_FIND_VERSION = "2026-12-31";
+export const PEOPLE_WE_FIND_EFFECTIVE_DATE = "December 31, 2026";
 
 export const PEOPLE_WE_FIND_DOC: LegalDocument = {
   slug: "people-we-find",
@@ -157,7 +157,10 @@ export const PEOPLE_WE_FIND_DOC: LegalDocument = {
           text:
             "Companies pay us to use NeoWork, and searching is part of it. We do " +
             "not sell your details as a list, and we do not give them to data " +
-            "brokers or advertisers.",
+            "brokers or advertisers. Some laws, California's among them, use the " +
+            "word sale more broadly, and could count this search as one. You do " +
+            "not need to work out which law applies to you: ask us to leave you out " +
+            "of the shared directory and we do, wherever you live.",
         },
       ],
     },

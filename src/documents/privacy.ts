@@ -17,8 +17,8 @@
 import { DOMAINS, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const PRIVACY_VERSION = "2026-12-28";
-export const PRIVACY_EFFECTIVE_DATE = "December 28, 2026";
+export const PRIVACY_VERSION = "2026-12-31";
+export const PRIVACY_EFFECTIVE_DATE = "December 31, 2026";
 
 export const PRIVACY_DOC: LegalDocument = {
   slug: "privacy",
@@ -233,7 +233,7 @@ export const PRIVACY_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "We do not sell personal data, and we never use Candidate assessment " +
+            "We do not sell personal data for money, and we never use Candidate assessment " +
             "content to train or fine-tune AI models. The one exception is work " +
             "submitted in a hackathon joined on or after February 1, 2027: with " +
             "what identifies the person removed, we may use it for synthetic " +
@@ -402,8 +402,10 @@ export const PRIVACY_DOC: LegalDocument = {
           text:
             "California residents have rights under the CCPA/CPRA to know, delete, " +
             "correct, and to opt out of “sale” or “sharing” of personal " +
-            "information. We do not sell personal information and do not share it " +
-            "for cross-context behavioral advertising. You can still exercise your " +
+            "information. We do not sell personal information for money and do not " +
+            "share it for cross-context behavioral advertising. The law's meaning " +
+            "of a sale is wider and could cover the directory that customers' " +
+            "searches can read; you can opt out of it. You can exercise your " +
             "choices via the “Your Privacy Choices” link, and we honor recognized " +
             "opt-out preference signals such as Global Privacy Control.",
         },
