@@ -11,7 +11,10 @@
 // on 2026-12-29: src/lib/org/data-census.ts (what is and is not exported),
 // export-manifest.ts (paths and formats), export-jobs.ts (7 days, 15 minutes),
 // organization-export-actions.ts (owner only). If one of those changes, this
-// page changes with it.
+// page changes with it. On 2026-12-29 the real packaging code was run on made-up
+// records: the ZIP files opened, and the formats, the file list and the 180 MB
+// limit were as described. Nobody has yet run an export for a real organization,
+// or seen a whole deletion with its certificate.
 //
 // FOR COUNSEL:
 //   1. Whether prepaid yearly plans and credits that are not refunded count as
@@ -92,7 +95,7 @@ export const SWITCHING_DOC: LegalDocument = {
           columns: ["Data", "Format"],
           rows: [
             [
-              "Organization, members and settings; roles and work samples; candidates, submissions and decisions; conversations with the NeoWork agent; billing records; the audit log",
+              "Organization, members and settings; roles and work samples; your record of each candidate, with your decisions; conversations with the NeoWork agent; billing records; the audit log",
               "JSON. One file for each set of records, or several numbered files when it is large",
             ],
             [
@@ -100,8 +103,8 @@ export const SWITCHING_DOC: LegalDocument = {
               "Markdown, with the page's properties at the top as YAML",
             ],
             [
-              "Files you or your candidates uploaded",
-              "The original file, unchanged",
+              "Files stored with your organization, such as documents you uploaded",
+              "The original file. Its content is unchanged. Characters that some computers do not accept in a file name are replaced",
             ],
             [
               "A list of everything in the export",
@@ -124,7 +127,7 @@ export const SWITCHING_DOC: LegalDocument = {
         {
           kind: "list",
           items: [
-            "Candidates' screen recordings, and the detailed record of how their work was scored.",
+            "The work candidates submitted, their screen recordings, and the detailed record of how the work was scored.",
             "Any single stored file larger than 180 MB. The list in your export names it.",
           ],
         },
@@ -197,10 +200,21 @@ export const SWITCHING_DOC: LegalDocument = {
           text:
             "When an owner deletes the organization, we delete its data and send " +
             "that person a certificate that lists what was deleted and what was " +
-            "kept. We keep a small set of records: billing amounts without names, " +
-            "a security log for twelve months, the record of the deletion itself, " +
-            "and what belongs to a hackathon. The Data Retention & Deletion " +
-            "Policy has the details.",
+            "kept. We keep a small set of records:",
+        },
+        {
+          kind: "list",
+          items: [
+            "Billing amounts, without names.",
+            "A security log of what was done in the organization, for twelve months.",
+            "The record of the deletion, and proof that candidates' recordings were erased.",
+            "Our own record of what our staff did. It holds none of your content.",
+            "What belongs to a hackathon: its entries, results and recordings.",
+          ],
+        },
+        {
+          kind: "p",
+          text: "The Data Retention & Deletion Policy has the details.",
         },
       ],
     },
