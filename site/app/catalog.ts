@@ -35,6 +35,7 @@ const GROUPS: Record<Category, readonly string[]> = {
     "candidate-rights",
     "candidate-privacy",
     "arena-terms",
+    "neohuman-terms",
     "model-card",
     "bias-audit",
     "responsible-ai",
@@ -96,7 +97,7 @@ export function audienceOf(slug: string): Audience {
 /** What kind of text a document is. */
 export type Kind = "Terms" | "Policy" | "Notice" | "Reference";
 const KINDS: Record<Kind, readonly string[]> = {
-  Terms: ["terms", "fee-terms", "fee-schedule", "dpa", "arena-terms", "website-terms"],
+  Terms: ["terms", "fee-terms", "fee-schedule", "dpa", "arena-terms", "neohuman-terms", "website-terms"],
   Policy: ["privacy", "acceptable-use", "refunds", "cookies", "data-retention", "security", "vulnerability-disclosure", "accessibility", "government-requests", "responsible-ai", "switching"],
   Notice: ["candidate-privacy", "candidate-rights", "people-we-find", "website-privacy", "do-not-sell", "modern-slavery", "imprint"],
   Reference: ["subprocessors", "instructions-for-use", "employer-compliance-kit", "model-card", "bias-audit"],

@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const ACCESSIBILITY_VERSION = "2026-11-29";
-export const ACCESSIBILITY_EFFECTIVE_DATE = "November 29, 2026";
+export const ACCESSIBILITY_VERSION = "2026-12-31";
+export const ACCESSIBILITY_EFFECTIVE_DATE = "December 31, 2026";
 
 export const ACCESSIBILITY_DOC: LegalDocument = {
   slug: "accessibility",
@@ -54,8 +54,8 @@ export const ACCESSIBILITY_DOC: LegalDocument = {
             "Our last evaluation, against WCAG 2.1 Level AA, found the web " +
             "platform partially conformant; the criteria added in WCAG 2.2 have " +
             "not been evaluated yet. The desktop app in which candidates do timed " +
-            "work has not been evaluated. Our accessibility conformance report " +
-            "(VPAT) is available on request.",
+            "work has not been evaluated. We are still writing our accessibility " +
+            "conformance report (VPAT); ask us for its current state.",
         },
       ],
     },

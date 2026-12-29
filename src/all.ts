@@ -33,6 +33,7 @@ import { IMPRINT_DOC } from "./documents/imprint.js";
 import { INSTRUCTIONS_FOR_USE_DOC } from "./documents/instructions-for-use.js";
 import { MODEL_CARD_DOC } from "./documents/model-card.js";
 import { MODERN_SLAVERY_DOC } from "./documents/modern-slavery.js";
+import { NEOHUMAN_TERMS_DOC } from "./documents/neohuman-terms.js";
 import { PEOPLE_WE_FIND_DOC } from "./documents/people-we-find.js";
 import { PRIVACY_DOC } from "./documents/privacy.js";
 import { REFUNDS_DOC } from "./documents/refunds.js";
@@ -61,6 +62,7 @@ export const ALL_LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   PEOPLE_WE_FIND_DOC,
   CANDIDATE_PRIVACY_DOC,
   ARENA_TERMS_DOC,
+  NEOHUMAN_TERMS_DOC,
   CANDIDATE_RIGHTS_DOC,
   RESPONSIBLE_AI_DOC,
   INSTRUCTIONS_FOR_USE_DOC,
