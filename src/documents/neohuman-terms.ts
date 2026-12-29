@@ -64,7 +64,8 @@ export const NEOHUMAN_TERMS_DOC: LegalDocument = {
     `NeoHuman at reskill.neo-human.ai. They cover your account, the AI agent, ` +
     `practice and planning, your profile, and paid plans and credits. When you ` +
     `take an assessment, the Arena Assessment Terms apply to it as well. The ` +
-    `NeoHuman Privacy Policy explains what we do with your data.`,
+    `NeoHuman Privacy Policy at legal.emergences.ai/neohuman-privacy explains ` +
+    `what we do with your data.`,
   sections: [
     {
       n: 1,

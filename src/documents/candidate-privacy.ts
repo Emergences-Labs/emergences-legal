@@ -435,7 +435,7 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "find you in the talent pool; and a company whose work sample you take " +
             "can see your profile and résumé. You can turn each of these off in " +
             "Settings under Profile. The NeoHuman Privacy Policy at " +
-            "reskill.neo-human.ai/login/privacy says exactly what is shown.",
+            "legal.emergences.ai/neohuman-privacy says exactly what is shown.",
         },
         {
           kind: "sub",
