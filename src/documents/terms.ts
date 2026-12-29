@@ -27,12 +27,21 @@
 // and with it the self-serve payment by invoice. Monthly credits wait for the
 // period's payment, packs and automatic recharge share one rate table on every
 // plan, and a plan limits how many work samples are open at once.
+//
+// 2026-12-31: read against the customer terms of CodeSignal, HireVue, Karat,
+// TestGorilla, Codility and Criteria. Added what they give and this did not:
+// days for a cure and a suspension, a refund when the breach is ours, notice of
+// a compelled disclosure, assignment in a merger by either side, terms for beta
+// features, data that should not be put in, and a person's look at an integrity
+// flag before a candidate is turned down for it. Still effective February 1,
+// 2027. neowork-hiring src/lib/legal/terms-update.ts names the version it told
+// customers about: move it in the same change that takes this version.
 // =============================================================
 
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const TERMS_VERSION = "2026-12-28";
+export const TERMS_VERSION = "2026-12-31";
 export const TERMS_EFFECTIVE_DATE = "February 1, 2027";
 
 export const TERMS_DOC: LegalDocument = {
@@ -74,13 +83,16 @@ export const TERMS_DOC: LegalDocument = {
       "By clicking to accept, signing an order form, or accessing or using the " +
       "Platform, you agree to these Terms on behalf of your organization and " +
       "represent that you are authorized to bind it. If you do not agree, do not " +
-      "use the Platform. This version was published on December 28, 2026 and " +
+      "use the Platform. This version was published on December 31, 2026 and " +
       "takes effect on February 1, 2027; until then the version of November " +
       "19, 2026 applies, and we send it on request. We first published it on " +
       "November 29, 2026. Since then the effective date has moved from " +
       "December 29, 2026, and section 6 now names one exception to our promise " +
       "not to train AI models on assessment data: work submitted in a " +
-      "hackathon the Customer hosts, under the license each participant gives.",
+      "hackathon the Customer hosts, under the license each participant gives. " +
+      "On December 31, 2026 we added terms on beta features, sensitive data, " +
+      "reviewing a flag, legally required disclosure, suspension, ending for a " +
+      "breach, and assignment.",
   },
   sections: [
     {
@@ -182,6 +194,16 @@ export const TERMS_DOC: LegalDocument = {
         },
         {
           kind: "sub",
+          heading: "Integrity flags",
+          text:
+            "The Platform's AI can flag that a submission broke a rule of the task, " +
+            "and depending on the Customer's settings the flag can cancel the score " +
+            "before a person has confirmed it. Before the Customer turns a Candidate " +
+            "down because of a flag, a person on its side will look at the evidence " +
+            "and at anything the Candidate has said about it.",
+        },
+        {
+          kind: "sub",
           heading: "Compliance with employment and AI laws",
           text:
             "The Customer is responsible for compliance with all laws applicable " +
@@ -211,6 +233,15 @@ export const TERMS_DOC: LegalDocument = {
             "competing product, or submit unlawful content or others' personal " +
             "data without a lawful basis. We may suspend use that violates the " +
             "Acceptable Use Policy or poses a security or legal risk.",
+        },
+        {
+          kind: "sub",
+          heading: "Data not to put in",
+          text:
+            "The Platform is not built for payment card numbers, government " +
+            "identity numbers, patient records, or classified or export-controlled " +
+            "information. The Customer will not submit them. What a Candidate says " +
+            "in a request for an accommodation is allowed.",
         },
       ],
     },
@@ -275,6 +306,15 @@ export const TERMS_DOC: LegalDocument = {
             "identified by the company email domain (or the full address for a " +
             "public email service); an organization created by a company that " +
             "has already received a trial does not receive another.",
+        },
+        {
+          kind: "sub",
+          heading: "Beta features",
+          text:
+            "A feature marked beta, preview or trial is offered so that the Customer " +
+            "can try it. It is provided “as is”, may change or end at any time, and " +
+            "carries no service commitment. The DPA applies to personal data in it " +
+            "as it does everywhere else.",
         },
         {
           kind: "sub",
@@ -412,6 +452,14 @@ export const TERMS_DOC: LegalDocument = {
             "independently developed, or rightfully received from a third party, or " +
             "to disclosures required by law.",
         },
+        {
+          kind: "sub",
+          heading: "Disclosure required by law",
+          text:
+            "If the law requires a party to disclose the other's confidential " +
+            "information, it will tell the other party first, where the law allows, " +
+            "and disclose only what is required.",
+        },
       ],
     },
     {
@@ -520,14 +568,22 @@ export const TERMS_DOC: LegalDocument = {
           kind: "sub",
           heading: "Suspension",
           text:
-            "We may suspend access for a material breach, non-payment, or a " +
-            "security or legal risk, with notice where practicable.",
+            "We may suspend access for a material breach or an unpaid invoice that " +
+            "is not put right within 15 days after we give notice of it. We may " +
+            "suspend at once, and only as far as needed, to stop harm to people, a " +
+            "security risk or unlawful use; we then say why, and restore access when " +
+            "the cause is gone. A self-serve plan whose renewal is not paid lapses; " +
+            "that is not a suspension.",
         },
         {
           kind: "sub",
           heading: "Termination and effect",
           text:
-            "Either party may terminate for the other's uncured material breach. " +
+            "Either party may terminate for the other's material breach that is not " +
+            "cured within 30 days after written notice. If the Customer terminates " +
+            "for our breach, we refund the prepaid fees for the unused period. " +
+            "Before the Agreement ends, and for the time stated there, the Customer " +
+            "can take its data out as described in Switching & Data Export. " +
             "On termination, the Customer's right to use the Platform ends, accrued " +
             "fees remain payable, and each party will return or delete the other's " +
             "confidential information on request, subject to law and to Customer " +
@@ -626,8 +682,10 @@ export const TERMS_DOC: LegalDocument = {
           kind: "sub",
           heading: "Assignment; miscellaneous",
           text:
-            "The Customer may not assign the Agreement without our consent; we may " +
-            "assign it to an affiliate or in a merger or asset sale. If any " +
+            "Either party may assign the Agreement, by telling the other, to an " +
+            "affiliate or to the company that takes over its business in a merger " +
+            "or sale. Any other assignment needs the other party's consent, which it " +
+            "will not unreasonably withhold. If any " +
             "provision is unenforceable it will be limited or severed and the rest " +
             "remains in effect. A failure to enforce is not a waiver. Notices to us " +
             `may be sent to ${LEGAL_CONTACTS.legal}. There are no third-party ` +
