@@ -10,7 +10,6 @@ import { ContentsBar, ContentsRail } from "../contents";
 import { effectiveDay, isPending, shortDate, today } from "../dates";
 import { PrintButton } from "../print-button";
 import { RetentionFigure } from "../retention-figure";
-import { PENDING_FRAMER_RETIREMENT } from "../pending-framer-retirement";
 import { BUTTON_STRONG, FOCUS, PAGE } from "../ui";
 import { VersionSheet } from "../version-sheet";
 
@@ -32,9 +31,6 @@ export async function generateMetadata({
   return {
     title: doc.title,
     description: doc.description,
-    ...(PENDING_FRAMER_RETIREMENT.has(doc.slug)
-      ? { robots: { index: false, follow: true } }
-      : {}),
   };
 }
 

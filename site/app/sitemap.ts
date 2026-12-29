@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { ALL_LEGAL_DOCUMENTS } from "@emergences/legal";
-import { PENDING_FRAMER_RETIREMENT } from "./pending-framer-retirement";
 import { SITE_ORIGIN } from "./origin";
 
 // Generated from the document manifest, not a hand-written list. The product's
@@ -24,9 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
-    ...ALL_LEGAL_DOCUMENTS.filter(
-      (doc) => !PENDING_FRAMER_RETIREMENT.has(doc.slug),
-    ).map((doc) => ({
+    ...ALL_LEGAL_DOCUMENTS.map((doc) => ({
       url: `${SITE_ORIGIN}/${doc.slug}`,
       lastModified: new Date(doc.version),
       changeFrequency: "monthly" as const,
