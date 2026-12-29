@@ -81,8 +81,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-28";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 28, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2026-12-29";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 29, 2026";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -322,7 +322,10 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
           text:
             "If your assessment includes a guide you can chat with, that guide " +
             "is an AI system, not a person. So is the person you speak with on " +
-            "a live call.",
+            "a live call. If the guide can also talk with you, what you say while " +
+            "its microphone is on, and still images of your screen, go to the AI " +
+            "providers that run it (see Sub-processors). We do not record or keep " +
+            "the sound.",
         },
         {
           kind: "p",

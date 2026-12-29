@@ -12,8 +12,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SUBPROCESSORS_VERSION = "2026-12-25";
-export const SUBPROCESSORS_EFFECTIVE_DATE = "December 25, 2026";
+export const SUBPROCESSORS_VERSION = "2026-12-29";
+export const SUBPROCESSORS_EFFECTIVE_DATE = "December 29, 2026";
 
 export const SUBPROCESSORS_DOC: LegalDocument = {
   slug: "subprocessors",
@@ -114,12 +114,16 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
           kind: "p",
           text:
             "None of these providers may train models on the content we send. " +
-            "Anthropic keeps API content for up to 30 days. OpenRouter's model " +
+            "Anthropic keeps API content for up to 30 days, or for up to 2 years " +
+            "if its safety systems flag it. OpenRouter's model " +
             "providers do not store prompts or responses after a request " +
             "completes, except that Google may keep a prompt its safety systems " +
             "flag for up to 90 days to investigate abuse; Google does not use " +
-            "those prompts for training. Assessment-generation sessions and files " +
-            "at Anthropic are kept until the customer's organization is deleted.",
+            "those prompts for training. We normally delete assessment-generation " +
+            "sessions and files at Anthropic about a day after the work finishes. " +
+            "Where the work was paused, stopped part-way or not fully copied to " +
+            "our own storage, they can stay longer, until the customer's " +
+            "organization is deleted at the latest.",
         },
       ],
     },
@@ -150,12 +154,12 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
             [
               "Google (Gemini models, via Vertex AI and the Gemini API)",
               "Screening recordings for personal content; analyzing how the work was done; one of the models that scores the work; the in-assessment AI guide",
-              "Screen recordings, captured session activity, submitted work, guide conversations",
+              "Screen recordings, captured session activity, submitted work, guide conversations; where the assessment includes the guide, still images of the screen, and the candidate's voice when they talk to it",
             ],
             [
               "OpenAI",
-              "Extracting evidence from the work; one of the models that scores it; the in-assessment AI guide",
-              "Submitted work, session evidence, guide conversations",
+              "Analyzing how the work was done; extracting evidence from the work; one of the models that scores it; the in-assessment AI guide",
+              "Screen recordings, submitted work, session evidence, guide conversations; where the assessment includes the guide, still images of the screen, and the candidate's voice when they talk to it",
             ],
             [
               "Anthropic",
@@ -183,6 +187,16 @@ export const SUBPROCESSORS_DOC: LegalDocument = {
               "Page images of submitted documents",
             ],
           ],
+        },
+        {
+          kind: "p",
+          text:
+            "OpenAI, Google and Anthropic do not train their general models on " +
+            "this content. They keep it for a limited time to detect abuse: " +
+            "OpenAI for up to 30 days; Google for 55 days when it is sent through " +
+            "the Gemini API, and through Vertex AI only a prompt its safety " +
+            "systems flag, for up to 90 days; Anthropic for up to 30 days, or up " +
+            "to 2 years if its safety systems flag it.",
         },
       ],
     },
