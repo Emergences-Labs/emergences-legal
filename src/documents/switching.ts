@@ -19,8 +19,12 @@
 // gave a certificate, and rows were left behind. Production showed the same for
 // organizations already deleted: background agent tasks and the session cache
 // (both hold text), notification rows (a member's email address), and queues.
-// Section 6 says so. The fix is Emergences-Labs/neowork-hiring
-// clear_deleted_organization_rows (commit cac00f4ac5f0). REMOVE "What the
+// The drill also left scheduled invitations with their recipients and the
+// onboarding company profile; production held none of those for a deleted
+// organization that day. Section 6 says so. The fix is Emergences-Labs/
+// neowork-hiring clear_deleted_organization_rows (commit cac00f4ac5f0) plus the
+// addition for the tables it leaves out; both need a database approval and then a
+// Web release, and neither cleans organizations deleted earlier. REMOVE "What the
 // deletion does not reach yet", and the two sentences on it in data-retention.ts,
 // only once that fix is live AND a new deletion's certificate shows nothing left.
 // The same day 20 newer tables were missing from the export's list; sections 2
@@ -229,11 +233,13 @@ export const SWITCHING_DOC: LegalDocument = {
           kind: "sub",
           heading: "What the deletion does not reach yet",
           text:
-            "Some other records still stay behind when the deletion finishes: " +
-            "records of background jobs and notifications, which can include a " +
-            "member's email address, and background copies of research and files " +
-            "the NeoWork agent made for you. We are changing the product so that " +
-            "these are deleted too. Until then, write to " +
+            "Some other records can still stay behind when the deletion " +
+            "finishes: records of background jobs, notifications and scheduled " +
+            "invitations, which can include the name or email address of a member " +
+            "or a candidate; the company profile made during setup; and " +
+            "background copies of research and files the NeoWork agent made for " +
+            "you. We are changing the product so that these are deleted too. " +
+            "Until then, write to " +
             `${LEGAL_CONTACTS.support} and we will delete them within 30 days. ` +
             "This also applies to an organization you deleted earlier.",
         },
