@@ -12,6 +12,8 @@
 // and the agent service on Railway, recordings on Google Cloud us-central1
 // (neowork-hiring docs/compliance/security-questionnaire/01, arena
 // docs/operations/recording-finalizer-cloud-run.md). Said for NeoWork only.
+// The usage ledger also shows work for one event scored outside the United
+// States (read 2026-12-29), so section 5 leaves such events out.
 // NOT stated, because nobody has recorded it: the processing region of each AI
 // provider, and whether anyone who can reach production is outside the United
 // States. Counsel: whether to name particular US laws.
@@ -105,6 +107,13 @@ export const GOV_REQUESTS_DOC: LegalDocument = {
             `States law, and a United States authority can require us to disclose ` +
             `data stored there. Some of our providers may process data in other ` +
             `countries; the Sub-processors page lists them.`,
+        },
+        {
+          kind: "p",
+          text:
+            "Sometimes we run an event or a project for a customer on separate " +
+            "servers in another country. The agreement for that event or project " +
+            "says where its data is, and the paragraph above does not apply to it.",
         },
       ],
     },

@@ -214,7 +214,9 @@ export const SWITCHING_DOC: LegalDocument = {
             `${PRODUCT_NAME} is operated by ${LEGAL_ENTITY}, a company in the ` +
             `United States, and your data is stored in the United States. The ` +
             `Government & Law-Enforcement Requests page explains which law ` +
-            `applies and how we handle a government's request for data.`,
+            `applies and how we handle a government's request for data. If we run ` +
+            `an event or a project for you on separate servers in another country, ` +
+            `the agreement for it says where that data is.`,
         },
       ],
     },
