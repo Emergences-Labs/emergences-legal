@@ -73,11 +73,12 @@ effective date, and a clause numbering that skipped 1.
 
 ## Deploying the site
 
-`site/` is the Next app behind `legal.emergences.ai`. Its layout follows
-Anthropic's legal center (Kolento, 2026-12-29): the measured type steps, grounds,
-cards and foot live in `site/tailwind.config.ts`, `site/app/globals.css` and
-`site/app/ui.ts`, drawn in open fonts (`site/app/fonts/OFL.txt`). The name, the
-pictures and every word are ours. After each build `site/scripts/check-text.mjs`
+`site/` is the Next app behind `legal.emergences.ai`. It looks like the company's
+other public pages (Kolento, 2026-12-29): the face, colours, buttons, band, header
+and foot are NeoWork's Trust Center's, by value, in `site/tailwind.config.ts`,
+`site/app/globals.css` and `site/app/ui.ts`; a change to that look is a change
+here too. The order of a page (every document as a card, the contents beside the
+text, a document's facts) follows Anthropic's legal center. After each build `site/scripts/check-text.mjs`
 fails when a passage of a document is missing from its page.
 
 **Vercel's Root Directory must be set to `site`.** With it left at the repo root,

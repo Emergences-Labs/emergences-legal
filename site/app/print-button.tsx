@@ -14,7 +14,7 @@ export function PrintButton({ className, arrives = false, children }: { classNam
   return (
     <button type="button" onClick={() => window.print()} className={className}>
       {children}
-      <Download size={15} strokeWidth={1.5} aria-hidden />
+      <Download size={14} strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

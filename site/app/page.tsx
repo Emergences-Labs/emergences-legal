@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import type { ReactElement, ReactNode } from "react";
 import { LEGAL_CONTACTS } from "@emergences/legal";
@@ -7,9 +7,8 @@ import { ComingChanges } from "./coming";
 import { effectiveDay, isPending, shortDate, today } from "./dates";
 import { Library, type Card } from "./library";
 import { TRUST_CENTER_URL } from "./origin";
-import { Hero, Panel, Section } from "./parts";
-import { AudienceTag } from "./tags";
-import { BUTTON_DARK, FOCUS, LINK, PAGE } from "./ui";
+import { Band, Section } from "./parts";
+import { BUTTON, BUTTON_STRONG, CARD, FOCUS, LINK, PAGE } from "./ui";
 
 // What changes next depends on today, so the page is regenerated hourly instead
 // of frozen at the build (dates.ts).
@@ -114,11 +113,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
 ];
 
-/**
- * The home, laid out as anthropic.com/legal is (2026-12-29): the name very
- * large, every document as a card, the Trust Center, short answers, and how to
- * hear about a change.
- */
+/** The home: every document, the Trust Center, and short answers. */
 export default function LegalIndexPage(): ReactElement {
   const on = today();
   const cards: Card[] = LIBRARY.map((doc) => ({
@@ -131,73 +126,43 @@ export default function LegalIndexPage(): ReactElement {
   }));
   return (
     <>
-      <Hero title="Legal center" lead="The agreements, policies and notices for every product we make.">
-        <ComingChanges on={on} className="mt-4" />
-      </Hero>
+      <Band title="Legal center" lead="The agreements, policies and notices for every product we make." art={{ src: "/scales.webp", width: 315, height: 325 }}>
+        <ComingChanges on={on} className="mt-3" />
+      </Band>
 
-      <Panel id="documents"><Library cards={cards} first={FIRST_SHOWN} /></Panel>
+      <section id="documents" aria-label="Documents" className={`${PAGE} scroll-mt-4 pt-8`}><Library cards={cards} first={FIRST_SHOWN} /></section>
 
-      <Section
-        id="trust-center"
-        mark="03"
-        title="Security and compliance"
-        lead="For the security, legal and procurement teams that review us."
-        serif
-        className="mt-20 bg-[var(--surface-white)] wide:!py-24"
-      >
-        <article className="mx-auto mt-12 flex max-w-[638px] flex-col gap-6 rounded-[20px] border border-[var(--line-strong)] bg-[var(--surface-raised)] p-6 sm:flex-row sm:items-center sm:gap-10 sm:p-8 md:mt-24">
-          <div className="flex h-[134px] w-[134px] shrink-0 items-center justify-center rounded-[8px] border border-[var(--line-strong)] bg-[#d9b88c]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/seal.webp" alt="" width={104} height={104} />
-          </div>
+      <Section id="trust-center" title="Security and compliance" lead="For the security, legal and procurement teams that review us.">
+        <article className={`flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:gap-10 sm:p-8 ${CARD}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/seal.webp" alt="" width={256} height={256} loading="lazy" className="h-32 w-32 shrink-0 sm:h-40 sm:w-40" />
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h3 className="m-0 text-name">NeoWork Trust Center</h3>
-              <AudienceTag audience="everyone" />
-            </div>
-            <p className="mb-0 mt-2 text-control text-[var(--ink-quiet)]">
-              Our security controls, the providers that process data for us, how long data is kept, and the documents behind them.
+            <h3 className="m-0 text-section-title font-normal">NeoWork Trust Center</h3>
+            <p className="mb-0 mt-2 text-support text-[var(--ink-quiet)] [text-wrap:pretty]">
+              Our security controls, the providers that process data for us, how long data is kept, and the documents behind them. We
+              email you before a sub-processor changes, so you can object under the Data Processing Addendum.
             </p>
-            <a href={TRUST_CENTER_URL} className={`mt-4 ${BUTTON_DARK}`}>
-              Open the Trust Center
-              <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
-            </a>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href={TRUST_CENTER_URL} className={BUTTON_STRONG}>Open the Trust Center</a>
+              <a href={`${TRUST_CENTER_URL}#get-updates`} className={BUTTON}>Get updates</a>
+            </div>
           </div>
         </article>
       </Section>
 
-      <Section id="questions" mark="04" title="Common questions" lead="Short answers. The documents are what counts.">
-        <div className="mx-auto mt-12 max-w-[838px] border-b border-[var(--line-strong)] md:mt-24">
+      <Section id="questions" title="Common questions" lead="Short answers. The documents are what counts.">
+        <div className={`px-5 sm:px-6 ${CARD}`}>
           {QUESTIONS.map((entry) => (
-            <details key={entry.q} className="group border-t border-[var(--line-strong)]">
-              <summary className={`flex min-h-14 cursor-pointer items-center justify-between gap-6 py-3 text-name ${FOCUS}`}>
+            <details key={entry.q} className="group border-t border-[var(--line)] first:border-0">
+              <summary className={`flex min-h-14 cursor-pointer items-center justify-between gap-6 rounded-[4px] py-3 text-support ${FOCUS}`}>
                 {entry.q}
-                <ChevronDown size={18} strokeWidth={1.5} aria-hidden className="shrink-0 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+                <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="shrink-0 text-[var(--ink-quiet)] transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
               </summary>
-              <div className="max-w-[770px] pb-8 text-body text-[var(--ink-quiet)] [&>p+p]:mt-4 [&>p]:mb-0 [&>p]:mt-0">{entry.a}</div>
+              <div className="max-w-[640px] pb-6 text-support text-[var(--ink-quiet)] [&>p+p]:mt-3 [&>p]:mb-0 [&>p]:mt-0">{entry.a}</div>
             </details>
           ))}
         </div>
       </Section>
-
-      <section aria-labelledby="updates-title" className="bg-[var(--surface-dark-raised)] py-16 text-[var(--ink-on-dark)] print:hidden">
-        <div className={PAGE}>
-          <div className="mx-auto grid max-w-[838px] gap-8 md:grid-cols-2 md:items-end md:gap-16">
-            <div>
-              <h2 id="updates-title" className="m-0 text-heading [text-wrap:balance]">Hear before our providers change</h2>
-              <p className="mb-0 mt-4 text-body text-[var(--ink-on-dark-quiet)]">
-                We email you before a sub-processor changes, so you can object under the Data Processing Addendum.
-              </p>
-            </div>
-            <div>
-              <a href={`${TRUST_CENTER_URL}#get-updates`} className="relative inline-flex h-9 items-center gap-2 rounded-[10px] bg-[var(--ink-on-dark)] px-6 text-body text-[var(--ink)] no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:bg-[var(--line-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2">
-                Get updates
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

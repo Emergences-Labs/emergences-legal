@@ -44,17 +44,17 @@ function useReading(entries: Entry[]): string {
   return reading;
 }
 
-/** A clause's number in the marks' face, then its name. */
-function Line({ entry, bold = false }: { entry: Entry; bold?: boolean }): ReactElement {
+/** A clause's number, then its name. */
+function Line({ entry }: { entry: Entry }): ReactElement {
   return (
     <>
-      <span className="w-6 shrink-0 font-mono text-[var(--ink-quiet)]">{entry.n}</span>
-      <span className={bold ? "font-semibold" : ""}>{entry.title}</span>
+      <span className="w-6 shrink-0">{entry.n}</span>
+      <span>{entry.title}</span>
     </>
   );
 }
 
-/** The contents beside the text, a line under each, the clause being read stressed. */
+/** The contents beside the text, the clause being read in full ink with a brown edge. */
 export function ContentsRail({ entries }: { entries: Entry[] }): ReactElement {
   const reading = useReading(entries);
   const list = useRef<HTMLOListElement>(null);
@@ -70,38 +70,44 @@ export function ContentsRail({ entries }: { entries: Entry[] }): ReactElement {
   }, [reading]);
   return (
     <nav aria-label="On this page">
-      <ol ref={list} className="m-0 max-h-[calc(100vh-var(--bar)-32px)] list-none overflow-y-auto border-t border-[var(--line)] p-0 [scrollbar-width:thin]">
-        {entries.map((entry) => {
-          const here = reading === String(entry.n);
-          return (
-            <li key={entry.n} className="border-b border-[var(--line)] last:border-0">
-              <a href={`#clause-${entry.n}`} aria-current={here ? "location" : undefined} className={`flex py-3 text-control text-[var(--ink)] no-underline underline-offset-[3px] hover:underline ${FOCUS}`}>
-                <Line entry={entry} bold={here} />
-              </a>
-            </li>
-          );
-        })}
+      <ol ref={list} className="m-0 max-h-[calc(100vh-48px)] list-none overflow-y-auto border-l border-[var(--line)] p-0 [scrollbar-width:thin]">
+        {entries.map((entry) => (
+          <li key={entry.n}>
+            <a
+              href={`#clause-${entry.n}`}
+              aria-current={reading === String(entry.n) ? "location" : undefined}
+              className="-ml-px flex border-l-2 border-transparent py-1.5 pl-4 pr-2 text-meta text-[var(--ink-quiet)] no-underline transition-colors hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)] aria-[current]:border-[var(--brand)] aria-[current]:text-[var(--ink)]"
+            >
+              <Line entry={entry} />
+            </a>
+          </li>
+        ))}
       </ol>
     </nav>
   );
 }
 
-/** The same contents under the bar on a narrow window: the clause being read, and every other on a press. */
+/** The same contents on a narrow window: the clause being read, and every other on a press. */
 export function ContentsBar({ entries }: { entries: Entry[] }): ReactElement {
   const reading = useReading(entries);
   const fold = useRef<HTMLDetailsElement>(null);
   const here = entries.find((entry) => String(entry.n) === reading) ?? entries[0];
   return (
     <details ref={fold} className="group relative">
-      <summary aria-label={`On this page, now at ${here.title}`} className={`flex min-h-[52px] cursor-pointer items-center justify-between gap-4 px-[var(--gutter)] text-control ${FOCUS}`}>
+      <summary aria-label={`On this page, now at ${here.title}`} className={`flex min-h-[52px] cursor-pointer items-center justify-between gap-4 px-4 text-support sm:px-8 ${FOCUS}`}>
         <span className="flex min-w-0"><Line entry={here} /></span>
-        <ChevronDown size={16} strokeWidth={1.5} aria-hidden className="shrink-0 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
+        <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="shrink-0 text-[var(--ink-quiet)] transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
-      <ol className="absolute inset-x-0 top-full m-0 max-h-[60vh] list-none overflow-y-auto border-y border-[var(--line)] bg-[var(--surface-page)] px-[var(--gutter)] py-2">
+      <ol className="absolute inset-x-0 top-full m-0 max-h-[60vh] list-none overflow-y-auto border-y border-[var(--line)] bg-[var(--surface-page)] px-4 py-2 sm:px-8">
         {entries.map((entry) => (
           <li key={entry.n}>
-            <a href={`#clause-${entry.n}`} onClick={() => fold.current?.removeAttribute("open")} className={`flex min-h-11 items-center text-control text-[var(--ink)] no-underline ${FOCUS}`}>
-              <Line entry={entry} bold={entry === here} />
+            <a
+              href={`#clause-${entry.n}`}
+              aria-current={entry === here ? "location" : undefined}
+              onClick={() => fold.current?.removeAttribute("open")}
+              className={`flex min-h-11 items-center text-support text-[var(--ink-quiet)] no-underline aria-[current]:text-[var(--ink)] ${FOCUS}`}
+            >
+              <Line entry={entry} />
             </a>
           </li>
         ))}

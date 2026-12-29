@@ -4,65 +4,40 @@
    errors, so a missing import produces a plausible page that is wrong. */
 @import "@emergences/legal/tokens.css";
 
-/* THE SITE'S OWN LOOK (Kolento, 2026-12-29: "直接按照 Anthropic 来"). Layout,
-   sizes, spacing and tones were measured on anthropic.com/legal at 390, 820,
-   1100, 1440 and 1920 pixels. The name, the picture, the words and the
-   typefaces are ours. The product keeps its own look: it defines the same
-   names in its own stylesheet. */
+/* THE SITE'S LOOK IS THE COMPANY'S (Kolento, 2026-12-29: "要更符合一下我们的设计风格").
+   The grounds, inks, lines and browns are NeoWork's own tokens, by value, so
+   this site and the Trust Center read as one. The product keeps defining the
+   renderer's names in its own stylesheet. */
 :root {
-  /* Grounds, from the page up. */
-  --surface-page: #faf9f5;
-  --surface-panel: #f0eee6;
-  --surface-raised: #f5f4ed;
-  --surface-white: #ffffff;
-  --surface-dark: #141413;
-  --surface-dark-raised: #1f1e1d;
+  /* Grounds. */
+  --surface-page: #f7f5f1;
+  --surface-card: #fffefb;
+  --surface-inset: #efede7;
+  --surface-hover: #f3f1eb;
+  --band: #ead6b6;
 
   /* Ink. */
   --ink: #141413;
-  --ink-control: #3d3d3a;
-  --ink-quiet: #5e5d59;
-  --ink-on-dark: #faf9f5;
-  --ink-on-dark-quiet: #b0aea5;
+  --ink-quiet: #595853;
 
   /* Lines. */
-  --line-soft: #e8e6dc;
-  --line: #dedcd1;
-  --line-strong: #c2c0b6;
-  --line-on-dark: #3d3d3a;
+  --line: rgba(91, 76, 5, 0.12);
+  --line-control: #82817a;
 
-  /* The two readers a document can be for. */
-  --employer-bg: #dfdbfd;
-  --employer-ink: #4a3aa7;
-  --candidate-bg: #cde2fb;
-  --candidate-ink: #184f95;
+  /* Brown. */
+  --brand: #70563d;
+  --brand-strong: #574436;
 
-  /* The renderer's names, given this site's values. */
+  /* The renderer's names, given these values. */
   --text-primary: var(--ink);
   --text-secondary: var(--ink-quiet);
-  --text-muted: var(--ink-quiet);
-  --surface-card: var(--surface-page);
-  --surface-inset: var(--surface-panel);
-  --surface-hover: var(--surface-raised);
+  --text-muted: #5e5d59;
   --border-subtle: var(--line);
-  --brand: var(--ink);
-  --brand-strong: #574436;
   --focus-ring: #2f74cf;
   --radius-xs: 4px;
   --radius-xl: 12px;
 
-  --font-sans: var(--font-sans-face), system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
-  --font-mono: var(--font-mono-face), ui-monospace, Menlo, Consolas, monospace;
-
-  --gutter: 32px;
-  --bar: 84px;
-}
-@media (min-width: 768px) {
-  :root { --gutter: 48px; }
-}
-@media (min-width: 1200px) {
-  :root { --gutter: 80px; }
+  --font-body: var(--font-face), Georgia, "Times New Roman", "Noto Serif", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", serif;
 }
 
 * {
@@ -73,7 +48,7 @@ body {
   margin: 0;
   background: var(--surface-page);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -83,15 +58,11 @@ body {
 @tailwind components;
 @tailwind utilities;
 
-/* THE DOCUMENT'S TEXT. The renderer writes role names; here they are set in the
-   reading serif, full ink, on a 625px line. A clause's name is in the sans. */
+/* THE DOCUMENT'S TEXT. The renderer writes role names; here they are set for a
+   long read: full ink, and a clause's number in the same ink as its name. */
 .doc-text {
-  --doc-measure: 720px;
+  --doc-measure: none;
   --text-secondary: var(--ink);
-  font-family: var(--font-serif);
-}
-.doc-text :is(h2, dt, figcaption, table, footer) {
-  font-family: var(--font-sans);
 }
 .doc-text h2 > span {
   margin-right: 0.35em;
@@ -101,18 +72,15 @@ body {
 .doc-text p > span:first-child {
   color: inherit;
 }
-/* Equal-width figures leave a gap before a comma or a full stop in these faces. */
+/* Equal-width figures leave a gap before a comma or a full stop in this face. */
 .doc-text .tabular-nums {
   font-variant-numeric: normal;
 }
 .doc-text section[id^="clause-"] {
-  scroll-margin-top: calc(var(--bar) - 16px);
+  scroll-margin-top: 24px;
 }
 .doc-text section[id^="clause-"] > :is(p, ul) {
-  margin-top: 20px;
-}
-.doc-text section[id^="clause-"] > h2 + :is(p, ul) {
-  margin-top: 24px;
+  margin-top: 16px;
 }
 .doc-text a {
   text-decoration-thickness: 1px;
@@ -120,9 +88,9 @@ body {
 .doc-text footer {
   --text-secondary: var(--ink-quiet);
 }
-@media (max-width: 1199px) {
+@media (max-width: 1099px) {
   .doc-text section[id^="clause-"] {
-    scroll-margin-top: calc(var(--bar) + 40px);
+    scroll-margin-top: 76px;
   }
 }
 
@@ -134,10 +102,6 @@ body {
   }
 }
 
-/* The bar covers the top of the window, so an address inside a page stops below it. */
-html {
-  scroll-padding-top: 0;
-}
 details > summary {
   list-style: none;
 }
@@ -145,8 +109,7 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* The side sheet and the full menu: a native dialog, so focus stays inside and
-   Escape closes it. */
+/* The side sheet: a native dialog, so focus stays inside and Escape closes it. */
 dialog {
   color: inherit;
 }
@@ -154,18 +117,11 @@ dialog.sheet {
   margin: 0 0 0 auto;
   height: 100dvh;
   max-height: none;
-  width: min(604px, 100vw);
+  width: min(480px, 100vw);
   max-width: none;
 }
 dialog.sheet::backdrop {
   background: rgb(20 20 19 / 0.28);
-}
-dialog.menu {
-  margin: 0;
-  height: 100dvh;
-  max-height: none;
-  width: 100vw;
-  max-width: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog.sheet[open] {
@@ -178,5 +134,4 @@ dialog.menu {
 
 @media print {
   :root { --surface-page: #ffffff; }
-  .doc-text { --doc-measure: none; }
 }

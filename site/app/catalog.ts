@@ -17,13 +17,6 @@ export const CATEGORY_ORDER = [
 ] as const;
 export type Category = (typeof CATEGORY_ORDER)[number];
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  employers: "For employers",
-  candidates: "For candidates",
-  privacy: "Privacy and data",
-  trust: "Security and company",
-};
-
 /** Each group's documents, in the order a reader needs them. */
 const GROUPS: Record<Category, readonly string[]> = {
   employers: [
@@ -87,11 +80,6 @@ export function categoryOf(slug: string): Category {
   const category = CATEGORY_BY_SLUG.get(slug);
   if (!category) throw new Error(`"${slug}" has no category`);
   return category;
-}
-
-/** A group's documents, in the order written above. */
-export function documentsIn(category: Category): LegalDocument[] {
-  return GROUPS[category].flatMap((slug) => DOCUMENT_BY_SLUG.get(slug) ?? []);
 }
 
 /** What each scope is called on this site. A document the package files under the company covers every product, and "Company-wide" says so. */
