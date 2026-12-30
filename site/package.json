@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-text.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "prebuild": "npm --prefix .. install --include=dev --no-audit --no-fund"

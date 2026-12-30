@@ -612,7 +612,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
           "any notice the Customer must give NeoWork — including a revocation " +
           "under Section 6, a pre-existing-candidate exclusion claim under " +
           "Section 7, a guarantee claim under Section 9, a rejection of changed " +
-          `terms under Section 11, or any billing question or dispute — must be in ` +
+          "terms under Section 11, or any billing question or dispute — must be in " +
           `writing and sent to NeoWork at ${NEOWORK_CONTACT_EMAIL} (or to any ` +
           "billing or legal contact address NeoWork later designates in the " +
           "Platform or on an invoice), and is effective when NeoWork receives it. " +

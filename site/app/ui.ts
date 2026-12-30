@@ -1,24 +1,28 @@
-// The Trust Center's own drawing, as plain class strings (2026-12-04, operator:
-// 「很多部分 privacy 啥的都要跟 trust 这边统一」). Every value was measured on
-// hiring.neo-work.ai/trust that day: its cards, rows, links and the two button
-// kinds. This site has no component library, so the classes are the contract;
-// a change to the Trust Center's look is a change here too.
+// The parts every page is drawn from, as plain class strings. This site has no
+// component library, so the classes are the contract. They are the parts of
+// NeoWork's public pages (its Trust Center), so the two read as one company;
+// the tokens are in globals.css.
 
 export const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-page)]";
 
-/** A section card: 12px corners, the faint border, the card ground. */
-export const CARD =
-  "rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-card)]";
+/** The column every page's content stands in. The bar and the foot run to the window's edges. */
+export const PAGE = "mx-auto w-full max-w-[1184px] px-4 sm:px-8";
 
-/** The underlined brand link a card's header and a row's "View" use. */
-export const LINK = `rounded-[var(--radius-xs)] text-[13px] text-[var(--brand)] underline underline-offset-[3px] hover:text-[var(--text-primary)] ${FOCUS}`;
+/** A part of a page: its name at left, its content at right. */
+export const SPLIT = "grid gap-x-12 gap-y-6 wide:grid-cols-[272px_minmax(0,1fr)]";
 
-const BUTTON =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-3 text-[12px] leading-none no-underline transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-card)] motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5";
+/** The ground a list or a card lies on. */
+export const CARD = "rounded-[12px] border border-[var(--line)] bg-[var(--surface-card)]";
 
-/** The quiet button: card ground, darker border (Sign in, Get updates). */
-export const BUTTON_OUTLINE = `${BUTTON} border-[var(--control-border)] bg-[var(--surface-card)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]`;
+/** A link inside a sentence. */
+export const LINK = `rounded-[4px] text-[var(--brand)] underline decoration-1 underline-offset-[3px] transition-colors hover:text-[var(--ink)] ${FOCUS}`;
 
-/** The one strong button a header carries (Request access). */
-export const BUTTON_PRIMARY = `${BUTTON} border-[var(--brand)] bg-[var(--brand)] text-white hover:border-[var(--brand-strong)] hover:bg-[var(--brand-strong)]`;
+/** A finger's height over a lower control, without taking the room. */
+export const PRESS = "relative after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-['']";
+
+const CONTROL = `inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-3 text-control no-underline transition-colors duration-150 motion-reduce:transition-none ${PRESS} ${FOCUS}`;
+
+/** The quiet button, and the one strong button a page's top carries. */
+export const BUTTON = `${CONTROL} border-[var(--line-control)] bg-[var(--surface-card)] text-[var(--ink)] hover:bg-[var(--surface-hover)]`;
+export const BUTTON_STRONG = `${CONTROL} border-[var(--brand)] bg-[var(--brand)] text-white hover:border-[var(--brand-strong)] hover:bg-[var(--brand-strong)]`;

@@ -66,6 +66,8 @@ export * from "./documents/imprint.js";
 export * from "./documents/instructions-for-use.js";
 export * from "./documents/model-card.js";
 export * from "./documents/modern-slavery.js";
+export * from "./documents/neohuman-privacy.js";
+export * from "./documents/neohuman-terms.js";
 export * from "./documents/people-we-find.js";
 export * from "./documents/privacy.js";
 export * from "./documents/refunds.js";

@@ -11,8 +11,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const RESPONSIBLE_AI_VERSION = "2026-12-28";
-export const RESPONSIBLE_AI_EFFECTIVE_DATE = "December 28, 2026";
+export const RESPONSIBLE_AI_VERSION = "2026-12-29";
+export const RESPONSIBLE_AI_EFFECTIVE_DATE = "December 29, 2026";
 
 export const RESPONSIBLE_AI_DOC: LegalDocument = {
   slug: "responsible-ai",
@@ -57,7 +57,8 @@ export const RESPONSIBLE_AI_DOC: LegalDocument = {
             "decision; the system gives no hire or no-hire recommendation. Two " +
             "automatic steps happen before a person sees the result, and we name " +
             "them so employers can account for them: a red-flag rubric verdict " +
-            "invalidates a submission, and the provider that runs the live call " +
+            "invalidates a submission, unless the employer's settings require a " +
+            "person to confirm it first, and the provider that runs the live call " +
             "ends the call if the camera shows only people who appear to be under " +
             "18. A candidate can ask for a person to review either. On our side, " +
             "evaluation logic is built and changed under review, and low-evidence " +

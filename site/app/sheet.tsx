@@ -1,17 +1,40 @@
-import type { ReactElement, ReactNode } from "react";
+"use client";
 
-/**
- * One document's sheet: the same surface the product's own /legal/privacy
- * draws (18px corners, the faint border, the card ground, no shadow, 720px of
- * text), so a document reads the same here and inside NeoWork. `legal-sheet` is
- * what the package's print block flattens to save ink.
- */
-export function Sheet({ children }: { children: ReactNode }): ReactElement {
+import { useRef, type ReactElement, type ReactNode } from "react";
+
+/** A native dialog and the button that opens it. `className` is the sheet it opens as (globals.css). */
+export function Sheet({
+  opener,
+  openerClass,
+  label,
+  className,
+  children,
+}: {
+  opener: ReactNode;
+  openerClass: string;
+  label: string;
+  className: string;
+  children: ReactNode;
+}): ReactElement {
+  const sheet = useRef<HTMLDialogElement>(null);
   return (
-    <div className="mx-auto w-full max-w-3xl print:max-w-none">
-      <div className="legal-sheet rounded-[var(--radius-3xl)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-5 py-9 shadow-[var(--shadow-card)] sm:px-12 sm:py-14 print:rounded-none print:border-0 print:bg-transparent print:px-0 print:py-0 print:shadow-none">
+    <>
+      <button type="button" aria-haspopup="dialog" className={openerClass} onClick={() => sheet.current?.showModal()}>
+        {opener}
+      </button>
+      <dialog
+        ref={sheet}
+        aria-label={label}
+        className={`border-0 p-0 print:hidden ${className}`}
+        // The backdrop is the dialog's own box: a press on it, or on a link or a
+        // close button inside, puts the sheet away.
+        onClick={(event) => {
+          const target = event.target as HTMLElement;
+          if (target === sheet.current || target.closest("a, [data-close]")) sheet.current?.close();
+        }}
+      >
         {children}
-      </div>
-    </div>
+      </dialog>
+    </>
   );
 }

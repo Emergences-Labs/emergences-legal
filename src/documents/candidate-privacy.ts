@@ -101,8 +101,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, LEGAL_MAILING_ADDRESS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const CANDIDATE_PRIVACY_VERSION = "2026-12-30";
-export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "December 30, 2026";
+export const CANDIDATE_PRIVACY_VERSION = "2027-01-01";
+export const CANDIDATE_PRIVACY_EFFECTIVE_DATE = "January 1, 2027";
 
 export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
   slug: "candidate-privacy",
@@ -158,7 +158,7 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "A live call, if your assessment includes one — your voice, and your camera video if you turn the camera on, while the call runs; the call provider's recording of the call; and the transcript of what was said.",
             "Professional background — details from a résumé you provide or, where applicable, from a public professional profile.",
             "The evaluation the platform generates about your work.",
-            "Your pseudonymous handle, where you keep the public-profile option on.",
+            "Your NeoHuman handle, the public address of your profile, if you have an account.",
             "Technical data such as your IP address, used to keep the assessment secure.",
           ],
         },
@@ -215,7 +215,8 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "wrote yourself, score your work, rate your skills on a scale of " +
             "levels, and flag a submission that breaks a rule of the task, which " +
             "invalidates it. That flag takes effect without a person confirming " +
-            "it first; you can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
+            "it first, unless the Employer's settings require one. Either way, you " +
+            "can ask the hiring team for a person to review it. An AI also checks the recording for private content " +
             "and decides which parts the hiring team sees, and the hiring team " +
             "can ask an AI questions about your session. When the hiring team " +
             "asks how you completed the work, the AI can also tell them whether " +
@@ -425,6 +426,29 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             `after your last assessment. You can object to it, and ask us to ` +
             `delete it, at any time at ${LEGAL_CONTACTS.privacy}.`,
         },
+        {
+          kind: "sub",
+          heading: "If you have a NeoHuman account",
+          text:
+            "That account is separate from the talent profile above, and more of it " +
+            "can be seen. Your NeoHuman profile and your results on public work " +
+            "samples and events start public, with your profile name; companies can " +
+            "find you in the talent pool; and a company whose work sample you take " +
+            "can see your profile and résumé. You can turn each of these off in " +
+            "Settings under Profile. The NeoHuman Privacy Policy at " +
+            "legal.emergences.ai/neohuman-privacy says exactly what is shown.",
+        },
+        {
+          kind: "sub",
+          heading: "Our legal basis, where the law asks for one",
+          text:
+            "For the assessment itself, the Employer chooses the basis and can tell " +
+            "you what it is. For what we do for ourselves, it is our contract with " +
+            "you for your NeoHuman account; our legitimate interest in keeping the " +
+            "talent profile, protecting the service and improving it with data that " +
+            "no longer identifies anyone; your consent where we ask for it; and the " +
+            "law where it requires us to keep or hand over something.",
+        },
       ],
     },
     {
@@ -440,6 +464,14 @@ export const CANDIDATE_PRIVACY_DOC: LegalDocument = {
             "Correct inaccurate data, or ask for your data to be deleted.",
             "Object to or restrict certain processing, and withdraw any consent you gave.",
           ],
+        },
+        {
+          kind: "sub",
+          heading: "Age",
+          text:
+            "Assessments are for people aged 16 and over. If you think someone " +
+            `younger has taken one, write to ${LEGAL_CONTACTS.privacy}. We check, ` +
+            "and delete what the law does not let us keep.",
         },
         {
           kind: "sub",

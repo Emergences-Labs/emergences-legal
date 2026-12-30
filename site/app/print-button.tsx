@@ -1,21 +1,20 @@
 "use client";
 
-import type { ReactElement } from "react";
-import { Printer } from "lucide-react";
+import { Download } from "lucide-react";
+import { useEffect, type ReactElement } from "react";
 
-/** The host supplies this; the package renderer takes it as a slot so it needs
- *  no client boundary of its own. Drawn as the product's own "Save as PDF"
- *  (NeoWork's /legal pages, 2026-12-04): a quiet bordered control with a
- *  printer, in the text face, never small capitals. */
-export function PrintButton(): ReactElement {
+/** Opens the browser's own print sheet, where "Save as PDF" is. A card's PDF link ends in `#pdf` and opens it on arrival. */
+export function PrintButton({ className, arrives = false, children }: { className: string; arrives?: boolean; children: string }): ReactElement {
+  useEffect(() => {
+    if (!arrives || window.location.hash !== "#pdf") return;
+    // Once: going back to this page, or loading it again, is not asking again.
+    window.history.replaceState(null, "", window.location.pathname);
+    document.fonts.ready.then(() => window.print());
+  }, [arrives]);
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--control-border)] bg-[var(--surface-card)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] print:hidden"
-    >
-      <Printer className="h-3.5 w-3.5" aria-hidden />
-      Save as PDF
+    <button type="button" onClick={() => window.print()} className={className}>
+      {children}
+      <Download size={14} strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

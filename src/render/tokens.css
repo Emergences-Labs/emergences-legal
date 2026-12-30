@@ -10,12 +10,11 @@
    A host that already defines these (the product's globals.css does) can ignore
    this file. A host that does not — the legal site — imports it.
 
-   THE VALUES ARE NEOWORK'S (2026-12-04, operator: the legal pages look like the
-   Trust Center). Read from the custom properties in effect on
-   hiring.neo-work.ai/trust and /legal/privacy that day, so a document on
-   legal.emergences.ai and the same document inside the product are drawn in
-   the same colours. The product's generated design-tokens.json is the source;
-   a value changed there is changed here in the same release.
+   THE VALUES ARE NEOWORK'S, light theme, copied from the product's
+   globals.css (`--nh-*`, the block DESIGN.md is generated from) on 2026-12-29,
+   so a document on legal.emergences.ai and the same document inside the
+   product are drawn in the same colours. A value changed there is changed here
+   in the same release.
 
    The @media print block is not decoration either. It is the only thing that
    turns a dark-mode reader's screen into a black-on-white instrument when they
@@ -25,17 +24,17 @@
 
 :root {
   /* Text */
-  --text-primary: #2b2722;
-  --text-secondary: #4e453c;
-  --text-muted: #564c43;
+  --text-primary: #141413;
+  --text-secondary: #595853;
+  --text-muted: #5e5d59;
 
   /* Surfaces */
-  --surface-card: #fffdf8;
-  --surface-inset: #f1ece3;
-  --surface-hover: #f3efe7;
+  --surface-card: #fffefb;
+  --surface-inset: #efede7;
+  --surface-hover: #f3f1eb;
 
   /* Borders */
-  --border-subtle: rgba(74, 58, 42, 0.12);
+  --border-subtle: rgba(91, 76, 5, 0.12);
 
   /* Brand */
   --brand: #70563d;
@@ -46,6 +45,7 @@
   --focus-ring: #2f74cf;
   --radius-xs: 6px;
   --radius-lg: 12px;
+  --radius-xl: 14px;
 }
 
 @media print {
