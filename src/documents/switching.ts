@@ -15,20 +15,16 @@
 // records: the ZIP files opened, and the formats, the file list and the 180 MB
 // limit were as described. Nobody has yet run an export for a real organization.
 //
-// DELETION, checked on 2026-12-29. A drill on a made-up organization finished and
-// gave a certificate, and rows were left behind. Production showed the same for
-// organizations already deleted: background agent tasks and the session cache
-// (both hold text), notification rows (a member's email address), and queues.
-// The drill also left scheduled invitations with their recipients and the
-// onboarding company profile; production held none of those for a deleted
-// organization that day. Section 6 says so. The fix is Emergences-Labs/
-// neowork-hiring clear_deleted_organization_rows (commit cac00f4ac5f0) plus the
-// addition for the tables it leaves out; both need a database approval and then a
-// Web release, and neither cleans organizations deleted earlier. REMOVE "What the
-// deletion does not reach yet", and the two sentences on it in data-retention.ts,
-// only once that fix is live AND a new deletion's certificate shows nothing left.
-// The same day 20 newer tables were missing from the export's list; sections 2
-// and 3 say so until the release that adds them is live.
+// DELETION, read again on 2026-12-30 from the version production serves
+// (a5bacfa0): src/lib/org/deletion-worker.ts and KEPT_REASONS with the tables that
+// point to each reason in data-census.ts. A deletion now finishes, and its
+// certificate goes out, only when the last count finds no row outside that list;
+// otherwise it retries and alerts us. Section 6 names every reason in the list, so
+// a reason added there is added here. Every table on production with an
+// organization column was in the census that day, so sections 2 and 3 no longer
+// say that some sets are missing from the export's list.
+// DO NOT MERGE until one deletion on production, made after that release, has a
+// certificate with nothing left. On 2026-12-30 none had run.
 //
 // FOR COUNSEL:
 //   1. Whether prepaid yearly plans and credits that are not refunded count as
@@ -40,15 +36,14 @@
 //   4. The Digital Omnibus would change parts of this chapter. It was still a
 //      proposal on 2026-12-22.
 // FOR THE OPERATOR: section 3 promises that support hands over what the export
-// cannot carry within 30 days, and section 6 that we delete leftover records
-// within 30 days of a request. A person does both by hand.
+// cannot carry within 30 days. A person does that by hand.
 // =============================================================
 
 import { LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SWITCHING_VERSION = "2026-12-30";
-export const SWITCHING_EFFECTIVE_DATE = "December 30, 2026";
+export const SWITCHING_VERSION = "2026-12-31";
+export const SWITCHING_EFFECTIVE_DATE = "December 31, 2026";
 
 export const SWITCHING_DOC: LegalDocument = {
   slug: "switching",
@@ -123,7 +118,7 @@ export const SWITCHING_DOC: LegalDocument = {
             ],
             [
               "A list of everything in the export",
-              "JSON. It names every file with its size and SHA-256 checksum, and the sets of records that were left out, with the reason. A few sets we added recently are not named yet",
+              "JSON. It names every file with its size and SHA-256 checksum, and every set of records that was left out, with the reason",
             ],
           ],
         },
@@ -144,7 +139,6 @@ export const SWITCHING_DOC: LegalDocument = {
           items: [
             "The work candidates submitted, their screen recordings, and the detailed record of how the work was scored.",
             "Any single stored file larger than 180 MB. The list in your export names it.",
-            "A few kinds of records we added to the product recently. We are adding them to the export.",
           ],
         },
         {
@@ -214,34 +208,31 @@ export const SWITCHING_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "When an owner deletes the organization, we delete its data and send " +
-            "that person a certificate that says what was deleted, what was kept, " +
-            "and whether any other records were still there when we checked. We " +
-            "keep a small set of records on purpose:",
+            "When an owner deletes the organization, we delete its data and then " +
+            "count what is left. We send that person a certificate when the " +
+            "count finds only the records below. It says how many records and " +
+            "files were deleted, and what we kept and why. We keep:",
         },
         {
           kind: "list",
           items: [
-            "Billing and usage records: amounts, dates and reference numbers, without names.",
+            "Billing and usage records: amounts, dates, account IDs and reference numbers.",
             "A security log of what was done in the organization, for twelve months.",
-            "The record of the deletion, and proof that candidates' recordings were erased.",
+            "The record of the deletion: the organization's name, who asked for it, and the certificate. Also proof that candidates' recordings were erased, and the history of any legal hold.",
             "Our own record of what our staff did. It holds none of your content.",
-            "What belongs to a hackathon: its entries, results, recordings and activity records.",
+            "What belongs to a hackathon: its entries, results, recordings, invitations and activity records, and the work samples it used, with their files and the records of building them.",
+            "What stops something from happening twice: the web domain or email address that had a free trial, the account ID of a person who used a free try, and a coded form of the email address or profile link of a person who asked not to be contacted.",
+            "What belongs to a person and not to the organization: a candidate's privacy requests, a person's permission to share their own result, with the scores it covers, and a work sample someone ordered with their own account.",
+            "A few technical records: the request that created the organization, credit transfers inside a group of companies, AI comparison results that another work sample still uses, counts of the software people suggested, and identifiers that stop a late upload from bringing deleted data back.",
           ],
         },
         {
-          kind: "sub",
-          heading: "What the deletion does not reach yet",
+          kind: "p",
           text:
-            "Some other records can still stay behind when the deletion " +
-            "finishes: records of background jobs, notifications and scheduled " +
-            "invitations, which can include the name or email address of a member " +
-            "or a candidate; the company profile made during setup; and " +
-            "background copies of research and files the NeoWork agent made for " +
-            "you. We are changing the product so that these are deleted too. " +
-            "Until then, write to " +
-            `${LEGAL_CONTACTS.support} and we will delete them within 30 days. ` +
-            "This also applies to an organization you deleted earlier.",
+            "A candidate's talent profile belongs to the candidate, so it stays. " +
+            "What your organization added to it is removed, except what a " +
+            "hackathon recorded. The shared directory of public profiles is ours " +
+            "and stays too. Stripe keeps the payment records it must keep.",
         },
         {
           kind: "p",

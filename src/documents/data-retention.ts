@@ -18,8 +18,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DATA_RETENTION_VERSION = "2026-12-30";
-export const DATA_RETENTION_EFFECTIVE_DATE = "December 30, 2026";
+export const DATA_RETENTION_VERSION = "2026-12-31";
+export const DATA_RETENTION_EFFECTIVE_DATE = "December 31, 2026";
 
 export const DATA_RETENTION_DOC: LegalDocument = {
   slug: "data-retention",
@@ -106,7 +106,7 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             [
               "AI workforce-agent conversations and work",
               "Life of the organization",
-              "Deleted when the organization is deleted or on request. Some background copies are not deleted with the organization yet; section 4 says how to have them deleted. The agent's internal working state for a conversation is deleted automatically after 30 days of inactivity.",
+              "Deleted when the organization is deleted or on request. The agent's internal working state for a conversation is deleted automatically after 30 days of inactivity.",
             ],
             [
               "Billing, invoice & tax records",
@@ -117,6 +117,11 @@ export const DATA_RETENTION_DOC: LegalDocument = {
               "Security & audit logs",
               "Life of the organization; after it is deleted, 12 months from each event",
               "Kept while the organization exists. After the organization is deleted, each entry is deleted once it is 12 months old.",
+            ],
+            [
+              "Records we keep after an organization is deleted, other than billing records and the security log",
+              "No automatic deletion date",
+              "The Switching & Data Export page lists them. They include the web domain or email address that had a free trial, a coded form of the contact details of people who asked not to be contacted, and candidates' privacy requests. Section 4 says how a person can ask us to delete personal data.",
             ],
             [
               "Support & email communications",
@@ -204,9 +209,7 @@ export const DATA_RETENTION_DOC: LegalDocument = {
             "An organization's owner can delete the organization's data in the " +
             "product, which cascades to associated records and cancels billing, " +
             "and can ask us to delete the assessment recordings and session data " +
-            "held for their organization. A few background records are not deleted " +
-            "with the organization yet. The Switching & Data Export page lists " +
-            "them, and we delete them within 30 days when the owner asks. Candidates can " +
+            "held for their organization. Candidates can " +
             "request deletion via the employer or us. On a verified request we " +
             "delete or de-identify the personal data within 30 days, except " +
             "where we must retain limited data for legal, tax, security, or " +
