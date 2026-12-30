@@ -13,8 +13,20 @@
 // organization-export-actions.ts (owner only). If one of those changes, this
 // page changes with it. On 2026-12-29 the real packaging code was run on made-up
 // records: the ZIP files opened, and the formats, the file list and the 180 MB
-// limit were as described. Nobody has yet run an export for a real organization,
-// or seen a whole deletion with its certificate.
+// limit were as described. Nobody has yet run an export for a real organization.
+//
+// DELETION, read again on 2026-12-30 from the version production serves
+// (a5bacfa0): src/lib/org/deletion-worker.ts and KEPT_REASONS with the tables that
+// point to each reason in data-census.ts. A deletion now finishes, and its
+// certificate goes out, only when the last count finds no row outside that list;
+// otherwise it retries and alerts us. Section 6 names every reason in the list, so
+// a reason added there is added here. Every table on production with an
+// organization column was in the census that day, so sections 2 and 3 no longer
+// say that some sets are missing from the export's list.
+// Seen once on production: a made-up company deleted on 2026-12-30 (certificate
+// complete, 14 rows removed, 8 kept, nothing left over). It had no stored files,
+// Stripe subscription, sign-in accounts, recordings or hackathon records, so the
+// deletion of those has not been seen after the fix.
 //
 // FOR COUNSEL:
 //   1. Whether prepaid yearly plans and credits that are not refunded count as
@@ -32,8 +44,8 @@
 import { LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const SWITCHING_VERSION = "2026-12-30";
-export const SWITCHING_EFFECTIVE_DATE = "December 30, 2026";
+export const SWITCHING_VERSION = "2026-12-31";
+export const SWITCHING_EFFECTIVE_DATE = "December 31, 2026";
 
 export const SWITCHING_DOC: LegalDocument = {
   slug: "switching",
@@ -74,7 +86,7 @@ export const SWITCHING_DOC: LegalDocument = {
           items: [
             "Export. An owner starts an export in Settings. You do not need to give notice first, and you can export as often as you like. The files can be downloaded for 7 days; after that, start a new export.",
             `Ask for the rest. Section 3 lists what the export cannot carry. Write to ${LEGAL_CONTACTS.support} and we will send it to you.`,
-            "Check what you have. The export includes a list of every file in it, so you can confirm that nothing is missing before you delete anything.",
+            "Check what you have. The export includes a list of every file in it, so you can check that you received all of them before you delete anything.",
             "Delete, when you are ready. An owner can delete the organization in Settings. Download everything first: an export cannot be started once deletion has been requested.",
           ],
         },
@@ -198,19 +210,31 @@ export const SWITCHING_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "When an owner deletes the organization, we delete its data and send " +
-            "that person a certificate that lists what was deleted and what was " +
-            "kept. We keep a small set of records:",
+            "When an owner deletes the organization, we delete its data and then " +
+            "count what is left. We send that person a certificate when the " +
+            "count finds only the records below. It says how many records and " +
+            "files were deleted, and what we kept and why. We keep:",
         },
         {
           kind: "list",
           items: [
-            "Billing amounts, without names.",
+            "Billing and usage records: amounts, prices, dates, account IDs and reference numbers.",
             "A security log of what was done in the organization, for twelve months.",
-            "The record of the deletion, and proof that candidates' recordings were erased.",
+            "The record of the deletion: the organization's name, who asked for it, and the certificate. Also proof that candidates' recordings were erased, and the history of any legal hold.",
             "Our own record of what our staff did. It holds none of your content.",
-            "What belongs to a hackathon: its entries, results and recordings.",
+            "What belongs to a hackathon: its entries, results, recordings, invitations and activity records, and the work samples it used, with their files and the records of building them.",
+            "What stops something from happening twice: the web domain or email address that had a free trial, the account ID of a person who used a free try, and a coded form of the email address or profile link of a person who asked not to be contacted.",
+            "What belongs to a person and not to the organization: a candidate's privacy requests, a person's permission to share their own result, with the scores it covers, and a work sample someone ordered with their own account.",
+            "A few technical records: the request that created the organization, credit transfers inside a group of companies, AI comparison results that another work sample still uses, counts of the software people suggested, and identifiers that stop a late upload from bringing deleted data back.",
           ],
+        },
+        {
+          kind: "p",
+          text:
+            "A candidate's talent profile belongs to the candidate, so it stays. " +
+            "What your organization added to it is removed, except what a " +
+            "hackathon recorded. The shared directory of public profiles is ours " +
+            "and stays too. Stripe keeps the payment records it must keep.",
         },
         {
           kind: "p",

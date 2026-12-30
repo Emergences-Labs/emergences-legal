@@ -18,8 +18,8 @@
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DATA_RETENTION_VERSION = "2026-12-26";
-export const DATA_RETENTION_EFFECTIVE_DATE = "December 26, 2026";
+export const DATA_RETENTION_VERSION = "2026-12-31";
+export const DATA_RETENTION_EFFECTIVE_DATE = "December 31, 2026";
 
 export const DATA_RETENTION_DOC: LegalDocument = {
   slug: "data-retention",
@@ -117,6 +117,11 @@ export const DATA_RETENTION_DOC: LegalDocument = {
               "Security & audit logs",
               "Life of the organization; after it is deleted, 12 months from each event",
               "Kept while the organization exists. After the organization is deleted, each entry is deleted once it is 12 months old.",
+            ],
+            [
+              "Records we keep after an organization is deleted, other than billing records and the security log",
+              "No automatic deletion date",
+              "The Switching & Data Export page lists them. They include the web domain or email address that had a free trial, a coded form of the contact details of people who asked not to be contacted, and candidates' privacy requests. Section 4 says how a person can ask us to delete personal data.",
             ],
             [
               "Support & email communications",
