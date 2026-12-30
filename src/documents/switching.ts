@@ -23,8 +23,10 @@
 // a reason added there is added here. Every table on production with an
 // organization column was in the census that day, so sections 2 and 3 no longer
 // say that some sets are missing from the export's list.
-// DO NOT MERGE until one deletion on production, made after that release, has a
-// certificate with nothing left. On 2026-12-30 none had run.
+// Seen once on production: a made-up company deleted on 2026-12-30 (certificate
+// complete, 14 rows removed, 8 kept, nothing left over). It had no stored files,
+// Stripe subscription, sign-in accounts, recordings or hackathon records, so the
+// deletion of those has not been seen after the fix.
 //
 // FOR COUNSEL:
 //   1. Whether prepaid yearly plans and credits that are not refunded count as
@@ -216,7 +218,7 @@ export const SWITCHING_DOC: LegalDocument = {
         {
           kind: "list",
           items: [
-            "Billing and usage records: amounts, dates, account IDs and reference numbers.",
+            "Billing and usage records: amounts, prices, dates, account IDs and reference numbers.",
             "A security log of what was done in the organization, for twelve months.",
             "The record of the deletion: the organization's name, who asked for it, and the certificate. Also proof that candidates' recordings were erased, and the history of any legal hold.",
             "Our own record of what our staff did. It holds none of your content.",
