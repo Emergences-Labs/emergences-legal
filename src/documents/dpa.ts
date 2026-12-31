@@ -8,12 +8,21 @@
 // executed DPA/order form should attach the actual SCC module selections.
 // Counsel MUST review and confirm the module selections, the sub-processor
 // annex, and the technical-and-organizational-measures schedule before use.
+//
+// 2026-12-31: read against the DPAs of CodeSignal and HireVue. This document
+// pointed to a "measures schedule" and to module selections that existed
+// nowhere; both are now written here (sections 8 and 4). Added: 30 days' notice
+// of a new sub-processor and what the Customer can do about it, unlawful
+// instructions, requests that reach us, how an audit runs, and US state law.
+// Section 8 repeats only what security.ts already says: change them together.
+// The hours for a breach notice and a deadline for deletion are left out on
+// purpose: both wait for a decision or a fix outside this repository.
 // =============================================================
 
 import { GOVERNING_LAW, LEGAL_CONTACTS, LEGAL_ENTITY, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const DPA_VERSION = "2026-12-28";
+export const DPA_VERSION = "2026-12-31";
 export const DPA_EFFECTIVE_DATE = "February 1, 2027";
 
 export const DPA_DOC: LegalDocument = {
@@ -42,14 +51,17 @@ export const DPA_DOC: LegalDocument = {
   notice: {
     label: "Effective date",
     text:
-      "This version was published on December 28, 2026 and takes effect on " +
+      "This version was published on December 31, 2026 and takes effect on " +
       "February 1, 2027; until then the version of November 27, 2026 " +
       "applies, and we send it on request. We first published it on " +
       "November 29, 2026. Since then the effective date has moved from " +
       "December 29, 2026, and section 1 now names two things: the directory " +
       "of people found through Find candidates, in use since December 12, " +
       "2026, and the removal of what identifies participants from hackathon " +
-      "work, so that it can be used for synthetic data and AI training.",
+      "work, so that it can be used for synthetic data and AI training. On " +
+      "December 31, 2026 we added 30 days' notice of a new sub-processor, the " +
+      "choices under the Standard Contractual Clauses, how audits run, U.S. " +
+      "state privacy terms, and the measures schedule.",
   },
   preamble:
     `This Data Processing Addendum (“DPA”) forms part of the Agreement between ` +
@@ -71,7 +83,7 @@ export const DPA_DOC: LegalDocument = {
             "Processor. The subject-matter, duration, nature, and purpose of the " +
             "processing, the types of Personal Data, and the categories of Data " +
             "Subjects are described in the Agreement and the Privacy Policy and " +
-            "summarized in the processing details annex.",
+            "summarized under “Processing details” below.",
         },
         {
           kind: "sub",
@@ -153,9 +165,11 @@ export const DPA_DOC: LegalDocument = {
         {
           kind: "list",
           items: [
-            "Process Personal Data only on the Customer's documented instructions, including for transfers, unless required by law (in which case we notify you where permitted).",
+            "Process Personal Data only on the Customer's documented instructions, including for transfers, unless required by law (in which case we notify you where permitted). The Agreement, this DPA and what the Customer does in the Platform are those instructions.",
+            "Tell the Customer if we believe an instruction breaks Data Protection Law, and wait for its answer before following it.",
+            "Pass on to the Customer, without undue delay, a request we receive from a person about Personal Data we process for it, and not answer it ourselves beyond saying so, unless the Customer asks us to or the law requires it. The exception is a request a candidate sends through the platform or to our privacy address: we handle it as the Candidate Privacy Notice describes, and tell the Customer where it needs to act.",
             "Ensure personnel authorized to process Personal Data are bound by confidentiality.",
-            "Implement appropriate technical and organizational security measures (the measures schedule).",
+            "Implement appropriate technical and organizational security measures (the measures schedule in section 8).",
             "Assist the Customer, taking into account the nature of processing, with data-subject requests and with security, breach-notification, and impact-assessment obligations.",
             "At the Customer's choice, delete or return Personal Data at the end of the services, subject to legal retention.",
             "Make available information necessary to demonstrate compliance and allow for audits as described below.",
@@ -179,6 +193,19 @@ export const DPA_DOC: LegalDocument = {
             "data-protection grounds; NeoWork remains liable for its " +
             "sub-processors' performance.",
         },
+        {
+          kind: "sub",
+          heading: "Notice and objection",
+          text:
+            "We give that notice at least 30 days before a new sub-processor starts " +
+            "to handle the Customer's Personal Data. We may act sooner where a " +
+            "sub-processor must be replaced to keep the service secure or running, " +
+            "and then give notice at once. If the Customer objects within the 30 " +
+            "days, we look for a way to serve it without that sub-processor. If " +
+            "there is none within a further 30 days, the Customer may end the part " +
+            "of the service that depends on it, and we refund the prepaid fees for " +
+            "the unused period.",
+        },
       ],
     },
     {
@@ -192,9 +219,35 @@ export const DPA_DOC: LegalDocument = {
             "UK, or Switzerland to a country without an adequacy decision, the " +
             "parties incorporate the European Commission's Standard Contractual " +
             "Clauses (and, for UK data, the UK International Data Transfer Addendum) " +
-            "by reference, with NeoWork as data importer and the module selections " +
-            "and annexes completed in the executed DPA or order form, together with " +
-            "supplementary measures where needed.",
+            "by reference, with NeoWork as data importer and the choices below, " +
+            "together with supplementary measures where needed. An executed DPA or " +
+            "order form can make other choices.",
+        },
+        {
+          kind: "table",
+          columns: ["Standard Contractual Clauses", "Choice"],
+          rows: [
+            ["Module", "Module Two where the Customer is a controller; Module Three where it is a processor for someone else"],
+            ["Clause 7 (others joining)", "Applies"],
+            ["Clause 9 (sub-processors)", "Option 2, general authorization, with the 30 days in section 3"],
+            ["Clause 11 (independent dispute body)", "The optional wording does not apply"],
+            ["Clause 17 (law)", "Option 1, the law of Ireland"],
+            ["Clause 18 (courts)", "The courts of Ireland"],
+            ["Annex I (parties, transfer, authority)", "The Customer as exporter and NeoWork as importer; the processing details in section 1; continuous transfer; the supervisory authority that Clause 13 points to"],
+            ["Annex II (measures)", "Section 8 of this DPA"],
+            ["Annex III (sub-processors)", "The Sub-processors page"],
+          ],
+        },
+        {
+          kind: "sub",
+          heading: "United Kingdom and Switzerland",
+          text:
+            "For UK data, the UK Addendum is completed with the same information, and " +
+            "neither party may end it only because the approved form changes. For " +
+            "Swiss data, the clauses are read as referring to the Swiss Federal Act " +
+            "on Data Protection and to the Swiss Federal Data Protection and " +
+            "Information Commissioner, and a person in Switzerland can go to court " +
+            "there.",
         },
       ],
     },
@@ -209,7 +262,7 @@ export const DPA_DOC: LegalDocument = {
             "NeoWork maintains technical and organizational measures appropriate " +
             "to the risk — including encryption in transit and at rest, tenant " +
             "isolation, access controls, logging, and monitoring — described in " +
-            "the measures schedule and summarized on the Trust page.",
+            "the measures schedule in section 8 and summarized on the Trust page.",
         },
         {
           kind: "sub",
@@ -227,7 +280,13 @@ export const DPA_DOC: LegalDocument = {
             "NeoWork will make available compliance information and, on reasonable " +
             "request and subject to confidentiality, relevant third-party audit " +
             "reports (such as its SOC 2, once available), and will accommodate " +
-            "reasonable audits as required by Data Protection Law.",
+            "reasonable audits as required by Data Protection Law. Where documents " +
+            "do not answer the question, the Customer, or an independent auditor " +
+            "that is not our competitor, may audit the processing once a year, on 30 " +
+            "days' notice, in working hours, at the Customer's cost and without " +
+            "access to other customers' data. The yearly limit and the 30 days do " +
+            "not apply after a breach affecting the Customer or where an authority " +
+            "asks for the audit.",
         },
       ],
     },
@@ -244,6 +303,58 @@ export const DPA_DOC: LegalDocument = {
             `conflict between this DPA and the rest of the Agreement on data ` +
             `protection, this DPA controls. To request a counter-signed copy, ` +
             `contact ${LEGAL_CONTACTS.privacy}.`,
+        },
+      ],
+    },
+    {
+      n: 7,
+      title: "U.S. state privacy laws",
+      blocks: [
+        {
+          kind: "p",
+          text:
+            "Where the California Consumer Privacy Act or a similar state law " +
+            "applies, we are the Customer's service provider or processor for the " +
+            "Personal Data we process on its behalf. This Section does not cover " +
+            "what we do for our own purposes, listed in section 1. For the Personal " +
+            "Data it covers, we:",
+        },
+        {
+          kind: "list",
+          items: [
+            "process it only for the purposes in the Agreement and this DPA;",
+            "do not sell it, or share it for cross-context behavioral advertising;",
+            "do not keep, use or disclose it outside our direct relationship with the Customer, or combine it with data from elsewhere, except as those laws allow a service provider to;",
+            "give it the level of protection those laws require, and tell the Customer if we can no longer do so; and",
+            "let the Customer take reasonable steps to check this, and to stop and put right any use that is not allowed.",
+          ],
+        },
+      ],
+    },
+    {
+      n: 8,
+      title: "Measures schedule",
+      blocks: [
+        {
+          kind: "p",
+          text:
+            "These are the technical and organizational measures in place. We may " +
+            "change them, and do not lower the overall level of protection.",
+        },
+        {
+          kind: "table",
+          columns: ["Area", "What we do"],
+          rows: [
+            ["Encryption", "TLS for all traffic; data encrypted at rest; credentials for connected tools encrypted again in the application"],
+            ["Separation of customers", "Application-layer organization scoping on each customer's data; row-level security on database tables limits what a direct connection can read"],
+            ["Access", "Least-privilege controls on administrative and sensitive actions; single sign-on and directory (SCIM) provisioning supported for customers"],
+            ["Logging and monitoring", "Audit logs with request correlation; error and performance monitoring configured to scrub personal data; rate limits against abuse"],
+            ["Changes to the software", "Automated type, test and build checks on every code change; dependencies monitored for known vulnerabilities"],
+            ["AI agent", "Asks a person before it writes to a connected outside tool or removes saved memory"],
+            ["Incidents", "An incident-response process, with notice to affected customers under section 5"],
+            ["People", "Personnel with access to Personal Data are bound by confidentiality"],
+            ["Sub-processors", "Listed on the Sub-processors page, with what each one does and where"],
+          ],
         },
       ],
     },
