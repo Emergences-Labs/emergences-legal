@@ -24,8 +24,8 @@
 
 import type { LegalDocument } from "../model.js";
 
-export const NEOHUMAN_PRIVACY_VERSION = "2026-12-28";
-export const NEOHUMAN_PRIVACY_EFFECTIVE_DATE = "December 28, 2026";
+export const NEOHUMAN_PRIVACY_VERSION = "2027-01-01";
+export const NEOHUMAN_PRIVACY_EFFECTIVE_DATE = "January 1, 2027";
 
 export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
   slug: "neohuman-privacy",
@@ -142,6 +142,7 @@ export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
             ["Authentication", "Sign-up and sign-in, including Google sign-in", "Clerk"],
             ["Hosting", "Runs the NeoHuman website", "Vercel"],
             ["Hosting", "Runs NeoHuman’s personal agent", "Railway"],
+            ["Agent hosting", "Runs NeoHuman’s agent. It keeps a working copy of each conversation, including what the agent read for it from your profile and files, for as long as that conversation exists in NeoHuman. It also keeps a record of each answer for up to 14 days, so we can find and fix mistakes; email addresses and access keys that we recognize are masked in those records", "LangChain (LangSmith)"],
             ["Database and storage", "Stores your account, profile, files, conversations and memory", "Supabase"],
             ["AI model routing", "Sends requests to the AI models that write answers, read files and paint portraits", "OpenRouter, which routes each request to a model from Anthropic, OpenAI, Google or Moonshot AI, some of them served through Google Cloud or Microsoft Azure"],
             ["AI model", "Reads your résumé, LinkedIn and profile text during setup, for some requests", "Google (Gemini API)"],
@@ -169,8 +170,9 @@ export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
       blocks: [
         { kind: "p", text: "We keep your information while your account is open, with no fixed time limit, so NeoHuman can keep helping you. That includes your conversations and the records NeoHuman keeps to resume them." },
         { kind: "p", text: "When you delete a conversation, it is removed from NeoHuman; we keep a record that it existed, with its title. When you edit or remove something in NeoHuman’s memory, NeoHuman stops using the old text, but it stays in our records until your account is deleted." },
+        { kind: "p", text: "When you delete a conversation, LangSmith’s working copy is deleted at once. We also ask LangSmith to delete its records, which it does in a weekly run; they expire after 14 days in any case. The same happens to all your conversations when your account is deleted." },
         { kind: "p", text: "When you delete your account, it is deactivated at once: you are signed out everywhere, you can no longer sign in, your profile is no longer shown, and you leave the talent pool. For 7 days you can change your mind; to restore your account, email contact@emergences.ai from the address on your account. After those 7 days we permanently delete your profile, files, conversations and memory, together with what NeoHuman worked out from them, such as your skill profile, Study Path, scores, feedback and recommendations, and we email you when it is done. A person reviews the deletion first in a few cases: when your account still has paid credit it has not used, when it belongs to a company, or when it is under a fraud or payment-dispute review. If you want our email and analytics providers to remove what they hold about you too, email contact@emergences.ai from the address on your account." },
-        { kind: "p", text: "We keep only the records we must keep for billing, tax and accounting, such as purchase and credit records, for as long as the law requires, linked to as little of your personal information as those records need. Deleted information may persist briefly in backups until they are overwritten on their normal cycle." },
+        { kind: "p", text: "We may keep practice questions that NeoHuman wrote, with nothing in them that links them to you. Otherwise we keep only the records we must keep for billing, tax and accounting, such as purchase and credit records, for as long as the law requires, linked to as little of your personal information as those records need. Deleted information may persist briefly in backups until they are overwritten on their normal cycle." },
       ],
     },
     {
