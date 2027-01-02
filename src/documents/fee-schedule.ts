@@ -164,11 +164,11 @@ export const FEE_SCHEDULE_DOC: LegalDocument = {
         },
         {
           kind: "table",
-          columns: ["Face value", "Credits", "Discount", "You pay"],
+          columns: ["Face value", "You pay", "Credits", "Discount"],
           rows: [
-            ["$200", "20,000", "None", "$200"],
-            ["$300", "30,000", "10%", "$270"],
-            ["$1,000", "100,000", "20%", "$800"],
+            ["$200", "$200", "20,000", "None"],
+            ["$300", "$270", "30,000", "10%"],
+            ["$1,000", "$800", "100,000", "20%"],
           ],
         },
         {
