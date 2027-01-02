@@ -25,13 +25,17 @@
 //
 // 2026-11-22: Max keeps 5 work samples open at once, down from 10 (operator:
 // 「Max 改成同时开放 5 个吧」). Nothing else changed.
+//
+// 2027-01-01: the credit packs and automatic recharge on sale since that day
+// (neowork-hiring supabase `credit_pack_quote`), and the Education prices on
+// sale since 2026-12-30 (`src/lib/billing/education-plan.ts`).
 // =============================================================
 
 import { LEGAL_CONTACTS, PRODUCT_NAME } from "../company.js";
 import type { LegalDocument } from "../model.js";
 
-export const FEE_SCHEDULE_VERSION = "2026-11-29";
-export const FEE_SCHEDULE_EFFECTIVE_DATE = "November 29, 2026";
+export const FEE_SCHEDULE_VERSION = "2027-01-01";
+export const FEE_SCHEDULE_EFFECTIVE_DATE = "January 1, 2027";
 
 export const FEE_SCHEDULE_DOC: LegalDocument = {
   slug: "fee-schedule",
@@ -93,9 +97,9 @@ export const FEE_SCHEDULE_DOC: LegalDocument = {
           text:
             "For teaching at a school or university, approved on application from " +
             "the Education page. A faculty preview raises the free trial to " +
-            "15,000 credits in total for use with existing task templates. A " +
-            "classroom plan is sold as credit packs at the price we confirm for " +
-            "the course, from $2,300 for 300,000 shared credits. Education " +
+            "30,000 credits in total. A classroom plan is sold as credit packs at " +
+            "the price we confirm for the course, from $500 for 100,000 shared " +
+            "credits. Education " +
             "includes the same features as Pro, with 5 work samples open at the " +
             "same time and no automatic recharge. It is for teaching, not for the " +
             "school's own hiring.",
@@ -154,30 +158,42 @@ export const FEE_SCHEDULE_DOC: LegalDocument = {
         {
           kind: "p",
           text:
-            "While a plan is active you can buy more credits in packs. The packs " +
-            "are the same on every plan, and larger packs buy more credits for " +
-            "each dollar:",
+            "While a Pro or Max plan is active you can buy more credits. You " +
+            "choose a face value, and each $1 of face value is 100 credits. The " +
+            "prices are the same on both plans:",
         },
         {
           kind: "table",
-          columns: ["Pack", "Credits"],
+          columns: ["Face value", "Credits", "Discount", "You pay"],
           rows: [
-            ["$500", "50,000"],
-            ["$1,800", "200,000"],
-            ["$4,000", "500,000"],
+            ["$200", "20,000", "None", "$200"],
+            ["$300", "30,000", "10%", "$270"],
+            ["$1,000", "100,000", "20%", "$800"],
           ],
         },
         {
           kind: "p",
           text:
-            "While a plan is active you can also turn on automatic recharge, which " +
-            "buys credits with your saved card when your balance falls below a " +
-            "threshold you set, for an amount you set from $200 to $10,000, up to " +
-            "a monthly limit you set. A member can set a limit of up to $1,000 a " +
-            "month; an owner or admin can set a higher one. Automatic recharge " +
-            "uses the same rates as the packs: $100 for each 10,000 credits on a " +
-            "purchase below $1,800, $90 from $1,800, and $80 from $4,000, rounded " +
-            "down to a whole credit.",
+            "You can also enter any whole-dollar face value from $100 to $10,000. " +
+            "The discount applies to the whole purchase: 10% from $300 and 20% " +
+            "from $1,000. If the next discount level costs the same or less, you " +
+            "get its larger face value.",
+        },
+        {
+          kind: "p",
+          text:
+            "While a Pro or Max plan is active you can also turn on automatic " +
+            "recharge, which buys credits with your saved card when your balance, " +
+            "after pending usage, is at or below a threshold you set. This can " +
+            "happen as soon as you turn it on. Each recharge either buys a face " +
+            "value you set or brings your balance up to a target you set, from " +
+            "$200 to $10,000 of face value at a time, up to a monthly limit you " +
+            "set. Rounding up to whole dollars and the discounts can take you " +
+            "above the target. A member can set a limit of up to $1,000 a month; " +
+            "an owner or admin can set a higher one. Automatic recharge uses the " +
+            "same prices and discounts as above. An automatic recharge turned on " +
+            "before January 1, 2027 keeps the amount and threshold you agreed to " +
+            "until you change it.",
         },
       ],
     },
