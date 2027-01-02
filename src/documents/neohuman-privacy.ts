@@ -24,8 +24,8 @@
 
 import type { LegalDocument } from "../model.js";
 
-export const NEOHUMAN_PRIVACY_VERSION = "2027-01-01";
-export const NEOHUMAN_PRIVACY_EFFECTIVE_DATE = "January 1, 2027";
+export const NEOHUMAN_PRIVACY_VERSION = "2027-01-02";
+export const NEOHUMAN_PRIVACY_EFFECTIVE_DATE = "January 2, 2027";
 
 export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
   slug: "neohuman-privacy",
@@ -144,7 +144,7 @@ export const NEOHUMAN_PRIVACY_DOC: LegalDocument = {
             ["Hosting", "Runs NeoHuman’s personal agent", "Railway"],
             ["Agent hosting", "Runs NeoHuman’s agent. It keeps a working copy of each conversation, including what the agent read for it from your profile and files, for as long as that conversation exists in NeoHuman. It also keeps a record of each answer for up to 14 days, so we can find and fix mistakes; email addresses and access keys that we recognize are masked in those records", "LangChain (LangSmith)"],
             ["Database and storage", "Stores your account, profile, files, conversations and memory", "Supabase"],
-            ["AI model routing", "Sends requests to the AI models that write answers, read files and paint portraits", "OpenRouter, which routes each request to a model from Anthropic, OpenAI, Google or Moonshot AI, some of them served through Google Cloud or Microsoft Azure"],
+            ["AI model routing", "Sends requests to the AI models that write answers, read files and paint portraits", "OpenRouter, which routes each request to a model from Anthropic, OpenAI, Google, Microsoft or Moonshot AI, some of them served through Google Cloud or Microsoft Azure"],
             ["AI model", "Reads your résumé, LinkedIn and profile text during setup, for some requests", "Google (Gemini API)"],
             ["Web search", "Searches the web and reads public pages when NeoHuman researches for you. It receives the search terms and page addresses, which can include a company or role you mention", "Exa"],
             ["Profile reading", "Reads public LinkedIn profiles from links you give us, and searches the web for your public profile photo using your name, employer and job title", "Apify"],
